@@ -1,0 +1,156 @@
+:root {
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --paper: #f4efe4;
+  --rule: #c9b89a;
+  --chip: #e7dcc6;
+  --chip-on: #2f4a3c;
+  --accent: #8a3b2a;
+  --panel: #fffaf1;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  line-height: 1.55;
+}
+
+.masthead, main, footer {
+  width: min(46rem, calc(100% - 2.4rem));
+  margin: 0 auto;
+}
+
+.masthead { padding: 3.2rem 0 1.4rem; }
+
+.kicker {
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.deck { margin: 0; color: var(--muted); font-size: 1.12rem; }
+
+.builder {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 1.3rem 1.3rem 1.1rem;
+  margin: 1.6rem 0;
+}
+
+.sentence { margin: 0 0 1rem; font-size: 1.15rem; }
+
+select, input[type="text"] {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  padding: 0.1rem 0.15rem;
+}
+
+input[type="text"] { width: min(100%, 22rem); }
+
+.chips { display: inline; }
+
+.chip {
+  display: inline-block;
+  margin: 0.15rem 0.15rem 0.15rem 0;
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--rule);
+  background: var(--chip);
+  border-radius: 999px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--chip-on);
+  border-color: var(--chip-on);
+  color: #f7f1e4;
+}
+
+.actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+
+button {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+
+button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#pdf {
+  background: transparent;
+  color: var(--ink);
+}
+
+.status { min-height: 1.4rem; color: var(--muted); }
+
+.meta {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.8rem;
+}
+
+.briefing {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 1.2rem 1.3rem 1.6rem;
+  margin-bottom: 2rem;
+}
+
+.briefing h1, .briefing h2, .briefing h3 {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  line-height: 1.2;
+}
+
+.briefing blockquote {
+  margin: 1rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 3px solid var(--accent);
+  color: #2c2822;
+}
+
+.briefing code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+footer {
+  padding: 0 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

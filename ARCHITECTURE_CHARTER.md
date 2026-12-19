@@ -1,0 +1,85 @@
+# Architecture charter
+
+Project Concrete December 26 is a **documentation test** for the next CONCRETE round. It continues the programme after `sep_26_concrete`. The September tree stays separate until this approach is kept or reverted.
+
+This charter fixes the words, the layers, and the rule that documentation and any later code grow together. Programme narrative stays on [BigMassive/CONCRETE](https://github.com/BigMassive/CONCRETE). This repository holds decision density for the December documentation approach.
+
+## Canonical terminology
+
+Spellings follow the September vocabulary unless this charter says otherwise.
+
+| Term | Meaning in this repository |
+|------|----------------------------|
+| **CONCRETE** | Programme name. Minimal digital foundations people and organisations can co-adopt. |
+| **Node** | One computing participant. Lab runtime story from September: Elixir/OTP. Product isolation story remains CHERI, seL4, and a PQC TPM, still paper here. |
+| **Circle of Trust** | One authority domain. One IOTA instance. An embedded circle is another instance, named by a DID. |
+| **DID** | Durable name. On a configured instance: `did:iota:…`. |
+| **ContentHead** | The commit CID on the DID document. Name → head lives on IOTA Identity when that package is configured. |
+| **Info object** | Versioned bytes with a DID and a ContentHead. Information carries a read tree and a write tree. |
+| **Data** | The same commit shape without a read tree or a write tree. Access is a capability. |
+| **Principal** | The person acting. Truth is the index-0 ML-DSA-87 public key. A username is an alias. |
+| **Capability** | Authority granted for a specific action or resource. Nothing on the critical path without a covering capability. |
+| **Bootstrap capability** | Storyboard name **any**. Auto-minted to the first user on the first node. Do-anything on a fresh instance. |
+| **King** | The bootstrap role. The first holder has a human name: Helen. |
+| **G** | The single root information DID of the circle. |
+| **Wendy-link** | An information object that cites one or two `{DID, commit CID}` ends. Not a hyperlink. |
+| **Ground truth** | Durable name → head on Identity; content bytes on IPFS. OTP executes and checks. Godot stores no durable head. |
+| **Godot** | Thin physical-world veneer. It calls OTP HTTP. |
+| **Lab harness** | Disposable Docker Compose topology. Labelled as harness, not product architecture. |
+| **RINA** | Programme networking path. Later overlay. The first lab path remains TCP/IP. |
+
+These September spellings are canonical in bricks, lenses, Lean modules, and the website.
+
+## Conceptual layer (working names)
+
+The following ideas belong in CONCRETE. They are not a separate standard. The spellings below are working names for this documentation test. They may change. The concepts stay.
+
+| Working name | Idea |
+|--------------|------|
+| **Space-time piece** | HQDM already says a thing is a piece of space-time. A claim names the region and interval it is about. |
+| **Possibilia** | The histories still compatible with the evidence a party holds. |
+| **Quantale** | An ordered combination rule so local judgements can be fused without a central editor. |
+| **Scoped close** | A claim may be treated as settled only inside a declared scope: parties, extent, and capability. |
+| **Recorded conflict** | Disagreement is stored. A four-valued reading (true, false, neither, both) is one way to do that. |
+| **CHERI / seL4** | Product isolation story for a node. Still paper in the September prototype. |
+| **Session** | A short-lived binding of a principal to a node, an extent, and a capability set. |
+
+Do not brand this layer as FQ2S. Do not treat Operation North Sea Drift as the CONCRETE scene. Helen and Alice remain the running example.
+
+## Layers
+
+1. **Programme** — CONCRETE, ground truth, lab harness.
+2. **Names and people** — DID, principal, Circle of Trust.
+3. **Objects** — info object, data, ContentHead, Wendy-link.
+4. **Authority** — capability and bootstrap capability.
+5. **Conceptual** — space-time, possibilia, Quantale, scoped close, recorded conflict.
+6. **Veneer and scene** — Godot, Helen and Alice.
+7. **Later paper** — CHERI, seL4, RINA, session, and the Lean kernel track.
+
+A brick may depend only on bricks in the same or an earlier layer. `tools/build_graph.py` rejects a missing prerequisite and any cycle.
+
+## Documentation corpus
+
+- `docs/bricks/` holds one concept per file. Each file is a graph node.
+- `docs/lenses/` holds role briefings.
+- `docs/concept_graph.json` is generated. The synthesis engine walks it.
+
+A query has the form: *I am an X, I am interested in Y, and my question is Z.* The engine selects matching bricks, pulls transitive prerequisites in topological order, applies the lens for X, and returns a Markdown briefing. When `GEMINI_API_KEY` is unset, stitching is deterministic and offline.
+
+September already has long-form docs and ADRs. December tests a stronger documentation shape: short bricks, explicit prerequisites, and briefings assembled for a named reader.
+
+## Software and formal verification track
+
+Placeholders live under `prototypes/`:
+
+- `prototypes/lean4-kernel/` — Lean 4 structures for DID, ContentHead, principal, capability, and the conceptual placeholders.
+- `prototypes/smt-overlap-sim/` — later checks on capability coverage, name/head consistency, and space-time overlap.
+- `prototypes/node-runtime/` — later node runtime notes. September’s OTP runtime stays in `sep_26_concrete`.
+
+## Runtime posture
+
+The public site is static HTML, CSS, and vanilla JavaScript, suitable for GitHub Pages. Synthesis runs on a Python service that scales to zero. There are no user accounts, comment boxes, or feedback forms.
+
+## Running example
+
+Every brick ties back to **Helen and Alice**, specified in [RUNNING_EXAMPLE.md](RUNNING_EXAMPLE.md). Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering capability is refused.

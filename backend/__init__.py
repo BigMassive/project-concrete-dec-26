@@ -1,0 +1,1 @@
+"""CONCRETE December synthesis backend."""

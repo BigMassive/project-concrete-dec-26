@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Project Concrete December 26</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation test</p>
+    <h1>Project Concrete December 26</h1>
+    <p class="deck">Ask for a briefing assembled from the concept graph. The same bricks serve a newcomer, an operator, and a formalist; the lens and the depth change.</p>
+  </header>
+
+  <main>
+    <form id="builder" class="builder" autocomplete="off">
+      <p class="sentence">
+        I am a
+        <label class="sr-only" for="role">Role</label>
+        <select id="role" name="role">
+          <option value="newcomer">newcomer</option>
+          <option value="architect">systems architect</option>
+          <option value="operator">circle operator</option>
+          <option value="formalist">formal methods reader</option>
+          <option value="security">security engineer</option>
+          <option value="implementer">implementer</option>
+        </select>,
+        interested in
+        <span id="topics" class="chips" role="group" aria-label="Topics"></span>,
+        at
+        <label class="sr-only" for="depth">Depth</label>
+        <select id="depth" name="depth">
+          <option value="brief">brief</option>
+          <option value="deep">deep</option>
+          <option value="spec">spec</option>
+        </select>
+        depth, and my question is:
+        <label class="sr-only" for="question">Question</label>
+        <input id="question" name="question" type="text" maxlength="400" placeholder="May Alice advance Helen's information object?"/>
+      </p>
+      <div class="actions">
+        <button type="submit" id="ask">Build briefing</button>
+        <button type="button" id="pdf" disabled>Download PDF</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+    <p id="meta" class="meta" hidden></p>
+    <article id="briefing" class="briefing" hidden></article>
+  </main>
+
+  <footer>
+    <p>Helen and Alice are the running scene: genesis, admission, login, authoring, and a fail-closed capability check. No accounts, no comments.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

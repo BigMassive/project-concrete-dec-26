@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.modal/
+*.pdf
+.DS_Store
+site/.cache/
+prototypes/lean4-kernel/.lake/
