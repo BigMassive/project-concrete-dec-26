@@ -84,8 +84,15 @@ _CACHE: dict[str, dict[str, Any]] = {}
 
 
 def _is_inside_repo(path: Path) -> bool:
+    resolved = path.resolve()
+    home_config = (Path.home() / ".config").resolve()
     try:
-        path.resolve().relative_to(ROOT.resolve())
+        resolved.relative_to(home_config)
+        return False
+    except ValueError:
+        pass
+    try:
+        resolved.relative_to(ROOT.resolve())
         return True
     except ValueError:
         return False

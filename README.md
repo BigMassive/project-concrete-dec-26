@@ -68,7 +68,7 @@ python3 -m http.server 8080 --directory site
 
 Then open [http://127.0.0.1:8080](http://127.0.0.1:8080).
 
-`site/config.js` sets the generator URL to `http://127.0.0.1:8001`. Change that after the backend is deployed. Static pages work even when the generator is down.
+`site/config.js` points the public generator at the Modal URL. For a local-only demo, set it to `http://127.0.0.1:8001`. Static pages work even when the generator is down.
 
 If no Gemini key is available, `/synthesize` returns a grounded offline draft. The live model is `gemini-3.8-flash` through the `google-genai` SDK. Uncached live calls are limited to 5 per IP per hour.
 
@@ -84,7 +84,7 @@ modal deploy backend/modal_app.py
 
 Create the Modal secret from a key that is already outside the repository. Do not write that key into a file in the tree in order to deploy.
 
-The secret is optional. Without it the deployed app stays in offline stitch mode. After deploy, put the Modal URL in `site/config.js`.
+The secret is optional. Without it the deployed app stays in offline stitch mode. After deploy, put the Modal URL in `site/config.js`. If a redeploy leaves an old container running, stop that container so the new code is served.
 
 Frontend on GitHub Pages: publish from the `main` branch and the repository root. The root `index.html` sends readers to `site/`. Rebuild the graph and the site before pushing.
 

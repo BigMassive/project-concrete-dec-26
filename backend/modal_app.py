@@ -14,7 +14,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
-ROOT = Path(__file__).resolve().parents[1]
+LOCAL_ROOT = Path(__file__).resolve().parents[1]
+REMOTE_ROOT = Path("/opt/concrete")
+ROOT = REMOTE_ROOT if (REMOTE_ROOT / "backend").is_dir() else LOCAL_ROOT
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -102,9 +104,12 @@ def synthesize_pdf(body: SynthesizeRequest, request: Request) -> Response:
     )
 
 
-def _modal_app():
+try:
     import modal
-
+except ImportError:
+    modal = None
+    app = None
+else:
     image = (
         modal.Image.debian_slim(python_version="3.12")
         .apt_install("libpango-1.0-0", "libpangoft2-1.0-0", "libharfbuzz0b", "libffi-dev")
@@ -117,14 +122,26 @@ def _modal_app():
             "weasyprint",
             "google-genai",
         )
-        .add_local_dir(str(ROOT / "docs"), remote_path="/root/docs")
-        .add_local_dir(str(ROOT / "backend"), remote_path="/root/backend")
-        .add_local_dir(str(ROOT / "tools"), remote_path="/root/tools")
+        .add_local_dir(str(LOCAL_ROOT / "docs"), remote_path="/opt/concrete/docs", copy=True)
+        .add_local_dir(str(LOCAL_ROOT / "backend"), remote_path="/opt/concrete/backend", copy=True)
+        .add_local_dir(str(LOCAL_ROOT / "tools"), remote_path="/opt/concrete/tools", copy=True)
+        .add_local_file(
+            str(LOCAL_ROOT / "ARCHITECTURE_CHARTER.md"),
+            remote_path="/opt/concrete/ARCHITECTURE_CHARTER.md",
+            copy=True,
+        )
+        .add_local_file(
+            str(LOCAL_ROOT / "RUNNING_EXAMPLE.md"),
+            remote_path="/opt/concrete/RUNNING_EXAMPLE.md",
+            copy=True,
+        )
     )
     app = modal.App("project-concrete-dec-26")
     secrets = []
     try:
-        secrets.append(modal.Secret.from_name("gemini-api-key"))
+        gemini_secret = modal.Secret.from_name("gemini-api-key")
+        gemini_secret.hydrate()
+        secrets.append(gemini_secret)
     except Exception:
         secrets = []
 
@@ -137,11 +154,3 @@ def _modal_app():
     @modal.asgi_app()
     def fastapi_app():
         return web_app
-
-    return app
-
-
-try:
-    app = _modal_app()
-except Exception:
-    app = None
