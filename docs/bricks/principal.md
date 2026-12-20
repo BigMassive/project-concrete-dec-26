@@ -2,7 +2,6 @@
 id: principal
 title: Principal
 layer: names
-audiences: [newcomer, architect, security, implementer, operator]
 prerequisites: [concrete]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]
@@ -19,7 +18,7 @@ The master seed is issued once, outside the system. HKDF derives keypairs by ind
 
 OTP still trusts `principal_id` on some September paths until signed HTTP lands. Briefings must say so. A pretty login screen is not ML-DSA session binding.
 
-Security readers should not treat D1 membership as a substitute for the key. Architects should not put the username in the capability record as the holder. Implementers should encode the public key the same way everywhere.
+D1 membership is not a substitute for the key. The username does not belong in the capability record as the holder. The public key is encoded the same way everywhere.
 
 ## Tie-in to Helen and Alice
 

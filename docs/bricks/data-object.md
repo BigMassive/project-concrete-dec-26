@@ -2,7 +2,6 @@
 id: data-object
 title: Data
 layer: objects
-audiences: [architect, implementer, security, operator]
 prerequisites: [did]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]
@@ -19,7 +18,7 @@ A data blob still carries bytes and a `describes` citation, except the foundatio
 
 September’s temporary debugging grant put `everyone` on the read tree of Wendy-links that end on early data. That grant is labelled. It is not the long-term access rule for data. The long-term rule is the capability.
 
-Implementers should not add a read tree to D3 “for convenience”. Operators should not expect a data GET to return the payload the way an information GET does. Security readers should treat a leaked workspace CID as a capability question, not as a public document.
+D3 does not gain a read tree “for convenience”. A data GET does not return the payload the way an information GET does. A leaked workspace CID is a capability question, not a public document.
 
 ## Tie-in to Helen and Alice
 

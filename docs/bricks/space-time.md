@@ -2,7 +2,6 @@
 id: space-time
 title: Space-time piece
 layer: conceptual
-audiences: [newcomer, architect, formalist, operator, implementer]
 prerequisites: [concrete]
 conformance_tiers: [paper]
 lean4_modules: [Concrete.Core]

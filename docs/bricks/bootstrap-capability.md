@@ -2,7 +2,6 @@
 id: bootstrap-capability
 title: Bootstrap capability
 layer: authority
-audiences: [security, architect, operator, implementer, newcomer]
 prerequisites: [capability]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]

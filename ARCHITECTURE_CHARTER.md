@@ -28,7 +28,7 @@ Spellings follow the September vocabulary unless this charter says otherwise.
 | **Lab harness** | Disposable Docker Compose topology. Labelled as harness, not product architecture. |
 | **RINA** | Programme networking path. Later overlay. The first lab path remains TCP/IP. |
 
-These September spellings are canonical in bricks, lenses, Lean modules, and the website.
+These September spellings are canonical in bricks, Lean modules, and the website.
 
 ## Conceptual layer (working names)
 
@@ -60,13 +60,14 @@ A brick may depend only on bricks in the same or an earlier layer. `tools/build_
 
 ## Documentation corpus
 
-- `docs/bricks/` holds one concept per file. Each file is a graph node.
-- `docs/lenses/` holds role briefings.
+- `docs/bricks/` holds one concept per file. Each file is a graph node. Bricks do not carry reader personas.
+- `docs/overviews/` holds short static overviews.
+- `docs/bricks/documentation.md` documents the documentation, including later reminders and secret keys.
 - `docs/concept_graph.json` is generated. The synthesis engine walks it.
 
-A query has the form: *I am an X, I am interested in Y, and my question is Z.* The engine selects matching bricks, pulls transitive prerequisites in topological order, applies the lens for X, and returns a Markdown briefing. When `GEMINI_API_KEY` is unset, stitching is deterministic and offline.
+A request is a documentation prompt, optionally with a depth and topic hints. The engine selects matching bricks from the prompt and hints, pulls transitive prerequisites in topological order, and generates Markdown. When a Gemini key is available outside the repository, Gemini writes the documentation. When it is unset, the service returns a grounded offline draft.
 
-September already has long-form docs and ADRs. December tests a stronger documentation shape: short bricks, explicit prerequisites, and briefings assembled for a named reader.
+September already has long-form docs and ADRs. December tests a stronger documentation shape: short bricks, explicit prerequisites, static pages, and a generator grounded in the same graph.
 
 ## Software and formal verification track
 
@@ -78,7 +79,7 @@ Placeholders live under `prototypes/`:
 
 ## Runtime posture
 
-The public site is static HTML, CSS, and vanilla JavaScript, suitable for GitHub Pages. Synthesis runs on a Python service that scales to zero. There are no user accounts, comment boxes, or feedback forms.
+The public site is static HTML, CSS, and vanilla JavaScript, suitable for GitHub Pages. Synthesis runs on a Python service that scales to zero. There are no user accounts, comment boxes, or feedback forms. Secret keys stay outside the repository.
 
 ## Running example
 

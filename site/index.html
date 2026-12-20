@@ -5,54 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Project Concrete December 26</title>
   <link rel="stylesheet" href="styles.css"/>
+  <link rel="describedby" href="llms.txt"/>
 </head>
 <body>
   <header class="masthead">
-    <p class="kicker">CONCRETE documentation test</p>
+    <p class="kicker">CONCRETE documentation</p>
     <h1>Project Concrete December 26</h1>
-    <p class="deck">Ask for a briefing assembled from the concept graph. The same bricks serve a newcomer, an operator, and a formalist; the lens and the depth change.</p>
+    <p class="deck">A documentation test for CONCRETE. Static pages hold the corpus. The generator answers questions about this project. A copyable prompt lets you take a wider question to your own AI tool.</p>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="bricks/index.html">Bricks</a>
+      <a href="overviews/programme.html">Overviews</a>
+      <a href="bricks/documentation.html">How this works</a>
+      <a href="#ask">Ask</a>
+    </nav>
   </header>
 
   <main>
-    <form id="builder" class="builder" autocomplete="off">
-      <p class="sentence">
-        I am a
-        <label class="sr-only" for="role">Role</label>
-        <select id="role" name="role">
-          <option value="newcomer">newcomer</option>
-          <option value="architect">systems architect</option>
-          <option value="operator">circle operator</option>
-          <option value="formalist">formal methods reader</option>
-          <option value="security">security engineer</option>
-          <option value="implementer">implementer</option>
-        </select>,
-        interested in
-        <span id="topics" class="chips" role="group" aria-label="Topics"></span>,
-        at
-        <label class="sr-only" for="depth">Depth</label>
-        <select id="depth" name="depth">
-          <option value="brief">brief</option>
-          <option value="deep">deep</option>
-          <option value="spec">spec</option>
-        </select>
-        depth, and my question is:
-        <label class="sr-only" for="question">Question</label>
-        <input id="question" name="question" type="text" maxlength="400" placeholder="May Alice advance Helen's information object?"/>
-      </p>
-      <div class="actions">
-        <button type="submit" id="ask">Build briefing</button>
-        <button type="button" id="pdf" disabled>Download PDF</button>
-      </div>
-    </form>
+    <section>
+      <h2>Read the corpus</h2>
+      <p>Each brick is one concept, with a stable id and links to the bricks it depends on. Start with an overview, or open <a href="bricks/helen-alice.html">Helen and Alice</a> and <a href="bricks/documentation.html">how this documentation works</a>.</p>
+      <ul class="plain-list">
+        <li><a href="overviews/programme.html">Programme</a></li>
+        <li><a href="overviews/names-and-objects.html">Names and objects</a></li>
+        <li><a href="overviews/authority.html">Authority</a></li>
+        <li><a href="overviews/scene.html">Helen and Alice</a></li>
+        <li><a href="overviews/conceptual.html">Conceptual working names</a></li>
+        <li><a href="overviews/later-paper.html">Later paper</a></li>
+      </ul>
+    </section>
 
-    <p id="status" class="status" role="status"></p>
-    <p id="meta" class="meta" hidden></p>
-    <article id="briefing" class="briefing" hidden></article>
+    <section>
+      <h2>Use your own AI tool</h2>
+      <p>Copy this prompt, then add your question. The tool should treat this repository as the authority for CONCRETE claims. If you ask about the wider internet, that material should be labelled separately.</p>
+      <pre id="external-prompt" class="prompt-block">You are helping me read the CONCRETE documentation test in
+https://github.com/BigMassive/project-concrete-dec-26
+
+Start with ARCHITECTURE_CHARTER.md, RUNNING_EXAMPLE.md, and docs/bricks/documentation.md.
+Use docs/concept_graph.json to find prerequisites.
+Treat docs/bricks/ as the authority for CONCRETE claims.
+Keep these spellings: DID, ContentHead, principal, capability,
+Wendy-link, Circle of Trust, Helen, Alice.
+If the corpus does not cover something, say so. Do not invent architecture.
+If I ask about another system or the wider internet, label that separately
+from the CONCRETE claims.
+
+My question:
+</pre>
+      <button type="button" id="copy-prompt">Copy prompt</button>
+    </section>
+
+    <section id="ask">
+      <h2>Ask this project</h2>
+      <form id="builder" class="builder" autocomplete="off">
+        <label class="prompt-label" for="prompt">Documentation prompt</label>
+        <textarea id="prompt" name="prompt" rows="6" maxlength="4000" placeholder="Explain ContentHead, and say what Alice's first authoring does to the head."></textarea>
+        <div class="examples" id="examples" aria-label="Example prompts"></div>
+        <div class="controls">
+          <label>Depth
+            <select id="depth" name="depth">
+              <option value="brief">brief</option>
+              <option value="deep">deep</option>
+              <option value="spec">spec</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">Optional topic hints</p>
+        <div id="topics" class="chips" role="group" aria-label="Topic hints"></div>
+        <div class="actions">
+          <button type="submit" id="ask-button">Generate documentation</button>
+          <button type="button" id="pdf" disabled>Download PDF</button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status"></p>
+      <p id="meta" class="meta" hidden></p>
+      <article id="briefing" class="briefing" hidden></article>
+    </section>
   </main>
 
   <footer>
-    <p>Helen and Alice are the running scene: genesis, admission, login, authoring, and a fail-closed capability check. No accounts, no comments.</p>
+    <p>Grounded in the December concept graph. No accounts, no comments. Live generation uses Gemini when a key is present outside the repository.</p>
   </footer>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

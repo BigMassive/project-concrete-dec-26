@@ -2,7 +2,6 @@
 id: godot-veneer
 title: Godot veneer
 layer: scene
-audiences: [operator, implementer, architect, newcomer]
 prerequisites: [ground-truth]
 conformance_tiers: [slice]
 lean4_modules: []

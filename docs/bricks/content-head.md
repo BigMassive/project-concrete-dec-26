@@ -2,7 +2,6 @@
 id: content-head
 title: ContentHead
 layer: objects
-audiences: [architect, implementer, formalist, operator]
 prerequisites: [info-object, data-object]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]
@@ -19,7 +18,7 @@ When the Identity package is configured, OTP is not a second ledger for the head
 
 A failed head move must fail closed. If a Wendy-link cannot be written on both ends, the heads roll back to the commits that were current. The error names the refused DID.
 
-Formalists can model ContentHead as the mutable field of a named object in `Concrete.Core`. Implementers should submit the Identity update through a typed path, not by scraping a CLI. Operators should treat a stale plaque as a refresh bug until the backend head is checked.
+ContentHead can be modelled as the mutable field of a named object in `Concrete.Core`. The Identity update goes through a typed path, not by scraping a CLI. A stale plaque is a refresh bug until the backend head is checked.
 
 ## Tie-in to Helen and Alice
 

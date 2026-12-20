@@ -1,0 +1,49 @@
+# Project Concrete December 26
+
+> Documentation test for CONCRETE. Concept bricks are the authority. Working names may change. Secret keys are not in this repository.
+
+Start with the charter, the running example, and the documentation brick.
+
+## Core
+
+- [Architecture charter](corpus/ARCHITECTURE_CHARTER.md): Canonical words and layers
+- [Running example](corpus/RUNNING_EXAMPLE.md): Helen and Alice
+- [Documentation](corpus/bricks/documentation.md): How this corpus works, including later reminders and secret keys
+- [Concept graph](corpus/concept_graph.json): Brick ids, layers, and prerequisites
+
+## Overviews
+
+- [programme](corpus/overviews/programme.md)
+- [names-and-objects](corpus/overviews/names-and-objects.md)
+- [authority](corpus/overviews/authority.md)
+- [scene](corpus/overviews/scene.md)
+- [conceptual](corpus/overviews/conceptual.md)
+- [later-paper](corpus/overviews/later-paper.md)
+
+## Bricks
+
+- [CONCRETE](corpus/bricks/concrete.md): `concrete`
+- [Documentation](corpus/bricks/documentation.md): `documentation`
+- [Ground truth](corpus/bricks/ground-truth.md): `ground-truth`
+- [DID](corpus/bricks/did.md): `did`
+- [Data](corpus/bricks/data-object.md): `data-object`
+- [Godot veneer](corpus/bricks/godot-veneer.md): `godot-veneer`
+- [Info object](corpus/bricks/info-object.md): `info-object`
+- [ContentHead](corpus/bricks/content-head.md): `content-head`
+- [Lab harness](corpus/bricks/lab-harness.md): `lab-harness`
+- [Principal](corpus/bricks/principal.md): `principal`
+- [Capability](corpus/bricks/capability.md): `capability`
+- [Bootstrap capability](corpus/bricks/bootstrap-capability.md): `bootstrap-capability`
+- [CHERI](corpus/bricks/cheri.md): `cheri`
+- [Circle of Trust](corpus/bricks/circle-of-trust.md): `circle-of-trust`
+- [Lean 4 kernel track](corpus/bricks/lean4-kernel.md): `lean4-kernel`
+- [RINA](corpus/bricks/rina.md): `rina`
+- [seL4](corpus/bricks/sel4.md): `sel4`
+- [Space-time piece](corpus/bricks/space-time.md): `space-time`
+- [Possibilia](corpus/bricks/possibilia.md): `possibilia`
+- [Quantale](corpus/bricks/quantale.md): `quantale`
+- [Scoped close](corpus/bricks/scoped-close.md): `scoped-close`
+- [Recorded conflict](corpus/bricks/recorded-conflict.md): `recorded-conflict`
+- [Session](corpus/bricks/session.md): `session`
+- [Wendy-link](corpus/bricks/wendy-link.md): `wendy-link`
+- [Helen and Alice](corpus/bricks/helen-alice.md): `helen-alice`

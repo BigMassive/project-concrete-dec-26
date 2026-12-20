@@ -1,8 +1,9 @@
 {
-  "generated_at": "2026-12-19T16:49:32.107783+00:00",
-  "brick_count": 24,
+  "generated_at": "2026-12-20T10:33:13.368720+00:00",
+  "brick_count": 25,
   "order": [
     "concrete",
+    "documentation",
     "ground-truth",
     "did",
     "data-object",
@@ -32,13 +33,6 @@
       "id": "bootstrap-capability",
       "title": "Bootstrap capability",
       "layer": "authority",
-      "audiences": [
-        "security",
-        "architect",
-        "operator",
-        "implementer",
-        "newcomer"
-      ],
       "prerequisites": [
         "capability"
       ],
@@ -55,14 +49,6 @@
       "id": "capability",
       "title": "Capability",
       "layer": "authority",
-      "audiences": [
-        "security",
-        "architect",
-        "implementer",
-        "operator",
-        "formalist",
-        "newcomer"
-      ],
       "prerequisites": [
         "principal"
       ],
@@ -79,12 +65,6 @@
       "id": "cheri",
       "title": "CHERI",
       "layer": "later",
-      "audiences": [
-        "security",
-        "implementer",
-        "architect",
-        "formalist"
-      ],
       "prerequisites": [
         "capability"
       ],
@@ -99,13 +79,6 @@
       "id": "circle-of-trust",
       "title": "Circle of Trust",
       "layer": "names",
-      "audiences": [
-        "architect",
-        "operator",
-        "security",
-        "newcomer",
-        "implementer"
-      ],
       "prerequisites": [
         "did",
         "principal"
@@ -121,14 +94,6 @@
       "id": "concrete",
       "title": "CONCRETE",
       "layer": "programme",
-      "audiences": [
-        "newcomer",
-        "architect",
-        "operator",
-        "formalist",
-        "security",
-        "implementer"
-      ],
       "prerequisites": [],
       "conformance_tiers": [
         "paper"
@@ -141,12 +106,6 @@
       "id": "content-head",
       "title": "ContentHead",
       "layer": "objects",
-      "audiences": [
-        "architect",
-        "implementer",
-        "formalist",
-        "operator"
-      ],
       "prerequisites": [
         "info-object",
         "data-object"
@@ -164,12 +123,6 @@
       "id": "data-object",
       "title": "Data",
       "layer": "objects",
-      "audiences": [
-        "architect",
-        "implementer",
-        "security",
-        "operator"
-      ],
       "prerequisites": [
         "did"
       ],
@@ -186,14 +139,6 @@
       "id": "did",
       "title": "DID",
       "layer": "names",
-      "audiences": [
-        "newcomer",
-        "architect",
-        "implementer",
-        "formalist",
-        "operator",
-        "security"
-      ],
       "prerequisites": [
         "ground-truth"
       ],
@@ -206,16 +151,24 @@
       "example_scene": "helen-alice",
       "path": "docs/bricks/did.md"
     },
+    "documentation": {
+      "id": "documentation",
+      "title": "Documentation",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/documentation.md"
+    },
     "godot-veneer": {
       "id": "godot-veneer",
       "title": "Godot veneer",
       "layer": "scene",
-      "audiences": [
-        "operator",
-        "implementer",
-        "architect",
-        "newcomer"
-      ],
       "prerequisites": [
         "ground-truth"
       ],
@@ -230,14 +183,6 @@
       "id": "ground-truth",
       "title": "Ground truth",
       "layer": "programme",
-      "audiences": [
-        "architect",
-        "implementer",
-        "operator",
-        "security",
-        "formalist",
-        "newcomer"
-      ],
       "prerequisites": [
         "concrete"
       ],
@@ -254,14 +199,6 @@
       "id": "helen-alice",
       "title": "Helen and Alice",
       "layer": "scene",
-      "audiences": [
-        "newcomer",
-        "operator",
-        "architect",
-        "implementer",
-        "security",
-        "formalist"
-      ],
       "prerequisites": [
         "bootstrap-capability",
         "circle-of-trust",
@@ -281,13 +218,6 @@
       "id": "info-object",
       "title": "Info object",
       "layer": "objects",
-      "audiences": [
-        "architect",
-        "implementer",
-        "operator",
-        "formalist",
-        "newcomer"
-      ],
       "prerequisites": [
         "did"
       ],
@@ -304,12 +234,6 @@
       "id": "lab-harness",
       "title": "Lab harness",
       "layer": "programme",
-      "audiences": [
-        "implementer",
-        "architect",
-        "operator",
-        "newcomer"
-      ],
       "prerequisites": [
         "ground-truth"
       ],
@@ -324,11 +248,6 @@
       "id": "lean4-kernel",
       "title": "Lean 4 kernel track",
       "layer": "later",
-      "audiences": [
-        "formalist",
-        "implementer",
-        "architect"
-      ],
       "prerequisites": [
         "did",
         "capability",
@@ -347,12 +266,6 @@
       "id": "possibilia",
       "title": "Possibilia",
       "layer": "conceptual",
-      "audiences": [
-        "newcomer",
-        "architect",
-        "formalist",
-        "operator"
-      ],
       "prerequisites": [
         "space-time"
       ],
@@ -367,13 +280,6 @@
       "id": "principal",
       "title": "Principal",
       "layer": "names",
-      "audiences": [
-        "newcomer",
-        "architect",
-        "security",
-        "implementer",
-        "operator"
-      ],
       "prerequisites": [
         "concrete"
       ],
@@ -390,11 +296,6 @@
       "id": "quantale",
       "title": "Quantale",
       "layer": "conceptual",
-      "audiences": [
-        "architect",
-        "formalist",
-        "implementer"
-      ],
       "prerequisites": [
         "possibilia"
       ],
@@ -409,13 +310,6 @@
       "id": "recorded-conflict",
       "title": "Recorded conflict",
       "layer": "conceptual",
-      "audiences": [
-        "newcomer",
-        "architect",
-        "operator",
-        "formalist",
-        "security"
-      ],
       "prerequisites": [
         "possibilia",
         "scoped-close"
@@ -433,12 +327,6 @@
       "id": "rina",
       "title": "RINA",
       "layer": "later",
-      "audiences": [
-        "architect",
-        "implementer",
-        "security",
-        "formalist"
-      ],
       "prerequisites": [
         "circle-of-trust"
       ],
@@ -453,13 +341,6 @@
       "id": "scoped-close",
       "title": "Scoped close",
       "layer": "conceptual",
-      "audiences": [
-        "architect",
-        "security",
-        "operator",
-        "formalist",
-        "implementer"
-      ],
       "prerequisites": [
         "capability",
         "space-time"
@@ -475,12 +356,6 @@
       "id": "sel4",
       "title": "seL4",
       "layer": "later",
-      "audiences": [
-        "security",
-        "implementer",
-        "architect",
-        "formalist"
-      ],
       "prerequisites": [
         "cheri"
       ],
@@ -495,12 +370,6 @@
       "id": "session",
       "title": "Session",
       "layer": "later",
-      "audiences": [
-        "operator",
-        "security",
-        "implementer",
-        "architect"
-      ],
       "prerequisites": [
         "principal",
         "scoped-close"
@@ -516,13 +385,6 @@
       "id": "space-time",
       "title": "Space-time piece",
       "layer": "conceptual",
-      "audiences": [
-        "newcomer",
-        "architect",
-        "formalist",
-        "operator",
-        "implementer"
-      ],
       "prerequisites": [
         "concrete"
       ],
@@ -539,13 +401,6 @@
       "id": "wendy-link",
       "title": "Wendy-link",
       "layer": "objects",
-      "audiences": [
-        "architect",
-        "implementer",
-        "operator",
-        "formalist",
-        "newcomer"
-      ],
       "prerequisites": [
         "info-object",
         "data-object"

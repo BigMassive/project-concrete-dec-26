@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""Render static overview and brick pages into site/ from the Markdown corpus."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+BRICKS_DIR = ROOT / "docs" / "bricks"
+OVERVIEWS_DIR = ROOT / "docs" / "overviews"
+GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
+CORPUS = SITE / "corpus"
+
+LAYER_TITLES = {
+    "programme": "Programme",
+    "names": "Names and people",
+    "objects": "Objects",
+    "authority": "Authority",
+    "conceptual": "Conceptual working names",
+    "scene": "Veneer and scene",
+    "later": "Later paper",
+}
+
+OVERVIEW_ORDER = (
+    "programme",
+    "names-and-objects",
+    "authority",
+    "scene",
+    "conceptual",
+    "later-paper",
+)
+
+
+def strip_frontmatter(text: str) -> str:
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        if len(parts) == 3:
+            return parts[2].strip()
+    return text.strip()
+
+
+def inline(text: str) -> str:
+    escaped = html.escape(text)
+    escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
+    escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(
+        r"\[([^\]]+)\]\(([^)]+)\)",
+        lambda match: f'<a href="{html.escape(rewrite_href(match.group(2)))}">{match.group(1)}</a>',
+        escaped,
+    )
+    return escaped
+
+
+def rewrite_href(href: str) -> str:
+    if href.startswith("http://") or href.startswith("https://"):
+        return href
+    if href.endswith(".md"):
+        name = Path(href).name
+        if name == "RUNNING_EXAMPLE.md":
+            return "../corpus/RUNNING_EXAMPLE.md" if href.startswith("../") else "corpus/RUNNING_EXAMPLE.md"
+        if "/bricks/" in href or href.startswith("../bricks/") or href.startswith("docs/bricks/"):
+            stem = Path(href).stem
+            prefix = "../bricks/" if href.startswith("../") else "bricks/"
+            return f"{prefix}{stem}.html"
+        if href.startswith("../../"):
+            return "../corpus/" + Path(href).name
+    return href
+
+
+def markdown_to_html(markdown: str) -> str:
+    lines = markdown.replace("\r\n", "\n").split("\n")
+    out: list[str] = []
+    paragraph: list[str] = []
+    in_list = False
+    in_olist = False
+    in_quote = False
+
+    def flush_paragraph() -> None:
+        nonlocal paragraph
+        if paragraph:
+            out.append(f"<p>{inline(' '.join(paragraph))}</p>")
+            paragraph = []
+
+    def close_list() -> None:
+        nonlocal in_list, in_olist
+        if in_list:
+            out.append("</ul>")
+            in_list = False
+        if in_olist:
+            out.append("</ol>")
+            in_olist = False
+
+    def close_quote() -> None:
+        nonlocal in_quote
+        if in_quote:
+            out.append("</blockquote>")
+            in_quote = False
+
+    for line in lines:
+        if not line.strip():
+            flush_paragraph()
+            close_list()
+            close_quote()
+            continue
+        if line.startswith("> "):
+            flush_paragraph()
+            close_list()
+            if not in_quote:
+                out.append("<blockquote>")
+                in_quote = True
+            out.append(f"<p>{inline(line[2:])}</p>")
+            continue
+        close_quote()
+        if line.startswith("### "):
+            flush_paragraph()
+            close_list()
+            out.append(f"<h3>{inline(line[4:])}</h3>")
+            continue
+        if line.startswith("## "):
+            flush_paragraph()
+            close_list()
+            out.append(f"<h2>{inline(line[3:])}</h2>")
+            continue
+        if line.startswith("# "):
+            flush_paragraph()
+            close_list()
+            out.append(f"<h1>{inline(line[2:])}</h1>")
+            continue
+        if line.startswith("- "):
+            flush_paragraph()
+            if in_olist:
+                close_list()
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            out.append(f"<li>{inline(line[2:])}</li>")
+            continue
+        numbered = re.match(r"^\d+\.\s+(.*)$", line)
+        if numbered:
+            flush_paragraph()
+            if in_list:
+                close_list()
+            if not in_olist:
+                out.append("<ol>")
+                in_olist = True
+            out.append(f"<li>{inline(numbered.group(1))}</li>")
+            continue
+        close_list()
+        paragraph.append(line.strip())
+    flush_paragraph()
+    close_list()
+    close_quote()
+    return "\n".join(out)
+
+
+def page(title: str, body: str, *, depth: int = 0) -> str:
+    prefix = "../" * depth
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{html.escape(title)} · Project Concrete December 26</title>
+  <link rel="stylesheet" href="{prefix}styles.css"/>
+  <link rel="describedby" href="{prefix}llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="{prefix}index.html">Home</a>
+      <a href="{prefix}bricks/index.html">Bricks</a>
+      <a href="{prefix}overviews/programme.html">Overviews</a>
+      <a href="{prefix}bricks/documentation.html">How this works</a>
+      <a href="{prefix}index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+{body}
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>
+"""
+
+
+def link_list(ids: list[str], graph: dict, *, depth: int) -> str:
+    if not ids:
+        return "<p class=\"muted\">None.</p>"
+    prefix = "../" * depth
+    items = []
+    for brick_id in ids:
+        title = graph["bricks"][brick_id]["title"]
+        items.append(f'<li><a href="{prefix}bricks/{brick_id}.html">{html.escape(title)}</a> <code>{brick_id}</code></li>')
+    return "<ul>\n" + "\n".join(items) + "\n</ul>"
+
+
+def used_by(graph: dict, brick_id: str) -> list[str]:
+    found = []
+    for other_id, brick in graph["bricks"].items():
+        if brick_id in brick["prerequisites"]:
+            found.append(other_id)
+    return [brick_id for brick_id in graph["order"] if brick_id in found]
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def copy_corpus() -> None:
+    if CORPUS.exists():
+        shutil.rmtree(CORPUS)
+    CORPUS.mkdir(parents=True)
+    shutil.copy2(ROOT / "ARCHITECTURE_CHARTER.md", CORPUS / "ARCHITECTURE_CHARTER.md")
+    shutil.copy2(ROOT / "RUNNING_EXAMPLE.md", CORPUS / "RUNNING_EXAMPLE.md")
+    shutil.copy2(GRAPH_PATH, CORPUS / "concept_graph.json")
+    bricks_out = CORPUS / "bricks"
+    bricks_out.mkdir()
+    for path in sorted(BRICKS_DIR.glob("*.md")):
+        shutil.copy2(path, bricks_out / path.name)
+    overviews_out = CORPUS / "overviews"
+    overviews_out.mkdir()
+    for path in sorted(OVERVIEWS_DIR.glob("*.md")):
+        shutil.copy2(path, overviews_out / path.name)
+
+
+def build_llms(graph: dict) -> str:
+    lines = [
+        "# Project Concrete December 26",
+        "",
+        "> Documentation test for CONCRETE. Concept bricks are the authority. Working names may change. Secret keys are not in this repository.",
+        "",
+        "Start with the charter, the running example, and the documentation brick.",
+        "",
+        "## Core",
+        "",
+        "- [Architecture charter](corpus/ARCHITECTURE_CHARTER.md): Canonical words and layers",
+        "- [Running example](corpus/RUNNING_EXAMPLE.md): Helen and Alice",
+        "- [Documentation](corpus/bricks/documentation.md): How this corpus works, including later reminders and secret keys",
+        "- [Concept graph](corpus/concept_graph.json): Brick ids, layers, and prerequisites",
+        "",
+        "## Overviews",
+        "",
+    ]
+    for name in OVERVIEW_ORDER:
+        lines.append(f"- [{name}](corpus/overviews/{name}.md)")
+    lines.extend(["", "## Bricks", ""])
+    for brick_id in graph["order"]:
+        title = graph["bricks"][brick_id]["title"]
+        lines.append(f"- [{title}](corpus/bricks/{brick_id}.md): `{brick_id}`")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    if not GRAPH_PATH.is_file():
+        print("build_site failed: run python tools/build_graph.py first", file=sys.stderr)
+        return 1
+    graph = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
+    copy_corpus()
+
+    index_items = []
+    for layer, title in LAYER_TITLES.items():
+        ids = [brick_id for brick_id in graph["order"] if graph["bricks"][brick_id]["layer"] == layer]
+        if not ids:
+            continue
+        index_items.append(f"<h2>{html.escape(title)}</h2>")
+        index_items.append(link_list(ids, graph, depth=1))
+    write(
+        SITE / "bricks" / "index.html",
+        page("Bricks", "<h1>Concept bricks</h1>\n<p>Each brick is one concept. Follow depends-on and used-by links.</p>\n" + "\n".join(index_items), depth=1),
+    )
+
+    for brick_id, brick in graph["bricks"].items():
+        body = strip_frontmatter((BRICKS_DIR / f"{brick_id}.md").read_text(encoding="utf-8"))
+        related = [
+            f'<p class="meta-line"><strong>Id:</strong> <code>{brick_id}</code> · <strong>Layer:</strong> {html.escape(brick["layer"])}</p>',
+            "<h2>Depends on</h2>",
+            link_list(brick["prerequisites"], graph, depth=1),
+            "<h2>Used by</h2>",
+            link_list(used_by(graph, brick_id), graph, depth=1),
+            markdown_to_html(body),
+        ]
+        write(SITE / "bricks" / f"{brick_id}.html", page(brick["title"], "\n".join(related), depth=1))
+
+    for name in OVERVIEW_ORDER:
+        source = OVERVIEWS_DIR / f"{name}.md"
+        body = markdown_to_html(source.read_text(encoding="utf-8"))
+        write(SITE / "overviews" / f"{name}.html", page(name, body, depth=1))
+
+    write(SITE / "llms.txt", build_llms(graph))
+    root_llms = [
+        "# Project Concrete December 26",
+        "",
+        "> Documentation test for CONCRETE. Concept bricks are the authority. Working names may change. Secret keys are not in this repository.",
+        "",
+        "Start with the charter, the running example, and the documentation brick.",
+        "",
+        "## Core",
+        "",
+        "- [Architecture charter](ARCHITECTURE_CHARTER.md): Canonical words and layers",
+        "- [Running example](RUNNING_EXAMPLE.md): Helen and Alice",
+        "- [Documentation](docs/bricks/documentation.md): How this corpus works, including later reminders and secret keys",
+        "- [Concept graph](docs/concept_graph.json): Brick ids, layers, and prerequisites",
+        "",
+        "## Overviews",
+        "",
+    ]
+    for name in OVERVIEW_ORDER:
+        root_llms.append(f"- [{name}](docs/overviews/{name}.md)")
+    root_llms.extend(["", "## Bricks", ""])
+    for brick_id in graph["order"]:
+        title = graph["bricks"][brick_id]["title"]
+        root_llms.append(f"- [{title}](docs/bricks/{brick_id}.md): `{brick_id}`")
+    root_llms.append("")
+    write(ROOT / "llms.txt", "\n".join(root_llms))
+    print(f"wrote site pages for {graph['brick_count']} bricks")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

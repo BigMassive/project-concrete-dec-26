@@ -2,7 +2,6 @@
 id: cheri
 title: CHERI
 layer: later
-audiences: [security, implementer, architect, formalist]
 prerequisites: [capability]
 conformance_tiers: [paper]
 lean4_modules: []

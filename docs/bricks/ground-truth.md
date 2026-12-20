@@ -2,7 +2,6 @@
 id: ground-truth
 title: Ground truth
 layer: programme
-audiences: [architect, implementer, operator, security, formalist, newcomer]
 prerequisites: [concrete]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]
@@ -19,7 +18,7 @@ Three stores hold three kinds of fact. Identity and IPFS are the Circle of Trust
 
 When Identity is not configured, September kept a lab DID path so a test could run without Docker. New work uses the configured path. December documents that split so a briefing does not treat the leftover lab DID as the product name.
 
-Operators should refresh from the backend after a mutate. Architects should reject any design that lets Godot remember a head across a restart. Implementers should label caches as caches.
+After a mutate, the plaque is refreshed from the backend. Godot does not remember a head across a restart. Caches are labelled as caches.
 
 ## Tie-in to Helen and Alice
 

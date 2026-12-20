@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from backend.engine import cache_key, normalize_request, render_pdf, synthesize
+from backend.engine import cache_key, gemini_key, normalize_request, render_pdf, synthesize
 
 RATE_LIMIT = 5
 RATE_WINDOW_SECONDS = 3600
@@ -26,9 +26,9 @@ _live_hits: dict[str, deque[float]] = defaultdict(deque)
 
 
 class SynthesizeRequest(BaseModel):
-    role: str = "newcomer"
     topics: list[str] = Field(default_factory=list)
     depth: str = "brief"
+    prompt: str = ""
     question: str = ""
 
 
@@ -52,7 +52,7 @@ def _client_ip(request: Request) -> str:
 
 
 def _enforce_live_rate_limit(request: Request, payload: dict[str, Any]) -> None:
-    if not os.environ.get("GEMINI_API_KEY", "").strip():
+    if not gemini_key():
         return
     from backend.engine import _CACHE
 
@@ -73,7 +73,7 @@ def _enforce_live_rate_limit(request: Request, payload: dict[str, Any]) -> None:
 
 @web_app.get("/health")
 def health() -> dict[str, str]:
-    mode = "gemini" if os.environ.get("GEMINI_API_KEY", "").strip() else "offline"
+    mode = "gemini" if gemini_key() else "offline"
     return {"status": "ok", "mode": mode}
 
 

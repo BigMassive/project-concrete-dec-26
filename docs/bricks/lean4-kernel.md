@@ -2,7 +2,6 @@
 id: lean4-kernel
 title: Lean 4 kernel track
 layer: later
-audiences: [formalist, implementer, architect]
 prerequisites: [did, capability, content-head]
 conformance_tiers: [stub]
 lean4_modules: [Concrete.Core]

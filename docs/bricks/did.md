@@ -2,7 +2,6 @@
 id: did
 title: DID
 layer: names
-audiences: [newcomer, architect, implementer, formalist, operator, security]
 prerequisites: [ground-truth]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]
@@ -19,7 +18,7 @@ The instance itself is a DID when it needs a name beyond the chain id. Another C
 
 Phase 1 September used `did:concrete:lab:…` while Identity was unconfigured. That leftover remains a lab method. Configured work uses `did:iota:…`. December briefings should say which path a sentence is about.
 
-Formalists can treat the DID as the stable identifier in `Concrete.Core`. Implementers should never mint a second durable name for the same object “for the UI”. Operators discover DIDs; they do not rename them by editing a plaque.
+The DID is the stable identifier in `Concrete.Core`. A second durable name is not minted for the same object “for the UI”. Discovery finds DIDs. Editing a plaque does not rename them.
 
 ## Tie-in to Helen and Alice
 

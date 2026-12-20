@@ -1,0 +1,416 @@
+{
+  "generated_at": "2026-12-20T10:33:13.368720+00:00",
+  "brick_count": 25,
+  "order": [
+    "concrete",
+    "documentation",
+    "ground-truth",
+    "did",
+    "data-object",
+    "godot-veneer",
+    "info-object",
+    "content-head",
+    "lab-harness",
+    "principal",
+    "capability",
+    "bootstrap-capability",
+    "cheri",
+    "circle-of-trust",
+    "lean4-kernel",
+    "rina",
+    "sel4",
+    "space-time",
+    "possibilia",
+    "quantale",
+    "scoped-close",
+    "recorded-conflict",
+    "session",
+    "wendy-link",
+    "helen-alice"
+  ],
+  "bricks": {
+    "bootstrap-capability": {
+      "id": "bootstrap-capability",
+      "title": "Bootstrap capability",
+      "layer": "authority",
+      "prerequisites": [
+        "capability"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/bootstrap-capability.md"
+    },
+    "capability": {
+      "id": "capability",
+      "title": "Capability",
+      "layer": "authority",
+      "prerequisites": [
+        "principal"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/capability.md"
+    },
+    "cheri": {
+      "id": "cheri",
+      "title": "CHERI",
+      "layer": "later",
+      "prerequisites": [
+        "capability"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/cheri.md"
+    },
+    "circle-of-trust": {
+      "id": "circle-of-trust",
+      "title": "Circle of Trust",
+      "layer": "names",
+      "prerequisites": [
+        "did",
+        "principal"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/circle-of-trust.md"
+    },
+    "concrete": {
+      "id": "concrete",
+      "title": "CONCRETE",
+      "layer": "programme",
+      "prerequisites": [],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/concrete.md"
+    },
+    "content-head": {
+      "id": "content-head",
+      "title": "ContentHead",
+      "layer": "objects",
+      "prerequisites": [
+        "info-object",
+        "data-object"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/content-head.md"
+    },
+    "data-object": {
+      "id": "data-object",
+      "title": "Data",
+      "layer": "objects",
+      "prerequisites": [
+        "did"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/data-object.md"
+    },
+    "did": {
+      "id": "did",
+      "title": "DID",
+      "layer": "names",
+      "prerequisites": [
+        "ground-truth"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/did.md"
+    },
+    "documentation": {
+      "id": "documentation",
+      "title": "Documentation",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/documentation.md"
+    },
+    "godot-veneer": {
+      "id": "godot-veneer",
+      "title": "Godot veneer",
+      "layer": "scene",
+      "prerequisites": [
+        "ground-truth"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/godot-veneer.md"
+    },
+    "ground-truth": {
+      "id": "ground-truth",
+      "title": "Ground truth",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/ground-truth.md"
+    },
+    "helen-alice": {
+      "id": "helen-alice",
+      "title": "Helen and Alice",
+      "layer": "scene",
+      "prerequisites": [
+        "bootstrap-capability",
+        "circle-of-trust",
+        "wendy-link",
+        "godot-veneer"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/helen-alice.md"
+    },
+    "info-object": {
+      "id": "info-object",
+      "title": "Info object",
+      "layer": "objects",
+      "prerequisites": [
+        "did"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/info-object.md"
+    },
+    "lab-harness": {
+      "id": "lab-harness",
+      "title": "Lab harness",
+      "layer": "programme",
+      "prerequisites": [
+        "ground-truth"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/lab-harness.md"
+    },
+    "lean4-kernel": {
+      "id": "lean4-kernel",
+      "title": "Lean 4 kernel track",
+      "layer": "later",
+      "prerequisites": [
+        "did",
+        "capability",
+        "content-head"
+      ],
+      "conformance_tiers": [
+        "stub"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/lean4-kernel.md"
+    },
+    "possibilia": {
+      "id": "possibilia",
+      "title": "Possibilia",
+      "layer": "conceptual",
+      "prerequisites": [
+        "space-time"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/possibilia.md"
+    },
+    "principal": {
+      "id": "principal",
+      "title": "Principal",
+      "layer": "names",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/principal.md"
+    },
+    "quantale": {
+      "id": "quantale",
+      "title": "Quantale",
+      "layer": "conceptual",
+      "prerequisites": [
+        "possibilia"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/quantale.md"
+    },
+    "recorded-conflict": {
+      "id": "recorded-conflict",
+      "title": "Recorded conflict",
+      "layer": "conceptual",
+      "prerequisites": [
+        "possibilia",
+        "scoped-close"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/recorded-conflict.md"
+    },
+    "rina": {
+      "id": "rina",
+      "title": "RINA",
+      "layer": "later",
+      "prerequisites": [
+        "circle-of-trust"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/rina.md"
+    },
+    "scoped-close": {
+      "id": "scoped-close",
+      "title": "Scoped close",
+      "layer": "conceptual",
+      "prerequisites": [
+        "capability",
+        "space-time"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/scoped-close.md"
+    },
+    "sel4": {
+      "id": "sel4",
+      "title": "seL4",
+      "layer": "later",
+      "prerequisites": [
+        "cheri"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/sel4.md"
+    },
+    "session": {
+      "id": "session",
+      "title": "Session",
+      "layer": "later",
+      "prerequisites": [
+        "principal",
+        "scoped-close"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/session.md"
+    },
+    "space-time": {
+      "id": "space-time",
+      "title": "Space-time piece",
+      "layer": "conceptual",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/space-time.md"
+    },
+    "wendy-link": {
+      "id": "wendy-link",
+      "title": "Wendy-link",
+      "layer": "objects",
+      "prerequisites": [
+        "info-object",
+        "data-object"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/bricks/wendy-link.md"
+    }
+  }
+}

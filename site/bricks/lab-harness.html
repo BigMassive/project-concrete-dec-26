@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Lab harness · Project Concrete December 26</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="describedby" href="../llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../bricks/index.html">Bricks</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../bricks/documentation.html">How this works</a>
+      <a href="../index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+<p class="meta-line"><strong>Id:</strong> <code>lab-harness</code> · <strong>Layer:</strong> programme</p>
+<h2>Depends on</h2>
+<ul>
+<li><a href="../bricks/ground-truth.html">Ground truth</a> <code>ground-truth</code></li>
+</ul>
+<h2>Used by</h2>
+<p class="muted">None.</p>
+<h1>Lab harness</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> The lab harness is the disposable Docker Compose topology that gives a prototype private IPFS and a local IOTA network. It is not the product node architecture. If a briefing mentions the harness, it must say so.</p>
+</blockquote>
+<p>September’s blank test starts clean and ends wiped. <code>session-up</code> starts IPFS and IOTA, publishes a new Identity package, and leaves OTP running. <code>session-down</code> stops the stack and wipes again. A named lab checkpoint continues one circle. It is a harness copy, not a second ledger.</p>
+<p>The harness may use a privileged lab supervisor for god-view: powered, boot stage, zeroised. That supervisor never holds the bootstrap capability. Product narrative remains equal peers. Four containers per node, vendored ledger trees, and a supervisor as mesh authority are residues December should not re-import as architecture.</p>
+<p>Required tools stay open source. Godot runs on the host. Stock IPFS and stock IOTA are stand-ins. Treating them as the final CONCRETE fabric is out of scope.</p>
+<p>December’s documentation site is not the lab harness. It briefs readers. It does not publish Identity packages or wipe <code>lab/data/</code>. September remains the tree that runs the lab until a later decision moves that work.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>Helen’s genesis needs a fresh instance: new chain id, new Identity package, empty circle. That freshness is a harness duty. Alice’s later login continues the same circle only if the harness was not wiped. A briefing that confuses those two starts will send an operator to the wrong command.</p>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>

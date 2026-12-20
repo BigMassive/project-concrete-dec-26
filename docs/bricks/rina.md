@@ -2,7 +2,6 @@
 id: rina
 title: RINA
 layer: later
-audiences: [architect, implementer, security, formalist]
 prerequisites: [circle-of-trust]
 conformance_tiers: [paper]
 lean4_modules: []

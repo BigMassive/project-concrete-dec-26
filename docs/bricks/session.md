@@ -2,7 +2,6 @@
 id: session
 title: Session
 layer: later
-audiences: [operator, security, implementer, architect]
 prerequisites: [principal, scoped-close]
 conformance_tiers: [slice]
 lean4_modules: []

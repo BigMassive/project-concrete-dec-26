@@ -2,7 +2,6 @@
 id: scoped-close
 title: Scoped close
 layer: conceptual
-audiences: [architect, security, operator, formalist, implementer]
 prerequisites: [capability, space-time]
 conformance_tiers: [paper]
 lean4_modules: []

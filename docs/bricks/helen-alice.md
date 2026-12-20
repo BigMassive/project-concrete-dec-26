@@ -2,7 +2,6 @@
 id: helen-alice
 title: Helen and Alice
 layer: scene
-audiences: [newcomer, operator, architect, implementer, security, formalist]
 prerequisites: [bootstrap-capability, circle-of-trust, wendy-link, godot-veneer]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]

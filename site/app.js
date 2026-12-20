@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = window.CONCRETE_API_BASE_URL || "http://127.0.0.1:8001";
 
 const TOPIC_CHIPS = [
   { id: "helen-alice", label: "Helen and Alice" },
@@ -10,13 +10,19 @@ const TOPIC_CHIPS = [
   { id: "space-time", label: "space-time" },
   { id: "possibilia", label: "possibilia" },
   { id: "quantale", label: "Quantale" },
-  { id: "scoped-close", label: "scoped close" },
   { id: "recorded-conflict", label: "conflict" },
   { id: "session", label: "session" },
-  { id: "lean4-kernel", label: "Lean kernel" },
+  { id: "documentation", label: "documentation" },
 ];
 
-const selectedTopics = new Set(["helen-alice"]);
+const EXAMPLE_PROMPTS = [
+  "Explain ContentHead, and say what Alice's first authoring does to the head.",
+  "Alice tries to run W1 and is refused. What should the console show?",
+  "Compare data and information. Include who may read each kind.",
+  "How does this documentation work, and how should I use it later to remind myself?",
+];
+
+const selectedTopics = new Set();
 
 function $(id) {
   return document.getElementById(id);
@@ -24,6 +30,7 @@ function $(id) {
 
 function renderChips() {
   const host = $("topics");
+  if (!host) return;
   host.innerHTML = "";
   TOPIC_CHIPS.forEach((topic) => {
     const button = document.createElement("button");
@@ -43,12 +50,30 @@ function renderChips() {
   });
 }
 
+function renderExamples() {
+  const host = $("examples");
+  if (!host) return;
+  host.innerHTML = "";
+  EXAMPLE_PROMPTS.forEach((text) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = text;
+    button.addEventListener("click", () => {
+      $("prompt").value = text;
+      $("prompt").focus();
+    });
+    host.appendChild(button);
+  });
+}
+
 function payload() {
+  const prompt = $("prompt").value.trim();
   return {
-    role: $("role").value,
     topics: Array.from(selectedTopics),
     depth: $("depth").value,
-    question: $("question").value.trim(),
+    prompt,
+    question: prompt,
   };
 }
 
@@ -63,6 +88,7 @@ function renderMarkdown(markdown) {
   const lines = markdown.replaceAll("\r\n", "\n").split("\n");
   const html = [];
   let inList = false;
+  let inOlist = false;
   let inQuote = false;
   let paragraph = [];
 
@@ -75,6 +101,10 @@ function renderMarkdown(markdown) {
     if (inList) {
       html.push("</ul>");
       inList = false;
+    }
+    if (inOlist) {
+      html.push("</ol>");
+      inOlist = false;
     }
   };
   const closeQuote = () => {
@@ -129,11 +159,23 @@ function renderMarkdown(markdown) {
     }
     if (line.startsWith("- ")) {
       flushParagraph();
+      if (inOlist) closeList();
       if (!inList) {
         html.push("<ul>");
         inList = true;
       }
       html.push(`<li>${inline(line.slice(2))}</li>`);
+      return;
+    }
+    const numbered = line.match(/^\d+\.\s+(.*)$/);
+    if (numbered) {
+      flushParagraph();
+      if (inList) closeList();
+      if (!inOlist) {
+        html.push("<ol>");
+        inOlist = true;
+      }
+      html.push(`<li>${inline(numbered[1])}</li>`);
       return;
     }
     closeList();
@@ -145,19 +187,41 @@ function renderMarkdown(markdown) {
   return html.join("\n");
 }
 
+async function refreshMode() {
+  const status = $("status");
+  if (!status) return;
+  try {
+    const response = await fetch(`${API_BASE_URL}/health`);
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data.mode === "offline") {
+      status.textContent = "Generator is in offline mode. Live generation needs a Gemini key stored outside the repository.";
+    } else {
+      status.textContent = "Generator is live.";
+    }
+  } catch (_error) {
+    status.textContent = `Static pages still work. Start the synthesis service at ${API_BASE_URL} to generate answers.`;
+  }
+}
+
 async function buildBriefing(event) {
   event.preventDefault();
   const status = $("status");
   const meta = $("meta");
   const briefing = $("briefing");
   const pdf = $("pdf");
-  status.textContent = "Walking the concept graph…";
+  const body = payload();
+  if (!body.prompt) {
+    status.textContent = "Write a documentation prompt first.";
+    return;
+  }
+  status.textContent = "Generating documentation…";
   pdf.disabled = true;
   try {
     const response = await fetch(`${API_BASE_URL}/synthesize`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload()),
+      body: JSON.stringify(body),
     });
     if (!response.ok) {
       const detail = await response.text();
@@ -168,7 +232,7 @@ async function buildBriefing(event) {
     briefing.hidden = false;
     meta.hidden = false;
     meta.textContent = `Mode: ${data.mode}. Bricks: ${(data.bricks || []).join(", ")}. Prerequisites pulled: ${(data.prerequisites || []).join(", ") || "none"}.`;
-    status.textContent = data.cached ? "Served from the in-memory cache." : "Briefing ready.";
+    status.textContent = data.cached ? "Served from the in-memory cache." : "Documentation ready.";
     pdf.disabled = false;
   } catch (error) {
     status.textContent = `Could not reach the synthesis service at ${API_BASE_URL}. ${error.message}`;
@@ -200,6 +264,21 @@ async function downloadPdf() {
   }
 }
 
+async function copyPrompt() {
+  const block = $("external-prompt");
+  const button = $("copy-prompt");
+  if (!block || !button) return;
+  try {
+    await navigator.clipboard.writeText(block.textContent);
+    button.textContent = "Copied";
+  } catch (_error) {
+    button.textContent = "Copy failed";
+  }
+}
+
 renderChips();
-$("builder").addEventListener("submit", buildBriefing);
-$("pdf").addEventListener("click", downloadPdf);
+renderExamples();
+refreshMode();
+if ($("builder")) $("builder").addEventListener("submit", buildBriefing);
+if ($("pdf")) $("pdf").addEventListener("click", downloadPdf);
+if ($("copy-prompt")) $("copy-prompt").addEventListener("click", copyPrompt);

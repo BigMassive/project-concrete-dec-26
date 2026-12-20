@@ -2,7 +2,6 @@
 id: circle-of-trust
 title: Circle of Trust
 layer: names
-audiences: [architect, operator, security, newcomer, implementer]
 prerequisites: [did, principal]
 conformance_tiers: [slice]
 lean4_modules: []
@@ -19,7 +18,7 @@ D1 is membership of people: user public keys. D2 is boxes: node endorsement keys
 
 At genesis, node-1 writes its own endorsement key into D2. A later box joining an existing circle must not auto-write the remote G’s D2. A blank circle is a new instance. Zeroise kills this box. The chain copy of the circle remains.
 
-Architects should keep “one instance, one circle” as a hard sentence. Operators should not treat a second laptop as a second G on the same chain. Security readers should treat D2 as node admission, distinct from D1 person admission.
+“One instance, one circle” is a hard sentence. A second laptop is not a second G on the same chain. D2 is node admission, distinct from D1 person admission.
 
 ## Tie-in to Helen and Alice
 

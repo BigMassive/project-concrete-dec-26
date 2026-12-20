@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Principal · Project Concrete December 26</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="describedby" href="../llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../bricks/index.html">Bricks</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../bricks/documentation.html">How this works</a>
+      <a href="../index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+<p class="meta-line"><strong>Id:</strong> <code>principal</code> · <strong>Layer:</strong> names</p>
+<h2>Depends on</h2>
+<ul>
+<li><a href="../bricks/concrete.html">CONCRETE</a> <code>concrete</code></li>
+</ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="../bricks/capability.html">Capability</a> <code>capability</code></li>
+<li><a href="../bricks/circle-of-trust.html">Circle of Trust</a> <code>circle-of-trust</code></li>
+<li><a href="../bricks/session.html">Session</a> <code>session</code></li>
+</ul>
+<h1>Principal</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> A principal is the person acting on a node. The truth of that person is the index-0 ML-DSA-87 public key, encoded <code>mldsa87:…</code>. A username is an alias. A PIN is a console secret, not the principal.</p>
+</blockquote>
+<p>CONCRETE separates the human name, the login alias, and the cryptographic person. Helen is a human name. King is a role. The principal that holds <strong>any</strong> is Helen’s public key. Alice’s username may appear on D3. The capability check still keys off the public key.</p>
+<p>The master seed is issued once, outside the system. HKDF derives keypairs by index. Index 0 is the main identity. In the product story the vault is volatile and later sits on seL4. In the September lab the vault is a simple Elixir process, labelled as a stand-in. Use-not-see is the product rule. Paper and genesis fields may show keys as a labelled exception.</p>
+<p>OTP still trusts <code>principal_id</code> on some September paths until signed HTTP lands. Briefings must say so. A pretty login screen is not ML-DSA session binding.</p>
+<p>D1 membership is not a substitute for the key. The username does not belong in the capability record as the holder. The public key is encoded the same way everywhere.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>Helen’s paper carries her key. Alice’s public slip is given to seated Helen so Alice can be admitted. After Exit session, Alice logs in as herself. The node must not keep using Helen’s key while Alice sits. That is a principal rule, not a costume change in Godot.</p>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>

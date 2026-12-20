@@ -2,7 +2,6 @@
 id: possibilia
 title: Possibilia
 layer: conceptual
-audiences: [newcomer, architect, formalist, operator]
 prerequisites: [space-time]
 conformance_tiers: [paper]
 lean4_modules: []

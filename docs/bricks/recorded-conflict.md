@@ -2,7 +2,6 @@
 id: recorded-conflict
 title: Recorded conflict
 layer: conceptual
-audiences: [newcomer, architect, operator, formalist, security]
 prerequisites: [possibilia, scoped-close]
 conformance_tiers: [paper]
 lean4_modules: [Concrete.Core]

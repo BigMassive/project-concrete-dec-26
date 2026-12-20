@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Info object · Project Concrete December 26</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="describedby" href="../llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../bricks/index.html">Bricks</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../bricks/documentation.html">How this works</a>
+      <a href="../index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+<p class="meta-line"><strong>Id:</strong> <code>info-object</code> · <strong>Layer:</strong> objects</p>
+<h2>Depends on</h2>
+<ul>
+<li><a href="../bricks/did.html">DID</a> <code>did</code></li>
+</ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="../bricks/content-head.html">ContentHead</a> <code>content-head</code></li>
+<li><a href="../bricks/wendy-link.html">Wendy-link</a> <code>wendy-link</code></li>
+</ul>
+<h1>Info object</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> An info object is versioned bytes with a durable DID and a ContentHead. The head is a ConcreteCommit: content tree, links tree, read tree, write tree, and parent. The read tree and the write tree are the access rule for information.</p>
+</blockquote>
+<p>Information is what a person can be allowed to read or write as a named whole. The content blob matches data: bytes, and a <code>describes</code> citation that says how to interpret them. The foundation’s first commit is the exception and carries none. A ConcreteGitTree in the September slice has one branch, a blob. Read and write blobs are non-empty lists of a principal, a list DID, or the marker <code>everyone</code>.</p>
+<p><code>everyone</code> means every user pubkey on this circle’s D1, read live. It is not an empty list. A reader who may read the name may walk <code>parent_cid</code> and use an older content tree. The live ContentHead stays put. Putting older bytes back on the name is a new commit whose content tree is the old one.</p>
+<p>Labels are not fields on the object. Each former label is a leaf Wendy-link whose text is that string. Discovery draws the link. A shaded edge means the citation sits behind the live head.</p>
+<p>The vertical slice is still the right test: create a named info object, check a capability, advance the commit, and let the UI reflect backend state only.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>Alice authors an information object after login. The object has a DID. Its first commit lands on IPFS. The ContentHead moves. If Alice later edits the bytes, the parent is the previous commit. Helen’s <strong>any</strong> capability still covers a read or a write. Alice needs a covering capability of her own for the same act.</p>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>

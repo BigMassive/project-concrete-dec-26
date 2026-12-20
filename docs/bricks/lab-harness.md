@@ -2,7 +2,6 @@
 id: lab-harness
 title: Lab harness
 layer: programme
-audiences: [implementer, architect, operator, newcomer]
 prerequisites: [ground-truth]
 conformance_tiers: [slice]
 lean4_modules: []

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Ground truth · Project Concrete December 26</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="describedby" href="../llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../bricks/index.html">Bricks</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../bricks/documentation.html">How this works</a>
+      <a href="../index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+<p class="meta-line"><strong>Id:</strong> <code>ground-truth</code> · <strong>Layer:</strong> programme</p>
+<h2>Depends on</h2>
+<ul>
+<li><a href="../bricks/concrete.html">CONCRETE</a> <code>concrete</code></li>
+</ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="../bricks/did.html">DID</a> <code>did</code></li>
+<li><a href="../bricks/godot-veneer.html">Godot veneer</a> <code>godot-veneer</code></li>
+<li><a href="../bricks/lab-harness.html">Lab harness</a> <code>lab-harness</code></li>
+</ul>
+<h1>Ground truth</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> Ground truth is the authoritative state. For a durable name, that state is the ContentHead on the IOTA Identity document, pointing at an IPFS CID. OTP executes, caches, and checks capabilities. Godot calls OTP HTTP and stores no durable head.</p>
+</blockquote>
+<p>A veneer that keeps its own copy of the head will eventually disagree with the circle. CONCRETE refuses that split. The UI may draw a room, a console, and a plaque. When the plaque needs the current bytes, it asks the node. The node asks Identity for the head and IPFS for the content. If those stores are silent, the UI stays silent.</p>
+<p>Three stores hold three kinds of fact. Identity and IPFS are the Circle of Trust. OTP is this node: vault, power, boot stage, endorsement key, and who is logged in. Godot is the room and the console. A lab wallet that signs head updates is a harness key. It is not Helen’s capability.</p>
+<p>When Identity is not configured, September kept a lab DID path so a test could run without Docker. New work uses the configured path. December documents that split so a briefing does not treat the leftover lab DID as the product name.</p>
+<p>After a mutate, the plaque is refreshed from the backend. Godot does not remember a head across a restart. Caches are labelled as caches.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>When Alice authors an information object, the DID document’s ContentHead moves. If Godot still shows the old plaque after a refresh, the veneer has invented state. The Helen and Alice scene is the daily test of ground truth: create, advance, deny, refresh, and still match Identity and IPFS.</p>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>

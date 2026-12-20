@@ -2,7 +2,6 @@
 id: wendy-link
 title: Wendy-link
 layer: objects
-audiences: [architect, implementer, operator, formalist, newcomer]
 prerequisites: [info-object, data-object]
 conformance_tiers: [slice]
 lean4_modules: []
@@ -19,7 +18,7 @@ Discovery draws an edge from the Wendy-link node to each end and shades the edge
 
 Fail closed: write the IPFS commits, then move the IOTA ContentHeads. If either name cannot take the link, roll those heads back. A data link does not require that name’s payload-write right.
 
-Newcomers can read a Wendy-link as “a named citation with a version”. Architects should not replace it with a URL field on the object. Implementers should keep the two-phase write.
+A Wendy-link can be read as “a named citation with a version”. It is not replaced by a URL field on the object. The two-phase write stays.
 
 ## Tie-in to Helen and Alice
 

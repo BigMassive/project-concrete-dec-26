@@ -2,7 +2,6 @@
 id: quantale
 title: Quantale
 layer: conceptual
-audiences: [architect, formalist, implementer]
 prerequisites: [possibilia]
 conformance_tiers: [paper]
 lean4_modules: []
@@ -17,7 +16,7 @@ CONCRETE needs a public rule for putting two honest records together. Hidden rul
 
 September already has pieces of this instinct: capability coverage, citation of a commit, and fail-closed mutates. The Quantale brick is the December place to say that combination itself must be lawful, not only the individual checks.
 
-Implementers should treat a fusion function that depends on arrival order as a defect. Formalists can later host the algebra in Lean. Architects should not require every newcomer to enjoy the word Quantale; the primer sentence is enough for a first pass.
+A fusion function that depends on arrival order is a defect. The algebra can later sit in Lean. The primer sentence is enough for a first pass; the working name Quantale can come after that.
 
 ## Tie-in to Helen and Alice
 

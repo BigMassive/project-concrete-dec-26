@@ -2,7 +2,6 @@
 id: sel4
 title: seL4
 layer: later
-audiences: [security, implementer, architect, formalist]
 prerequisites: [cheri]
 conformance_tiers: [paper]
 lean4_modules: []

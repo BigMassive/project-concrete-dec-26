@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 .env
+.env.*
+secrets.env
 .modal/
 *.pdf
 .DS_Store

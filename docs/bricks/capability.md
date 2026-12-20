@@ -2,7 +2,6 @@
 id: capability
 title: Capability
 layer: authority
-audiences: [security, architect, implementer, operator, formalist, newcomer]
 prerequisites: [principal]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]
@@ -19,7 +18,7 @@ September’s OTP record still carries holder pubkey, verb, resource, and option
 
 Most user capabilities in the Helen and Alice beat point at a workspace CID. Running that workspace is the capability. Discovery is cap-gated in the same spirit. A capability is not an IOTA ControllerCap. The lab wallet that signs Identity updates is not the user’s capability.
 
-Security readers should ask which principal holds which verb on which resource. Architects should keep the picture and the authority record apart. Implementers should put the check on the mutate path, not in the veneer.
+The useful questions are which principal holds which verb on which resource. The picture and the authority record stay apart. The check sits on the mutate path, not in the veneer.
 
 ## Tie-in to Helen and Alice
 

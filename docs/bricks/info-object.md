@@ -2,7 +2,6 @@
 id: info-object
 title: Info object
 layer: objects
-audiences: [architect, implementer, operator, formalist, newcomer]
 prerequisites: [did]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]
