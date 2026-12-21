@@ -14,8 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 CONCEPT_NOTES_DIR = ROOT / "docs" / "concept-notes"
 OVERVIEWS_DIR = ROOT / "docs" / "overviews"
+IMAGES_DIR = ROOT / "docs" / "images"
 GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
 CORPUS = SITE / "corpus"
+MERMAID_SRC = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"
 
 LAYER_TITLES = {
     "programme": "Programme",
@@ -57,6 +59,26 @@ def inline(text: str) -> str:
     return escaped
 
 
+def rewrite_image_src(src: str) -> str:
+    if src.startswith(("http://", "https://")):
+        return src
+    if src.startswith("docs/images/"):
+        return "../" + src[len("docs/"):]
+    if src.startswith("../images/"):
+        return src
+    if src.startswith("images/"):
+        return "../" + src
+    return src
+
+
+def figure(alt: str, src: str) -> str:
+    caption = f"<figcaption>{inline(alt)}</figcaption>" if alt else ""
+    return (
+        f'<figure class="note-figure"><img src="{html.escape(rewrite_image_src(src))}" '
+        f'alt="{html.escape(alt)}" loading="lazy"/>{caption}</figure>'
+    )
+
+
 def rewrite_href(href: str) -> str:
     if href.startswith("http://") or href.startswith("https://"):
         return href
@@ -84,12 +106,25 @@ def markdown_to_html(markdown: str) -> str:
     in_list = False
     in_olist = False
     in_quote = False
+    fence: str | None = None
+    fence_lines: list[str] = []
 
     def flush_paragraph() -> None:
         nonlocal paragraph
         if paragraph:
             out.append(f"<p>{inline(' '.join(paragraph))}</p>")
             paragraph = []
+
+    def close_fence() -> None:
+        nonlocal fence, fence_lines
+        code = html.escape("\n".join(fence_lines))
+        if fence == "mermaid":
+            out.append(f'<pre class="mermaid">{code}</pre>')
+        else:
+            css = f' class="language-{html.escape(fence)}"' if fence else ""
+            out.append(f"<pre><code{css}>{code}</code></pre>")
+        fence = None
+        fence_lines = []
 
     def close_list() -> None:
         nonlocal in_list, in_olist
@@ -107,6 +142,26 @@ def markdown_to_html(markdown: str) -> str:
             in_quote = False
 
     for line in lines:
+        if fence is not None:
+            if line.strip() == "```":
+                close_fence()
+            else:
+                fence_lines.append(line)
+            continue
+        if line.startswith("```"):
+            flush_paragraph()
+            close_list()
+            close_quote()
+            fence = line[3:].strip().lower()
+            fence_lines = []
+            continue
+        image = re.fullmatch(r"!\[([^\]]*)\]\(([^)\s]+)\)", line.strip())
+        if image:
+            flush_paragraph()
+            close_list()
+            close_quote()
+            out.append(figure(image.group(1), image.group(2)))
+            continue
         if not line.strip():
             flush_paragraph()
             close_list()
@@ -157,10 +212,21 @@ def markdown_to_html(markdown: str) -> str:
             continue
         close_list()
         paragraph.append(line.strip())
+    if fence is not None:
+        close_fence()
     flush_paragraph()
     close_list()
     close_quote()
     return "\n".join(out)
+
+
+def diagram_scripts(body: str, prefix: str) -> str:
+    if 'class="mermaid"' not in body:
+        return ""
+    return (
+        f'\n  <script src="{MERMAID_SRC}"></script>'
+        f'\n  <script src="{prefix}diagrams.js"></script>'
+    )
 
 
 def page(title: str, body: str, *, depth: int = 0, body_class: str = "") -> str:
@@ -178,7 +244,7 @@ def page(title: str, body: str, *, depth: int = 0, body_class: str = "") -> str:
   <meta name="color-scheme" content="light dark"/>
   <link rel="stylesheet" href="{prefix}styles.css"/>
   <link rel="describedby" href="{prefix}llms.txt"/>
-  <script src="{prefix}theme.js"></script>
+  <script src="{prefix}theme.js"></script>{diagram_scripts(body, prefix)}
 </head>
 <body{class_attr}>
   <header class="masthead">
@@ -277,6 +343,13 @@ def copy_corpus() -> None:
     overviews_out.mkdir()
     for path in sorted(OVERVIEWS_DIR.glob("*.md")):
         shutil.copy2(path, overviews_out / path.name)
+    site_images = SITE / "images"
+    if site_images.exists():
+        shutil.rmtree(site_images)
+    if IMAGES_DIR.is_dir():
+        shutil.copytree(IMAGES_DIR, site_images)
+        corpus_images = CORPUS / "images"
+        shutil.copytree(IMAGES_DIR, corpus_images)
 
 
 def build_llms(graph: dict) -> str:

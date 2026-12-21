@@ -55,8 +55,8 @@ html, body {
   padding: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  line-height: 1.55;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
 }
 
 .masthead, main, footer {
@@ -378,6 +378,44 @@ footer {
 }
 
 footer a { color: var(--accent); }
+
+.note-figure {
+  margin: 1.4rem 0;
+  text-align: center;
+}
+
+.note-figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  background: #ffffff;
+}
+
+.note-figure figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+pre.mermaid {
+  margin: 1.4rem 0;
+  padding: 0.8rem;
+  overflow-x: auto;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  font-size: 0.85rem;
+}
+
+pre.mermaid svg { max-width: 100%; height: auto; }
+
+main pre:not(.mermaid) {
+  padding: 0.8rem;
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  font-size: 0.85rem;
+}
 
 .note-card {
   background: var(--panel);

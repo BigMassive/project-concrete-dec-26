@@ -24,11 +24,32 @@ The generator is a Python service. Locally it can run with uvicorn. In public it
 
 A reader’s own AI tool does not need Modal or the author’s Gemini key. It can read the public ConceptNotes and follow the copyable prompt.
 
+```mermaid
+flowchart LR
+  notes[ConceptNotes in GitHub] --> pages[Static pages]
+  notes --> modal[Generator on Modal]
+  modal -->|key present| gemini[Gemini writes]
+  modal -->|no key or busy| draft[Offline draft]
+  notes --> own[Reader's own AI tool]
+```
+
+The repository feeds three readers: the static pages, the project generator, and a reader's own AI tool. Only the generator calls Gemini, and only when a key is present and the model answers.
+
 ## Stable names
 
 A ConceptNote id is the stable name. `content-head` stays `content-head` while the prose grows. The public page path follows that id. Adding a ConceptNote does not move the old ones. If a public spelling later changes, the old path keeps a short pointer to the new one.
 
 Working names such as Quantale may change. The concept stays. The id changes only when the public name really changes.
+
+## Figures and diagrams
+
+Use a diagram when it explains a ConceptNote better than prose alone. Prefer these forms, in order:
+
+1. **Mermaid, whenever the diagram can be drawn that way.** Write it as a fenced `mermaid` block in the Markdown. The text stays readable in the repository, in `llms.txt`, and to a reader's own AI tool. The site draws it in the browser, in the light or dark theme.
+2. **SVG, whenever possible, for anything Mermaid cannot draw.** SVG stays sharp at any size and is small to store.
+3. **Screenshots and other raster images, from time to time,** when the thing to show is a real screen or photograph.
+
+Keep image files in `docs/images/`. Place an image on its own line as an exclamation mark, then the description in square brackets, then the path in round brackets, for example `images/name.svg` under `docs/`. The description becomes the caption and the alt text. Every figure needs a sentence or two of prose beside it saying what it shows, because the generator and some readers see only the text. Do not put a claim only in a figure.
 
 ## How to use this later
 

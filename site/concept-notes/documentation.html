@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="../styles.css"/>
   <link rel="describedby" href="../llms.txt"/>
   <script src="../theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="../diagrams.js"></script>
 </head>
 <body class="page-note">
   <header class="masthead">
@@ -37,9 +39,24 @@
 <p>GitHub holds the repository. GitHub Pages holds the static pages. Those pages work when the author’s desktop is off.</p>
 <p>The generator is a Python service. Locally it can run with uvicorn. In public it is meant to run on Modal. Modal receives the question, matches ConceptNotes, pulls prerequisites, and either stitches an offline draft or asks Gemini to write the answer. Gemini writes. Modal grounds.</p>
 <p>A reader’s own AI tool does not need Modal or the author’s Gemini key. It can read the public ConceptNotes and follow the copyable prompt.</p>
+<pre class="mermaid">flowchart LR
+  notes[ConceptNotes in GitHub] --&gt; pages[Static pages]
+  notes --&gt; modal[Generator on Modal]
+  modal --&gt;|key present| gemini[Gemini writes]
+  modal --&gt;|no key or busy| draft[Offline draft]
+  notes --&gt; own[Reader&#x27;s own AI tool]</pre>
+<p>The repository feeds three readers: the static pages, the project generator, and a reader&#x27;s own AI tool. Only the generator calls Gemini, and only when a key is present and the model answers.</p>
 <h2>Stable names</h2>
 <p>A ConceptNote id is the stable name. <code>content-head</code> stays <code>content-head</code> while the prose grows. The public page path follows that id. Adding a ConceptNote does not move the old ones. If a public spelling later changes, the old path keeps a short pointer to the new one.</p>
 <p>Working names such as Quantale may change. The concept stays. The id changes only when the public name really changes.</p>
+<h2>Figures and diagrams</h2>
+<p>Use a diagram when it explains a ConceptNote better than prose alone. Prefer these forms, in order:</p>
+<ol>
+<li><strong>Mermaid, whenever the diagram can be drawn that way.</strong> Write it as a fenced <code>mermaid</code> block in the Markdown. The text stays readable in the repository, in <code>llms.txt</code>, and to a reader&#x27;s own AI tool. The site draws it in the browser, in the light or dark theme.</li>
+<li><strong>SVG, whenever possible, for anything Mermaid cannot draw.</strong> SVG stays sharp at any size and is small to store.</li>
+<li><strong>Screenshots and other raster images, from time to time,</strong> when the thing to show is a real screen or photograph.</li>
+</ol>
+<p>Keep image files in <code>docs/images/</code>. Place an image on its own line as an exclamation mark, then the description in square brackets, then the path in round brackets, for example <code>images/name.svg</code> under <code>docs/</code>. The description becomes the caption and the alt text. Every figure needs a sentence or two of prose beside it saying what it shows, because the generator and some readers see only the text. Do not put a claim only in a figure.</p>
 <h2>How to use this later</h2>
 <p>When you return to this project and need to remember how it works:</p>
 <ol>

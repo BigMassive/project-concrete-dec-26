@@ -450,8 +450,8 @@ def render_pdf(markdown_text: str) -> bytes:
   <meta charset="utf-8"/>
   <title>Project CONCRETE (December 26 Prototype) documentation</title>
   <style>
-    body {{ font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif; margin: 2.2cm; color: #1b1b1b; line-height: 1.45; }}
-    h1, h2, h3 {{ font-family: "Avenir Next", "Segoe UI", sans-serif; }}
+    body {{ font-family: "Avenir Next", "Segoe UI", "Nimbus Sans", "DejaVu Sans", sans-serif; margin: 2.2cm; color: #1b1b1b; line-height: 1.5; }}
+    h1, h2, h3 {{ font-family: "Avenir Next", "Segoe UI", "Nimbus Sans", "DejaVu Sans", sans-serif; }}
     code {{ font-family: "IBM Plex Mono", "SFMono-Regular", monospace; font-size: 0.92em; }}
     blockquote {{ border-left: 3px solid #8a6a3b; margin-left: 0; padding-left: 1em; color: #333; }}
   </style>
