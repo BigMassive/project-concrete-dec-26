@@ -172,12 +172,15 @@ def page(title: str, body: str, *, depth: int = 0, body_class: str = "") -> str:
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{html.escape(title)} · Project Concrete December 26</title>
+  <link rel="icon" href="{prefix}favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="{prefix}icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="{prefix}icons/apple-touch-icon.png"/>
   <link rel="stylesheet" href="{prefix}styles.css"/>
   <link rel="describedby" href="{prefix}llms.txt"/>
 </head>
 <body{class_attr}>
   <header class="masthead">
-    <p class="kicker">CONCRETE documentation</p>
+    <p class="kicker"><img class="brand-mark" src="{prefix}icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
     <nav class="nav">
       <a href="{prefix}index.html">Home</a>
       <a href="{prefix}concept-notes/index.html">ConceptNotes</a>
