@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../styles.css"/>
   <link rel="describedby" href="../llms.txt"/>
 </head>
-<body>
+<body class="page-note">
   <header class="masthead">
     <p class="kicker">CONCRETE documentation</p>
     <nav class="nav">
@@ -19,17 +19,8 @@
     </nav>
   </header>
   <main>
+<article class="note-card">
 <p class="meta-line"><strong>Id:</strong> <code>circle-of-trust</code> · <strong>Layer:</strong> names</p>
-<h2>Depends on</h2>
-<ul>
-<li><a href="../concept-notes/did.html">DID</a> <code>did</code></li>
-<li><a href="../concept-notes/principal.html">Principal</a> <code>principal</code></li>
-</ul>
-<h2>Used by</h2>
-<ul>
-<li><a href="../concept-notes/rina.html">RINA</a> <code>rina</code></li>
-<li><a href="../concept-notes/helen-alice.html">Helen and Alice</a> <code>helen-alice</code></li>
-</ul>
 <h1>Circle of Trust</h1>
 <blockquote>
 <p><strong>Concept Primer.</strong> A Circle of Trust is one organisation or authority domain that runs one IOTA instance. Many circles are many instances. An embedded circle is another instance, named from the outer one by a DID. It is not several roots on one chain, and it is not generic PKI “circle of trust” prose.</p>
@@ -40,6 +31,32 @@
 <p>“One instance, one circle” is a hard sentence. A second laptop is not a second G on the same chain. D2 is node admission, distinct from D1 person admission.</p>
 <h2>Tie-in to Helen and Alice</h2>
 <p>Helen founds the circle on node-1. Alice is admitted as a person on D1, not as a second root. When Alice discovers names, the walk starts from G. If genesis is replayed after G exists, it fails. That failure is the circle protecting its single root.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/did.html"><span class="note-slip-title">DID</span><span class="note-slip-meta"><code>did</code> · Names and people</span></a></li>
+<li><a class="note-slip" href="../concept-notes/principal.html"><span class="note-slip-title">Principal</span><span class="note-slip-meta"><code>principal</code> · Names and people</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Circle of Trust</p>
+<p class="note-slip-meta"><code>circle-of-trust</code> · Names and people</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/rina.html"><span class="note-slip-title">RINA</span><span class="note-slip-meta"><code>rina</code> · Later paper</span></a></li>
+<li><a class="note-slip" href="../concept-notes/helen-alice.html"><span class="note-slip-title">Helen and Alice</span><span class="note-slip-meta"><code>helen-alice</code> · Veneer and scene</span></a></li>
+</ul>
+</div>
+</div>
+</section>
   </main>
   <footer>
     <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>

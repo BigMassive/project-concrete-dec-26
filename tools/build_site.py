@@ -163,8 +163,9 @@ def markdown_to_html(markdown: str) -> str:
     return "\n".join(out)
 
 
-def page(title: str, body: str, *, depth: int = 0) -> str:
+def page(title: str, body: str, *, depth: int = 0, body_class: str = "") -> str:
     prefix = "../" * depth
+    class_attr = f' class="{html.escape(body_class)}"' if body_class else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -174,7 +175,7 @@ def page(title: str, body: str, *, depth: int = 0) -> str:
   <link rel="stylesheet" href="{prefix}styles.css"/>
   <link rel="describedby" href="{prefix}llms.txt"/>
 </head>
-<body>
+<body{class_attr}>
   <header class="masthead">
     <p class="kicker">CONCRETE documentation</p>
     <nav class="nav">
@@ -196,17 +197,50 @@ def page(title: str, body: str, *, depth: int = 0) -> str:
 """
 
 
-def link_list(ids: list[str], graph: dict, *, depth: int) -> str:
+def note_slip(note_id: str, graph: dict, *, depth: int) -> str:
+    prefix = "../" * depth
+    note = graph["concept_notes"][note_id]
+    layer = LAYER_TITLES.get(note["layer"], note["layer"])
+    return (
+        f'<a class="note-slip" href="{prefix}concept-notes/{note_id}.html">'
+        f'<span class="note-slip-title">{html.escape(note["title"])}</span>'
+        f'<span class="note-slip-meta"><code>{html.escape(note_id)}</code> · {html.escape(layer)}</span>'
+        f"</a>"
+    )
+
+
+def note_slip_list(ids: list[str], graph: dict, *, depth: int) -> str:
     if not ids:
         return "<p class=\"muted\">None.</p>"
-    prefix = "../" * depth
-    items = []
-    for note_id in ids:
-        title = graph["concept_notes"][note_id]["title"]
-        items.append(
-            f'<li><a href="{prefix}concept-notes/{note_id}.html">{html.escape(title)}</a> <code>{note_id}</code></li>'
-        )
-    return "<ul>\n" + "\n".join(items) + "\n</ul>"
+    items = [f"<li>{note_slip(note_id, graph, depth=depth)}</li>" for note_id in ids]
+    return '<ul class="note-slip-list">\n' + "\n".join(items) + "\n</ul>"
+
+
+def neighbourhood(note_id: str, note: dict, graph: dict, *, depth: int) -> str:
+    layer = LAYER_TITLES.get(note["layer"], note["layer"])
+    return "\n".join(
+        [
+            '<section class="neighbourhood" aria-labelledby="neighbourhood-heading">',
+            '<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>',
+            '<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>',
+            '<div class="neighbourhood-map">',
+            '<div class="neighbourhood-col neighbourhood-in">',
+            "<h3>Depends on</h3>",
+            note_slip_list(note["prerequisites"], graph, depth=depth),
+            "</div>",
+            '<div class="neighbourhood-current">',
+            '<p class="kicker">This note</p>',
+            f'<p class="neighbourhood-current-title">{html.escape(note["title"])}</p>',
+            f'<p class="note-slip-meta"><code>{html.escape(note_id)}</code> · {html.escape(layer)}</p>',
+            "</div>",
+            '<div class="neighbourhood-col neighbourhood-out">',
+            "<h3>Used by</h3>",
+            note_slip_list(used_by(graph, note_id), graph, depth=depth),
+            "</div>",
+            "</div>",
+            "</section>",
+        ]
+    )
 
 
 def used_by(graph: dict, note_id: str) -> list[str]:
@@ -280,28 +314,31 @@ def main() -> int:
         if not ids:
             continue
         index_items.append(f"<h2>{html.escape(title)}</h2>")
-        index_items.append(link_list(ids, graph, depth=1))
+        index_items.append(note_slip_list(ids, graph, depth=1))
     write(
         SITE / "concept-notes" / "index.html",
         page(
             "ConceptNotes",
-            "<h1>ConceptNotes</h1>\n<p>Each ConceptNote is one concept. Follow depends-on and used-by links.</p>\n"
+            "<h1>ConceptNotes</h1>\n<p>Each ConceptNote is one concept. Open a note, then follow its one-hop neighbourhood.</p>\n"
             + "\n".join(index_items),
             depth=1,
+            body_class="page-note",
         ),
     )
 
     for note_id, note in graph["concept_notes"].items():
         body = strip_frontmatter((CONCEPT_NOTES_DIR / f"{note_id}.md").read_text(encoding="utf-8"))
         related = [
+            '<article class="note-card">',
             f'<p class="meta-line"><strong>Id:</strong> <code>{note_id}</code> · <strong>Layer:</strong> {html.escape(note["layer"])}</p>',
-            "<h2>Depends on</h2>",
-            link_list(note["prerequisites"], graph, depth=1),
-            "<h2>Used by</h2>",
-            link_list(used_by(graph, note_id), graph, depth=1),
             markdown_to_html(body),
+            "</article>",
+            neighbourhood(note_id, note, graph, depth=1),
         ]
-        write(SITE / "concept-notes" / f"{note_id}.html", page(note["title"], "\n".join(related), depth=1))
+        write(
+            SITE / "concept-notes" / f"{note_id}.html",
+            page(note["title"], "\n".join(related), depth=1, body_class="page-note"),
+        )
 
     for name in OVERVIEW_ORDER:
         source = OVERVIEWS_DIR / f"{name}.md"

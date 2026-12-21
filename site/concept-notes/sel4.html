@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../styles.css"/>
   <link rel="describedby" href="../llms.txt"/>
 </head>
-<body>
+<body class="page-note">
   <header class="masthead">
     <p class="kicker">CONCRETE documentation</p>
     <nav class="nav">
@@ -19,13 +19,8 @@
     </nav>
   </header>
   <main>
+<article class="note-card">
 <p class="meta-line"><strong>Id:</strong> <code>sel4</code> · <strong>Layer:</strong> later</p>
-<h2>Depends on</h2>
-<ul>
-<li><a href="../concept-notes/cheri.html">CHERI</a> <code>cheri</code></li>
-</ul>
-<h2>Used by</h2>
-<p class="muted">None.</p>
 <h1>seL4</h1>
 <blockquote>
 <p><strong>Concept Primer.</strong> seL4 is a formally verified microkernel. In CONCRETE it is the intended isolation boundary of a product node. September’s vault is an Elixir process, labelled as a stand-in to be rewritten later.</p>
@@ -33,6 +28,28 @@
 <p>The kernel isolates subjects and endpoints. A decoder fault should not become authority over another principal’s vault. seL4 proofs cover the kernel. They do not, by themselves, prove ContentHead moves or capability coverage. Those remain CONCRETE duties.</p>
 <h2>Tie-in to Helen and Alice</h2>
 <p>Helen and Alice share one laptop in the current beat. Session exit must drop Alice’s use of her vault without killing Helen’s stored grants. seL4 is the later host for that separation. The beat itself still runs on the lab node.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/cheri.html"><span class="note-slip-title">CHERI</span><span class="note-slip-meta"><code>cheri</code> · Later paper</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">seL4</p>
+<p class="note-slip-meta"><code>sel4</code> · Later paper</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
   </main>
   <footer>
     <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>

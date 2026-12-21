@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../styles.css"/>
   <link rel="describedby" href="../llms.txt"/>
 </head>
-<body>
+<body class="page-note">
   <header class="masthead">
     <p class="kicker">CONCRETE documentation</p>
     <nav class="nav">
@@ -19,16 +19,8 @@
     </nav>
   </header>
   <main>
+<article class="note-card">
 <p class="meta-line"><strong>Id:</strong> <code>wendy-link</code> · <strong>Layer:</strong> objects</p>
-<h2>Depends on</h2>
-<ul>
-<li><a href="../concept-notes/info-object.html">Info object</a> <code>info-object</code></li>
-<li><a href="../concept-notes/data-object.html">Data</a> <code>data-object</code></li>
-</ul>
-<h2>Used by</h2>
-<ul>
-<li><a href="../concept-notes/helen-alice.html">Helen and Alice</a> <code>helen-alice</code></li>
-</ul>
 <h1>Wendy-link</h1>
 <blockquote>
 <p><strong>Concept Primer.</strong> A Wendy-link is an information object. Its foreground links entry is <code>wendy</code> plus one or two <code>{DID, commit CID}</code> ends, and an optional point. A leaf has one end and text. A relationship has two ends. It is not a hyperlink.</p>
@@ -39,6 +31,31 @@
 <p>A Wendy-link can be read as “a named citation with a version”. It is not replaced by a URL field on the object. The two-phase write stays.</p>
 <h2>Tie-in to Helen and Alice</h2>
 <p>Alice authors an information object and may attach a Wendy-link. Helen’s circle is discoverable because G is linked to the directories and titles. If Alice’s public key or person DID is stored and never linked from G, a restart walk will not load her, and login will not find the key. That is a Wendy-link duty, not a Godot duty.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/info-object.html"><span class="note-slip-title">Info object</span><span class="note-slip-meta"><code>info-object</code> · Objects</span></a></li>
+<li><a class="note-slip" href="../concept-notes/data-object.html"><span class="note-slip-title">Data</span><span class="note-slip-meta"><code>data-object</code> · Objects</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Wendy-link</p>
+<p class="note-slip-meta"><code>wendy-link</code> · Objects</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/helen-alice.html"><span class="note-slip-title">Helen and Alice</span><span class="note-slip-meta"><code>helen-alice</code> · Veneer and scene</span></a></li>
+</ul>
+</div>
+</div>
+</section>
   </main>
   <footer>
     <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>

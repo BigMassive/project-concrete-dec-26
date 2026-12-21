@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../styles.css"/>
   <link rel="describedby" href="../llms.txt"/>
 </head>
-<body>
+<body class="page-note">
   <header class="masthead">
     <p class="kicker">CONCRETE documentation</p>
     <nav class="nav">
@@ -19,19 +19,14 @@
     </nav>
   </header>
   <main>
+<article class="note-card">
 <p class="meta-line"><strong>Id:</strong> <code>documentation</code> · <strong>Layer:</strong> programme</p>
-<h2>Depends on</h2>
-<ul>
-<li><a href="../concept-notes/concrete.html">CONCRETE</a> <code>concrete</code></li>
-</ul>
-<h2>Used by</h2>
-<p class="muted">None.</p>
 <h1>Documentation</h1>
 <blockquote>
 <p><strong>Concept Primer.</strong> This repository documents CONCRETE as a graph of ConceptNotes. Static pages, the project generator, and a reader’s own AI tools all read that same graph. Secret keys stay outside the repository.</p>
 </blockquote>
 <p>December tests a stronger documentation shape. <strong>ConceptNote</strong> is the December working name for one concept node. Each ConceptNote has a stable id, a layer, and prerequisites. The generated graph is <code>docs/concept_graph.json</code>. The Helen and Alice scene is the worked example.</p>
-<p>The public site is a hybrid. Static pages give overviews and the linked ConceptNotes. The project generator answers a free-text question about this corpus. A copyable prompt lets a reader take a wider question to their own AI tool.</p>
+<p>The public site is a hybrid. Static pages give overviews and the linked ConceptNotes. Each ConceptNote page is a bordered note. Beside the list, the page also shows a one-hop neighbourhood: the notes it depends on, and the notes that use it. The project generator answers a free-text question about this corpus. A copyable prompt lets a reader take a wider question to their own AI tool.</p>
 <h2>How the pieces share the work</h2>
 <p>GitHub holds the repository. GitHub Pages holds the static pages. Those pages work when the author’s desktop is off.</p>
 <p>The generator is a Python service. Locally it can run with uvicorn. In public it is meant to run on Modal. Modal receives the question, matches ConceptNotes, pulls prerequisites, and either stitches an offline draft or asks Gemini to write the answer. Gemini writes. Modal grounds.</p>
@@ -43,7 +38,7 @@
 <p>When you return to this project and need to remember how it works:</p>
 <ol>
 <li>Read this ConceptNote, then <code>ARCHITECTURE_CHARTER.md</code> and <code>RUNNING_EXAMPLE.md</code>.</li>
-<li>Open the ConceptNote index. Follow prerequisites and “used by” links rather than hunting filenames.</li>
+<li>Open the ConceptNote index. Follow the neighbourhood on a note: depends-on and used-by, one hop away.</li>
 <li>Ask the generator a question about this corpus, or copy the outside-AI prompt and add your question.</li>
 <li>If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote, rebuild the graph, and rebuild the site.</li>
 <li>Keep September in <code>sep_26_concrete</code>. Do not edit that tree from this repository.</li>
@@ -62,6 +57,28 @@
 <p>The website has no logins. Readers never paste a key. Rotate a leaked key in Google AI Studio, replace the outside file or Modal secret, and treat the old key as dead.</p>
 <h2>Tie-in to Helen and Alice</h2>
 <p>The scene stays in the ConceptNotes. A later reminder can start from Helen founding the circle and Alice authoring an object, then walk to ContentHead, capability, and the documentation ConceptNote if the question is about the corpus itself.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/concrete.html"><span class="note-slip-title">CONCRETE</span><span class="note-slip-meta"><code>concrete</code> · Programme</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Documentation</p>
+<p class="note-slip-meta"><code>documentation</code> · Programme</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
   </main>
   <footer>
     <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>

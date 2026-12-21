@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../styles.css"/>
   <link rel="describedby" href="../llms.txt"/>
 </head>
-<body>
+<body class="page-note">
   <header class="masthead">
     <p class="kicker">CONCRETE documentation</p>
     <nav class="nav">
@@ -19,16 +19,8 @@
     </nav>
   </header>
   <main>
+<article class="note-card">
 <p class="meta-line"><strong>Id:</strong> <code>content-head</code> · <strong>Layer:</strong> objects</p>
-<h2>Depends on</h2>
-<ul>
-<li><a href="../concept-notes/info-object.html">Info object</a> <code>info-object</code></li>
-<li><a href="../concept-notes/data-object.html">Data</a> <code>data-object</code></li>
-</ul>
-<h2>Used by</h2>
-<ul>
-<li><a href="../concept-notes/lean4-kernel.html">Lean 4 kernel track</a> <code>lean4-kernel</code></li>
-</ul>
 <h1>ContentHead</h1>
 <blockquote>
 <p><strong>Concept Primer.</strong> ContentHead is the commit CID on the DID document. A mutate names a DID, writes bytes to IPFS, and moves ContentHead. OTP allows the move only when the principal’s capability covers the action.</p>
@@ -39,6 +31,31 @@
 <p>ContentHead can be modelled as the mutable field of a named object in <code>Concrete.Core</code>. The Identity update goes through a typed path, not by scraping a CLI. A stale plaque is a refresh bug until the backend head is checked.</p>
 <h2>Tie-in to Helen and Alice</h2>
 <p>Alice’s first authoring writes a commit and moves ContentHead. If she edits the object, the DID is unchanged and the head advances. Helen can still resolve the same name. A denied mutate leaves the head where it was. Godot, after refresh, must show that unmoved head.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/info-object.html"><span class="note-slip-title">Info object</span><span class="note-slip-meta"><code>info-object</code> · Objects</span></a></li>
+<li><a class="note-slip" href="../concept-notes/data-object.html"><span class="note-slip-title">Data</span><span class="note-slip-meta"><code>data-object</code> · Objects</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">ContentHead</p>
+<p class="note-slip-meta"><code>content-head</code> · Objects</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/lean4-kernel.html"><span class="note-slip-title">Lean 4 kernel track</span><span class="note-slip-meta"><code>lean4-kernel</code> · Later paper</span></a></li>
+</ul>
+</div>
+</div>
+</section>
   </main>
   <footer>
     <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>

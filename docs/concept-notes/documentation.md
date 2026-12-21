@@ -14,7 +14,7 @@ example_scene: helen-alice
 
 December tests a stronger documentation shape. **ConceptNote** is the December working name for one concept node. Each ConceptNote has a stable id, a layer, and prerequisites. The generated graph is `docs/concept_graph.json`. The Helen and Alice scene is the worked example.
 
-The public site is a hybrid. Static pages give overviews and the linked ConceptNotes. The project generator answers a free-text question about this corpus. A copyable prompt lets a reader take a wider question to their own AI tool.
+The public site is a hybrid. Static pages give overviews and the linked ConceptNotes. Each ConceptNote page is a bordered note. Beside the list, the page also shows a one-hop neighbourhood: the notes it depends on, and the notes that use it. The project generator answers a free-text question about this corpus. A copyable prompt lets a reader take a wider question to their own AI tool.
 
 ## How the pieces share the work
 
@@ -35,7 +35,7 @@ Working names such as Quantale may change. The concept stays. The id changes onl
 When you return to this project and need to remember how it works:
 
 1. Read this ConceptNote, then `ARCHITECTURE_CHARTER.md` and `RUNNING_EXAMPLE.md`.
-2. Open the ConceptNote index. Follow prerequisites and “used by” links rather than hunting filenames.
+2. Open the ConceptNote index. Follow the neighbourhood on a note: depends-on and used-by, one hop away.
 3. Ask the generator a question about this corpus, or copy the outside-AI prompt and add your question.
 4. If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote, rebuild the graph, and rebuild the site.
 5. Keep September in `sep_26_concrete`. Do not edit that tree from this repository.

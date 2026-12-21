@@ -25,6 +25,12 @@ html, body {
   margin: 0 auto;
 }
 
+body.page-note .masthead,
+body.page-note main,
+body.page-note footer {
+  width: min(64rem, calc(100% - 2.4rem));
+}
+
 .masthead { padding: 3.2rem 0 1.4rem; }
 
 .kicker {
@@ -224,6 +230,109 @@ footer {
   padding: 0 0 2.5rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.note-card {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 1.2rem 1.3rem 1.5rem;
+  margin: 0 0 1.8rem;
+}
+
+.note-card h1 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.note-slip-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.note-slip {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 0.7rem 0.8rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.note-slip:hover,
+.note-slip:focus-visible {
+  border-color: var(--accent);
+}
+
+.note-slip-title {
+  display: block;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.note-slip-meta {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+}
+
+.neighbourhood {
+  margin: 0 0 2rem;
+}
+
+.neighbourhood h2 {
+  margin-top: 0;
+}
+
+.neighbourhood h3 {
+  margin: 0 0 0.55rem;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.neighbourhood-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.neighbourhood-current {
+  background: var(--chip);
+  border: 1px solid var(--rule);
+  padding: 0.9rem 0.85rem;
+  text-align: center;
+}
+
+.neighbourhood-current .kicker {
+  margin-bottom: 0.35rem;
+}
+
+.neighbourhood-current-title {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 46rem) {
+  .note-card {
+    padding: 1rem 0.95rem 1.2rem;
+  }
+
+  .neighbourhood-map {
+    grid-template-columns: 1fr;
+  }
+
+  .neighbourhood-current {
+    order: -1;
+  }
 }
 
 .sr-only {
