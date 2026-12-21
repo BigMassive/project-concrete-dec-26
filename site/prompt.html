@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Powerful AI Agent prompt · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="styles.css?v=10"/>
+  <link rel="describedby" href="llms.txt"/>
+  <script src="theme.js?v=10"></script>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <h1>Powerful AI Agent prompt</h1>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="local-ai.html">Local AI documentation</a>
+      <a href="prompt.html">Powerful AI Agent prompt</a>
+      <a href="explore.html">Explore</a>
+      <a href="discord.html">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="own-ai">
+      <p>Copy this recommended prompt, then add your question. The tool should treat this repository as the authority for CONCRETE claims. If you ask about the wider internet, that material should be labelled separately.</p>
+      <pre id="external-prompt" class="prompt-block">You are helping me read the CONCRETE documentation test in
+https://github.com/BigMassive/project-concrete-dec-26
+
+Start with ARCHITECTURE_CHARTER.md, RUNNING_EXAMPLE.md, and docs/concept-notes/documentation.md.
+Use docs/concept_graph.json to find prerequisites.
+Treat docs/concept-notes/ as the authority for CONCRETE claims.
+Keep these spellings: DID, ContentHead, principal, capability,
+Wendy-link, Circle of Trust, Helen, Alice.
+If the corpus does not cover something, say so. Do not invent architecture.
+If I ask about another system or the wider internet, label that separately
+from the CONCRETE claims.
+
+My question:
+</pre>
+      <button type="button" id="copy-prompt">Copy prompt</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Discussion is on <a href="discord.html">Discord</a>.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

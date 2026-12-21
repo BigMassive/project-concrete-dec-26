@@ -132,6 +132,75 @@ main h2 {
 
 .plain-list { padding-left: 1.2rem; }
 
+.path-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+  margin: 1.4rem auto 0.4rem;
+  max-width: 26rem;
+}
+
+.discord-join-buttons {
+  margin-top: 2.4rem;
+}
+
+.path-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.4rem;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.discord-mark {
+  width: 2rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+.discord-heading { margin: 0 0 0.8rem; }
+
+.discord-logo {
+  display: block;
+  width: min(16rem, 100%);
+  height: auto;
+}
+
+.discord-mark-on-light,
+.discord-logo-on-dark { display: none; }
+
+:root[data-theme="dark"] .discord-mark-on-dark,
+:root[data-theme="dark"] .discord-logo-on-light { display: none; }
+
+:root[data-theme="dark"] .discord-mark-on-light,
+:root[data-theme="dark"] .discord-logo-on-dark { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .discord-mark-on-dark,
+  :root:not([data-theme="light"]) .discord-logo-on-light { display: none; }
+
+  :root:not([data-theme="light"]) .discord-mark-on-light,
+  :root:not([data-theme="light"]) .discord-logo-on-dark { display: block; }
+}
+
+.discord-join {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+main a.path-button { color: var(--paper); }
+
+.path-button:hover { opacity: 0.88; }
+
 .prompt-block {
   white-space: pre-wrap;
   background: var(--panel);

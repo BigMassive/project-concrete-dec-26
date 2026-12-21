@@ -19,7 +19,7 @@ GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
 CORPUS = SITE / "corpus"
 MERMAID_SRC = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"
 # Bump when styles.css or diagrams.js change, so phones do not keep an old cached copy.
-ASSET_VERSION = "4"
+ASSET_VERSION = "10"
 
 LAYER_TITLES = {
     "programme": "Programme",
@@ -256,7 +256,7 @@ def page(title: str, body: str, *, depth: int = 0, body_class: str = "") -> str:
       <a href="{prefix}concept-notes/index.html">ConceptNotes</a>
       <a href="{prefix}overviews/programme.html">Overviews</a>
       <a href="{prefix}concept-notes/documentation.html">How this works</a>
-      <a href="{prefix}index.html#ask">Ask</a>
+      <a href="{prefix}local-ai.html">Ask</a>
       <a href="https://discord.gg/EcwSFyThea">Discord</a>
     </nav>
   </header>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Local AI documentation · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="styles.css?v=10"/>
+  <link rel="describedby" href="llms.txt"/>
+  <script src="theme.js?v=10"></script>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <h1>Local AI documentation</h1>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="local-ai.html">Local AI documentation</a>
+      <a href="prompt.html">Powerful AI Agent prompt</a>
+      <a href="explore.html">Explore</a>
+      <a href="discord.html">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="ask">
+      <p>Use this generator to produce personalised documentation from the underlying corpus.</p>
+      <form id="builder" class="builder" autocomplete="off">
+        <label class="prompt-label" for="prompt">Documentation prompt</label>
+        <textarea id="prompt" name="prompt" rows="6" maxlength="4000" placeholder="Explain ContentHead, and say what Alice's first authoring does to the head."></textarea>
+        <div class="examples" id="examples" aria-label="Example prompts"></div>
+        <div class="controls">
+          <label>Depth
+            <select id="depth" name="depth">
+              <option value="brief">brief</option>
+              <option value="deep">deep</option>
+              <option value="spec">spec</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">Optional topic hints</p>
+        <div id="topics" class="chips" role="group" aria-label="Topic hints"></div>
+        <div class="actions">
+          <button type="submit" id="ask-button">Generate documentation</button>
+          <button type="button" id="pdf" disabled>Download PDF</button>
+        </div>
+        <p class="fine-print">Answers usually take 20 to 60 seconds. This project runs on free tiers of GitHub Pages, Modal, and the Gemini API, so the model is sometimes busy. When it is, you get a grounded draft assembled from the ConceptNotes instead.</p>
+      </form>
+      <div id="progress" class="progress" hidden>
+        <div class="progress-head">
+          <span id="progress-stage" class="progress-stage"></span>
+          <span id="progress-time" class="progress-time" aria-hidden="true"></span>
+        </div>
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        <button type="button" id="cancel" class="link-button">Cancel</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <p id="meta" class="meta" hidden></p>
+      <article id="briefing" class="briefing" hidden></article>
+      <p class="credit">With thanks to <a href="https://ai.google.dev/">Google Gemini</a>, <a href="https://modal.com/">Modal</a>, and <a href="https://pages.github.com/">GitHub</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Discussion is on <a href="discord.html">Discord</a>.</p>
+  </footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

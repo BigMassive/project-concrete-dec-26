@@ -8,101 +8,33 @@
   <link rel="icon" type="image/png" href="icons/favicon-32.png" sizes="32x32"/>
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
   <meta name="color-scheme" content="light dark"/>
-  <link rel="stylesheet" href="styles.css?v=4"/>
+  <link rel="stylesheet" href="styles.css?v=10"/>
   <link rel="describedby" href="llms.txt"/>
-  <script src="theme.js?v=4"></script>
+  <script src="theme.js?v=10"></script>
 </head>
 <body>
   <header class="masthead">
     <p class="kicker"><img class="brand-mark" src="icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
     <h1>Project CONCRETE (December 26 Prototype)</h1>
-    <p class="deck">A documentation test for CONCRETE. Static pages hold the corpus. The generator answers questions about this project. A copyable prompt lets you take a wider question to your own AI tool.</p>
-    <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="concept-notes/index.html">ConceptNotes</a>
-      <a href="overviews/programme.html">Overviews</a>
-      <a href="concept-notes/documentation.html">How this works</a>
-      <a href="#ask">Ask</a>
-      <a href="https://discord.gg/EcwSFyThea">Discord</a>
-    </nav>
+    <nav class="nav" aria-label="Theme"></nav>
   </header>
 
   <main>
     <section>
-      <h2>Read the corpus</h2>
-      <p>Each ConceptNote is one concept, with a stable id and links to the ConceptNotes it depends on. Start with an overview, or open <a href="concept-notes/helen-alice.html">Helen and Alice</a> and <a href="concept-notes/documentation.html">how this documentation works</a>.</p>
-      <ul class="plain-list">
-        <li><a href="overviews/programme.html">Programme</a></li>
-        <li><a href="overviews/names-and-objects.html">Names and objects</a></li>
-        <li><a href="overviews/authority.html">Authority</a></li>
-        <li><a href="overviews/scene.html">Helen and Alice</a></li>
-        <li><a href="overviews/conceptual.html">Conceptual working names</a></li>
-        <li><a href="overviews/later-paper.html">Later paper</a></li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Use your own AI tool</h2>
-      <p>Copy this prompt, then add your question. The tool should treat this repository as the authority for CONCRETE claims. If you ask about the wider internet, that material should be labelled separately.</p>
-      <pre id="external-prompt" class="prompt-block">You are helping me read the CONCRETE documentation test in
-https://github.com/BigMassive/project-concrete-dec-26
-
-Start with ARCHITECTURE_CHARTER.md, RUNNING_EXAMPLE.md, and docs/concept-notes/documentation.md.
-Use docs/concept_graph.json to find prerequisites.
-Treat docs/concept-notes/ as the authority for CONCRETE claims.
-Keep these spellings: DID, ContentHead, principal, capability,
-Wendy-link, Circle of Trust, Helen, Alice.
-If the corpus does not cover something, say so. Do not invent architecture.
-If I ask about another system or the wider internet, label that separately
-from the CONCRETE claims.
-
-My question:
-</pre>
-      <button type="button" id="copy-prompt">Copy prompt</button>
-    </section>
-
-    <section id="ask">
-      <h2>Ask this project</h2>
-      <form id="builder" class="builder" autocomplete="off">
-        <label class="prompt-label" for="prompt">Documentation prompt</label>
-        <textarea id="prompt" name="prompt" rows="6" maxlength="4000" placeholder="Explain ContentHead, and say what Alice's first authoring does to the head."></textarea>
-        <div class="examples" id="examples" aria-label="Example prompts"></div>
-        <div class="controls">
-          <label>Depth
-            <select id="depth" name="depth">
-              <option value="brief">brief</option>
-              <option value="deep">deep</option>
-              <option value="spec">spec</option>
-            </select>
-          </label>
-        </div>
-        <p class="hint">Optional topic hints</p>
-        <div id="topics" class="chips" role="group" aria-label="Topic hints"></div>
-        <div class="actions">
-          <button type="submit" id="ask-button">Generate documentation</button>
-          <button type="button" id="pdf" disabled>Download PDF</button>
-        </div>
-        <p class="fine-print">Answers usually take 20 to 60 seconds. This project runs on free tiers of GitHub Pages, Modal, and the Gemini API, so the model is sometimes busy. When it is, you get a grounded draft assembled from the ConceptNotes instead.</p>
-      </form>
-      <div id="progress" class="progress" hidden>
-        <div class="progress-head">
-          <span id="progress-stage" class="progress-stage"></span>
-          <span id="progress-time" class="progress-time" aria-hidden="true"></span>
-        </div>
-        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
-        <button type="button" id="cancel" class="link-button">Cancel</button>
+      <p>Welcome. Current digital standards have been transformative. After some decades, and particularly now with the advent of AI, they are both dangerous and limiting.</p>
+      <p>Project CONCRETE seeks to learn from the past and develop a new set of digital standards, to be adopted at national levels, that safely and ethically unlock vast untapped digital potential. This is a collegiate team effort, open to everyone, no matter your skill set.</p>
+      <p>One of the key problems we face is communication. There are an infinite number of potential perspectives and questions to answer. We now offer a range of opportunities.</p>
+      <div class="path-buttons">
+        <a class="path-button" href="local-ai.html">Local AI documentation</a>
+        <a class="path-button" href="prompt.html">Powerful AI Agent prompt</a>
+        <a class="path-button" href="explore.html">Explore</a>
+        <a class="path-button" href="discord.html">
+          <img class="discord-mark discord-mark-on-dark" src="icons/discord-symbol-white.svg" alt="" width="32" height="24"/>
+          <img class="discord-mark discord-mark-on-light" src="icons/discord-symbol-black.svg" alt="" width="32" height="24"/>
+          Discord
+        </a>
       </div>
-      <p id="status" class="status" role="status"></p>
-      <p id="meta" class="meta" hidden></p>
-      <article id="briefing" class="briefing" hidden></article>
-      <p class="credit">With thanks to <a href="https://ai.google.dev/">Google Gemini</a>, <a href="https://modal.com/">Modal</a>, and <a href="https://pages.github.com/">GitHub</a>.</p>
     </section>
   </main>
-
-  <footer>
-    <p>Grounded in the December concept graph. No accounts, no comments. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
-  </footer>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>
