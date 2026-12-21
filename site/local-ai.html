@@ -8,9 +8,9 @@
   <link rel="icon" type="image/png" href="icons/favicon-32.png" sizes="32x32"/>
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
   <meta name="color-scheme" content="light dark"/>
-  <link rel="stylesheet" href="styles.css?v=11"/>
+  <link rel="stylesheet" href="styles.css?v=13"/>
   <link rel="describedby" href="llms.txt"/>
-  <script src="theme.js?v=11"></script>
+  <script src="theme.js?v=13"></script>
 </head>
 <body>
   <header class="masthead">
@@ -27,11 +27,11 @@
 
   <main>
     <section id="ask">
-      <p><strong>Just ask a question</strong>. Ask freeform questions, or select one from a starter selection.</p>
-      <p>If you like an answer, you can download it. This documentation is good but can be slightly limiting - for extra ooomph you can bring-your-own-AI, whether that's google or something else (<a href="prompt.html">Powerful - prompt your AI agent</a>).</p>
+      <p><strong>Just ask a question</strong>. Ask freeform questions, or select one from a starter selection. If you like an answer, you can download it.</p>
+      <p>This AI tool is OK, but for added oomph (and broader context) use <a class="inline-button" href="prompt.html">Powerful - prompt your AI agent</a>.</p>
       <form id="builder" class="builder" autocomplete="off">
-        <label class="prompt-label" for="prompt">Documentation prompt</label>
-        <textarea id="prompt" name="prompt" rows="6" maxlength="4000" placeholder="Explain ContentHead, and say what Alice's first authoring does to the head."></textarea>
+        <label class="prompt-label" for="prompt">Your documentation prompt</label>
+        <textarea id="prompt" name="prompt" rows="6" maxlength="4000" placeholder="Explain ContentHead, and say what Alice's first authoring does to the head.">Explain ContentHead, and say what Alice's first authoring does to the head.</textarea>
         <div class="actions">
           <button type="submit" id="ask-button">Answer question</button>
           <button type="button" id="pdf" disabled>Download PDF</button>
@@ -55,6 +55,6 @@
   </main>
 
   <script src="config.js"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

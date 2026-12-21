@@ -62,8 +62,32 @@ function renderExamples() {
     button.addEventListener("click", () => {
       $("prompt").value = text;
       $("prompt").focus();
+      $("prompt").select();
     });
     host.appendChild(button);
+  });
+}
+
+function loadStarterPrompt() {
+  const prompt = $("prompt");
+  if (!prompt) return;
+  if (!prompt.value.trim()) prompt.value = EXAMPLE_PROMPTS[0];
+}
+
+function bindPromptSelectAll() {
+  const prompt = $("prompt");
+  if (!prompt) return;
+  let selectOnClick = false;
+  prompt.addEventListener("mousedown", () => {
+    selectOnClick = document.activeElement !== prompt;
+  });
+  prompt.addEventListener("focus", () => {
+    prompt.select();
+  });
+  prompt.addEventListener("mouseup", (event) => {
+    if (!selectOnClick) return;
+    event.preventDefault();
+    selectOnClick = false;
   });
 }
 
@@ -198,7 +222,7 @@ async function refreshMode() {
     if (data.mode === "offline") {
       status.textContent = "Generator is in offline mode. Live generation needs a Gemini key stored outside the repository.";
     } else {
-      status.textContent = "Generator is live, powered by Google Gemini.";
+      status.textContent = "Generator is live.";
     }
   } catch (_error) {
     status.textContent = `Static pages still work. Start the synthesis service at ${API_BASE_URL} to generate answers.`;
@@ -370,6 +394,8 @@ async function copyPrompt() {
 
 renderChips();
 renderExamples();
+loadStarterPrompt();
+bindPromptSelectAll();
 refreshMode();
 if ($("builder")) $("builder").addEventListener("submit", buildBriefing);
 if ($("pdf")) $("pdf").addEventListener("click", downloadPdf);
