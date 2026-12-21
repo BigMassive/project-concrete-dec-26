@@ -189,13 +189,14 @@ def page(title: str, body: str, *, depth: int = 0, body_class: str = "") -> str:
       <a href="{prefix}overviews/programme.html">Overviews</a>
       <a href="{prefix}concept-notes/documentation.html">How this works</a>
       <a href="{prefix}index.html#ask">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
     </nav>
   </header>
   <main>
 {body}
   </main>
   <footer>
-    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
   </footer>
 </body>
 </html>

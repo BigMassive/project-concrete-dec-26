@@ -377,6 +377,8 @@ footer {
   font-size: 0.95rem;
 }
 
+footer a { color: var(--accent); }
+
 .note-card {
   background: var(--panel);
   border: 1px solid var(--rule);
