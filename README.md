@@ -86,7 +86,7 @@ Create the Modal secret from a key that is already outside the repository. Do no
 
 The secret is optional. Without it the deployed app stays in offline stitch mode. After deploy, put the Modal URL in `site/config.js`. If a redeploy leaves an old container running, stop that container so the new code is served.
 
-Frontend on GitHub Pages: publish from the `main` branch and the repository root. The root `index.html` sends readers to `site/`. Rebuild the graph and the site before pushing.
+Frontend on GitHub Pages: publish from the `main` branch and the repository root. The root `index.html` sends readers to `site/`. Rebuild the graph and the site before pushing. After changing `site/styles.css` or `site/diagrams.js`, bump `ASSET_VERSION` in `tools/build_site.py` first, so phones fetch the new files.
 
 ## Cost posture
 

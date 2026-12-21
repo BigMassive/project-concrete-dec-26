@@ -52,7 +52,7 @@
 <h2>Figures and diagrams</h2>
 <p>Use a diagram when it explains a ConceptNote better than prose alone. Prefer these forms, in order:</p>
 <ol>
-<li><strong>Mermaid, whenever the diagram can be drawn that way.</strong> Write it as a fenced <code>mermaid</code> block in the Markdown. The text stays readable in the repository, in <code>llms.txt</code>, and to a reader&#x27;s own AI tool. The site draws it in the browser, in the light or dark theme.</li>
+<li><strong>Mermaid, whenever the diagram can be drawn that way.</strong> Write it as a fenced <code>mermaid</code> block in the Markdown. The text stays readable in the repository, in <code>llms.txt</code>, and to a reader&#x27;s own AI tool. The site draws it in the browser, in the light or dark theme. Tap or click the drawn diagram to open it full size. Then pinch or scroll to zoom, drag to move, and Close to return to the note.</li>
 <li><strong>SVG, whenever possible, for anything Mermaid cannot draw.</strong> SVG stays sharp at any size and is small to store.</li>
 <li><strong>Screenshots and other raster images, from time to time,</strong> when the thing to show is a real screen or photograph.</li>
 </ol>
@@ -64,6 +64,7 @@
 <li>Open the ConceptNote index. Follow the neighbourhood on a note: depends-on and used-by, one hop away.</li>
 <li>Ask the generator a question about this corpus, or copy the outside-AI prompt and add your question.</li>
 <li>If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote, rebuild the graph, and rebuild the site.</li>
+<li>After changing <code>site/styles.css</code> or <code>site/diagrams.js</code>, bump <code>ASSET_VERSION</code> in <code>tools/build_site.py</code> and rebuild the site. A phone may otherwise keep an old cached copy of those files.</li>
 <li>Keep September in <code>sep_26_concrete</code>. Do not edit that tree from this repository.</li>
 </ol>
 <p>A useful reminder question is: “What does this December repository document, and where does a CONCRETE claim live?”</p>

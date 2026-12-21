@@ -45,7 +45,7 @@ Working names such as Quantale may change. The concept stays. The id changes onl
 
 Use a diagram when it explains a ConceptNote better than prose alone. Prefer these forms, in order:
 
-1. **Mermaid, whenever the diagram can be drawn that way.** Write it as a fenced `mermaid` block in the Markdown. The text stays readable in the repository, in `llms.txt`, and to a reader's own AI tool. The site draws it in the browser, in the light or dark theme.
+1. **Mermaid, whenever the diagram can be drawn that way.** Write it as a fenced `mermaid` block in the Markdown. The text stays readable in the repository, in `llms.txt`, and to a reader's own AI tool. The site draws it in the browser, in the light or dark theme. Tap or click the drawn diagram to open it full size. Then pinch or scroll to zoom, drag to move, and Close to return to the note.
 2. **SVG, whenever possible, for anything Mermaid cannot draw.** SVG stays sharp at any size and is small to store.
 3. **Screenshots and other raster images, from time to time,** when the thing to show is a real screen or photograph.
 
@@ -59,7 +59,8 @@ When you return to this project and need to remember how it works:
 2. Open the ConceptNote index. Follow the neighbourhood on a note: depends-on and used-by, one hop away.
 3. Ask the generator a question about this corpus, or copy the outside-AI prompt and add your question.
 4. If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote, rebuild the graph, and rebuild the site.
-5. Keep September in `sep_26_concrete`. Do not edit that tree from this repository.
+5. After changing `site/styles.css` or `site/diagrams.js`, bump `ASSET_VERSION` in `tools/build_site.py` and rebuild the site. A phone may otherwise keep an old cached copy of those files.
+6. Keep September in `sep_26_concrete`. Do not edit that tree from this repository.
 
 A useful reminder question is: “What does this December repository document, and where does a CONCRETE claim live?”
 
