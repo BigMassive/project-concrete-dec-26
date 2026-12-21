@@ -18,6 +18,16 @@ DOCUMENTATION_PATH = CONCEPT_NOTES_DIR / "documentation.md"
 DEFAULT_SECRETS_FILE = Path.home() / ".config" / "concrete-dec-26" / "secrets.env"
 
 VALID_DEPTHS = ("brief", "deep", "spec")
+GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_TIMEOUT_MS = 40_000
+OFFLINE_FOOTER = (
+    "_Offline mode: no GEMINI_API_KEY is available outside the repository, "
+    "so this draft is assembled from the concept graph rather than written by the model._"
+)
+FALLBACK_FOOTER = (
+    "_The live model was busy or did not answer in time, so this draft is assembled "
+    "from the concept graph. Try again later for a written answer._"
+)
 
 TOPIC_ALIASES = {
     "concrete": "concrete",
@@ -257,6 +267,8 @@ def stitch_offline(
     request: dict[str, Any],
     graph: dict[str, Any],
     note_ids: list[str],
+    *,
+    footer: str | None = None,
 ) -> str:
     prompt = request["prompt"] or "(no prompt)"
     lines = [
@@ -288,11 +300,7 @@ def stitch_offline(
         if request["depth"] != "brief":
             lines.append(body)
             lines.append("")
-    lines.extend(
-        [
-            "_Offline mode: no GEMINI_API_KEY is available outside the repository, so this draft is assembled from the concept graph rather than written by the model._",
-        ]
-    )
+    lines.append(footer or OFFLINE_FOOTER)
     return "\n".join(lines).strip() + "\n"
 
 
@@ -308,7 +316,7 @@ def _offline_answer(request: dict[str, Any], graph: dict[str, Any], note_ids: li
     joined = " ".join(bits) if bits else "The graph has no matching ConceptNote for this prompt."
     return (
         f"The prompt was: {prompt} "
-        f"Until a Gemini key is available outside the repository, the grounded reply is the relevant primers, in order. {joined}"
+        f"This draft is not written by the model. The grounded reply is the relevant primers, in order. {joined}"
     )
 
 
@@ -368,10 +376,22 @@ def synthesize_with_gemini(
         return offline_markdown
 
     from google import genai
+    from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(
+            timeout=GEMINI_TIMEOUT_MS,
+            retry_options=types.HttpRetryOptions(
+                attempts=2,
+                initial_delay=1.0,
+                max_delay=4.0,
+                http_status_codes=[429, 503],
+            ),
+        ),
+    )
     response = client.models.generate_content(
-        model="gemini-3.8-flash",
+        model=GEMINI_MODEL,
         contents=documentation_prompt(request, graph, note_ids),
     )
     text = getattr(response, "text", None) or ""
@@ -391,7 +411,15 @@ def synthesize(payload: dict[str, Any], *, use_cache: bool = True) -> dict[str, 
     note_ids = transitive_prerequisites(graph, seeds)
     offline = stitch_offline(request, graph, note_ids)
     live = bool(gemini_key())
-    markdown = synthesize_with_gemini(request, graph, note_ids, offline) if live else offline
+    mode = "gemini" if live else "offline"
+    markdown = offline
+    if live:
+        try:
+            markdown = synthesize_with_gemini(request, graph, note_ids, offline)
+        except Exception as exc:
+            print(f"gemini unavailable, serving offline draft: {type(exc).__name__}: {str(exc)[:200]}")
+            markdown = stitch_offline(request, graph, note_ids, footer=FALLBACK_FOOTER)
+            mode = "offline-fallback"
     prerequisites = [note_id for note_id in note_ids if note_id not in seeds]
     result = {
         "markdown": markdown,
@@ -402,11 +430,11 @@ def synthesize(payload: dict[str, Any], *, use_cache: bool = True) -> dict[str, 
         "concept_notes": note_ids,
         "seeds": seeds,
         "prerequisites": prerequisites,
-        "mode": "gemini" if live else "offline",
+        "mode": mode,
         "cached": False,
         "cache_key": key,
     }
-    if use_cache:
+    if use_cache and mode != "offline-fallback":
         _CACHE[key] = dict(result)
     return result
 

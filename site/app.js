@@ -197,45 +197,136 @@ async function refreshMode() {
     if (data.mode === "offline") {
       status.textContent = "Generator is in offline mode. Live generation needs a Gemini key stored outside the repository.";
     } else {
-      status.textContent = "Generator is live.";
+      status.textContent = "Generator is live, powered by Google Gemini.";
     }
   } catch (_error) {
     status.textContent = `Static pages still work. Start the synthesis service at ${API_BASE_URL} to generate answers.`;
   }
 }
 
+const CLIENT_TIMEOUT_SECONDS = 90;
+const EXPECTED_SECONDS = 60;
+
+const PROGRESS_STAGES = [
+  { after: 0, text: "Sending your question and gathering ConceptNotes…" },
+  { after: 6, text: "Gemini is writing your answer…" },
+  { after: 30, text: "Still writing. Free tiers can be slow, thanks for waiting…" },
+  { after: 50, text: "Taking longer than usual. If the model is busy, a grounded draft will arrive instead." },
+];
+
+let activeRequest = null;
+
+function startProgress() {
+  const box = $("progress");
+  const stage = $("progress-stage");
+  const time = $("progress-time");
+  const bar = $("progress-bar");
+  const started = Date.now();
+  box.hidden = false;
+  const tick = () => {
+    const seconds = Math.floor((Date.now() - started) / 1000);
+    const current = PROGRESS_STAGES.filter((s) => seconds >= s.after).pop();
+    if (stage.textContent !== current.text) stage.textContent = current.text;
+    time.textContent = `${seconds}s`;
+    const fraction = 1 - Math.exp(-seconds / (EXPECTED_SECONDS / 2.5));
+    bar.style.width = `${Math.min(97, fraction * 100).toFixed(1)}%`;
+  };
+  tick();
+  const timer = setInterval(tick, 500);
+  return () => {
+    clearInterval(timer);
+    box.hidden = true;
+    bar.style.width = "0%";
+  };
+}
+
+function errorDetail(text, status) {
+  try {
+    const parsed = JSON.parse(text);
+    if (parsed && typeof parsed.detail === "string") return parsed.detail;
+  } catch (_error) {}
+  return text || `HTTP ${status}`;
+}
+
 async function buildBriefing(event) {
   event.preventDefault();
+  if (activeRequest) return;
   const status = $("status");
   const meta = $("meta");
   const briefing = $("briefing");
   const pdf = $("pdf");
+  const ask = $("ask-button");
+  const form = $("builder");
   const body = payload();
   if (!body.prompt) {
     status.textContent = "Write a documentation prompt first.";
     return;
   }
-  status.textContent = "Generating documentation…";
+  const controller = new AbortController();
+  let timedOut = false;
+  const timeout = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, CLIENT_TIMEOUT_SECONDS * 1000);
+  activeRequest = controller;
+  const stopProgress = startProgress();
+  status.textContent = "";
   pdf.disabled = true;
+  ask.disabled = true;
+  ask.textContent = "Generating…";
+  form.setAttribute("aria-busy", "true");
+  const finish = () => {
+    clearTimeout(timeout);
+    stopProgress();
+    activeRequest = null;
+    ask.disabled = false;
+    ask.textContent = "Generate documentation";
+    form.removeAttribute("aria-busy");
+  };
+  let response;
   try {
-    const response = await fetch(`${API_BASE_URL}/synthesize`, {
+    response = await fetch(`${API_BASE_URL}/synthesize`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+      signal: controller.signal,
     });
+  } catch (error) {
+    finish();
+    if (error.name === "AbortError") {
+      status.textContent = timedOut
+        ? `No answer after ${CLIENT_TIMEOUT_SECONDS} seconds. The free tier may be busy, so please try again in a few minutes.`
+        : "Cancelled.";
+    } else {
+      status.textContent = `Could not reach the synthesis service at ${API_BASE_URL}. ${error.message}`;
+    }
+    return;
+  }
+  try {
     if (!response.ok) {
       const detail = await response.text();
-      throw new Error(detail || `HTTP ${response.status}`);
+      throw new Error(errorDetail(detail, response.status));
     }
     const data = await response.json();
+    finish();
     briefing.innerHTML = renderMarkdown(data.markdown || "");
     briefing.hidden = false;
     meta.hidden = false;
-    meta.textContent = `Mode: ${data.mode}. ConceptNotes: ${(data.concept_notes || []).join(", ")}. Prerequisites pulled: ${(data.prerequisites || []).join(", ") || "none"}.`;
-    status.textContent = data.cached ? "Served from the in-memory cache." : "Documentation ready.";
+    const writer = {
+      gemini: "Written by Google Gemini",
+      "offline-fallback": "Grounded offline draft, because the model was busy",
+      offline: "Grounded offline draft",
+    }[data.mode] || `Mode: ${data.mode}`;
+    meta.textContent = `${writer}. ConceptNotes: ${(data.concept_notes || []).join(", ")}. Prerequisites pulled: ${(data.prerequisites || []).join(", ") || "none"}.`;
+    if (data.mode === "offline-fallback") {
+      status.textContent = "The live model is busy right now, so this is the grounded offline draft. Try again later for a written answer.";
+    } else {
+      status.textContent = data.cached ? "Served from the in-memory cache." : "Documentation ready.";
+    }
     pdf.disabled = false;
   } catch (error) {
-    status.textContent = `Could not reach the synthesis service at ${API_BASE_URL}. ${error.message}`;
+    finish();
+    status.textContent = `The synthesis service answered with an error. ${error.message}`;
   }
 }
 
@@ -281,4 +372,5 @@ renderExamples();
 refreshMode();
 if ($("builder")) $("builder").addEventListener("submit", buildBriefing);
 if ($("pdf")) $("pdf").addEventListener("click", downloadPdf);
+if ($("cancel")) $("cancel").addEventListener("click", () => activeRequest && activeRequest.abort());
 if ($("copy-prompt")) $("copy-prompt").addEventListener("click", copyPrompt);

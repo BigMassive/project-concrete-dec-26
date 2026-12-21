@@ -76,15 +76,25 @@ My question:
           <button type="submit" id="ask-button">Generate documentation</button>
           <button type="button" id="pdf" disabled>Download PDF</button>
         </div>
+        <p class="fine-print">Answers usually take 20 to 60 seconds. This project runs on free tiers of GitHub Pages, Modal, and the Gemini API, so the model is sometimes busy. When it is, you get a grounded draft assembled from the ConceptNotes instead.</p>
       </form>
+      <div id="progress" class="progress" hidden>
+        <div class="progress-head">
+          <span id="progress-stage" class="progress-stage"></span>
+          <span id="progress-time" class="progress-time" aria-hidden="true"></span>
+        </div>
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        <button type="button" id="cancel" class="link-button">Cancel</button>
+      </div>
       <p id="status" class="status" role="status"></p>
       <p id="meta" class="meta" hidden></p>
       <article id="briefing" class="briefing" hidden></article>
+      <p class="credit">With thanks to <a href="https://ai.google.dev/">Google Gemini</a>, <a href="https://modal.com/">Modal</a>, and <a href="https://pages.github.com/">GitHub</a>.</p>
     </section>
   </main>
 
   <footer>
-    <p>Grounded in the December concept graph. No accounts, no comments. Live generation uses Gemini when a key is present outside the repository.</p>
+    <p>Grounded in the December concept graph. No accounts, no comments.</p>
   </footer>
   <script src="config.js"></script>
   <script src="app.js"></script>
