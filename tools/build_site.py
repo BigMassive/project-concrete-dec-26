@@ -19,7 +19,7 @@ GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
 CORPUS = SITE / "corpus"
 MERMAID_SRC = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"
 # Bump when styles.css or diagrams.js change, so phones do not keep an old cached copy.
-ASSET_VERSION = "10"
+ASSET_VERSION = "11"
 
 LAYER_TITLES = {
     "programme": "Programme",

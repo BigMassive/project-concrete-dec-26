@@ -69,9 +69,10 @@ function renderExamples() {
 
 function payload() {
   const prompt = $("prompt").value.trim();
+  const depthField = $("depth");
   return {
     topics: Array.from(selectedTopics),
-    depth: $("depth").value,
+    depth: depthField ? depthField.value : "brief",
     prompt,
     question: prompt,
   };
@@ -280,7 +281,7 @@ async function buildBriefing(event) {
     stopProgress();
     activeRequest = null;
     ask.disabled = false;
-    ask.textContent = "Generate documentation";
+    ask.textContent = "Answer question";
     form.removeAttribute("aria-busy");
   };
   let response;
