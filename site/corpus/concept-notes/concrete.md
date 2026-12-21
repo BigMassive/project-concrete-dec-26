@@ -20,6 +20,12 @@ CONCRETE is inclusive on purpose. Foundations are useful only if more than one p
 
 The Helen and Alice scene is the first worked example. Programme vision and repository decision density stay apart. September’s tree remains the working mock that December does not edit.
 
+## The name
+
+Project CONCRETE started life as an open, unclassified military analysis and development project. Its original subtitle was “material for digital foundations”.
+
+Such projects normally write their names in capitals. The convention long predates capitals being read as shouting. CONCRETE keeps it. Write CONCRETE in prose and titles. Code identifiers such as `Concrete.Core` and `ConcreteCommit` keep their own spelling.
+
 ## Tie-in to Helen and Alice
 
 Helen founding a Circle of Trust is a CONCRETE act: one authority domain, durable names, and a first holder of bootstrap authority. Alice arriving later is teamwork under that domain. The December briefing engine exists so those two sentences can be unpacked without rewriting the programme.
