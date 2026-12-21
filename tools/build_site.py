@@ -175,8 +175,10 @@ def page(title: str, body: str, *, depth: int = 0, body_class: str = "") -> str:
   <link rel="icon" href="{prefix}favicon.ico" sizes="any"/>
   <link rel="icon" type="image/png" href="{prefix}icons/favicon-32.png" sizes="32x32"/>
   <link rel="apple-touch-icon" href="{prefix}icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
   <link rel="stylesheet" href="{prefix}styles.css"/>
   <link rel="describedby" href="{prefix}llms.txt"/>
+  <script src="{prefix}theme.js"></script>
 </head>
 <body{class_attr}>
   <header class="masthead">

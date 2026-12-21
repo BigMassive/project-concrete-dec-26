@@ -7,6 +7,45 @@
   --chip-on: #2f4a3c;
   --accent: #8a3b2a;
   --panel: #fffaf1;
+  --field: #ffffff;
+  --on-chip: #f7f1e4;
+  --quote-ink: #2c2822;
+  --sheen: rgba(255, 250, 241, 0.45);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ink: #ece4d4;
+  --muted: #a89f8f;
+  --paper: #191714;
+  --rule: #4a4236;
+  --chip: #2c2822;
+  --chip-on: #8fb59d;
+  --accent: #e39a7f;
+  --panel: #221f1b;
+  --field: #141210;
+  --on-chip: #14120f;
+  --quote-ink: #d9d0c0;
+  --sheen: rgba(255, 255, 255, 0.18);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #ece4d4;
+    --muted: #a89f8f;
+    --paper: #191714;
+    --rule: #4a4236;
+    --chip: #2c2822;
+    --chip-on: #8fb59d;
+    --accent: #e39a7f;
+    --panel: #221f1b;
+    --field: #141210;
+    --on-chip: #14120f;
+    --quote-ink: #d9d0c0;
+    --sheen: rgba(255, 255, 255, 0.18);
+    color-scheme: dark;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -74,6 +113,18 @@ h1 {
 
 .nav a { color: var(--ink); }
 
+.theme-toggle {
+  margin-left: auto;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink); }
+
 main h2 {
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   margin: 2rem 0 0.6rem;
@@ -126,7 +177,7 @@ textarea {
   resize: vertical;
   font: inherit;
   color: inherit;
-  background: #fff;
+  background: var(--field);
   border: 1px solid var(--rule);
   padding: 0.7rem 0.8rem;
 }
@@ -179,7 +230,7 @@ select {
 .chip[aria-pressed="true"] {
   background: var(--chip-on);
   border-color: var(--chip-on);
-  color: #f7f1e4;
+  color: var(--on-chip);
 }
 
 .actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
@@ -263,7 +314,7 @@ button[disabled] {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 250, 241, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, var(--sheen), transparent);
   transform: translateX(-100%);
   animation: progress-sheen 1.6s ease-in-out infinite;
 }
@@ -312,7 +363,7 @@ button[disabled] {
   margin: 1rem 0;
   padding: 0.2rem 0 0.2rem 1rem;
   border-left: 3px solid var(--accent);
-  color: #2c2822;
+  color: var(--quote-ink);
 }
 
 .briefing code {
