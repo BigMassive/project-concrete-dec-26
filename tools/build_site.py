@@ -171,7 +171,7 @@ def page(title: str, body: str, *, depth: int = 0, body_class: str = "") -> str:
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>{html.escape(title)} · Project Concrete December 26</title>
+  <title>{html.escape(title)} · Project CONCRETE (December 26 Prototype)</title>
   <link rel="icon" href="{prefix}favicon.ico" sizes="any"/>
   <link rel="icon" type="image/png" href="{prefix}icons/favicon-32.png" sizes="32x32"/>
   <link rel="apple-touch-icon" href="{prefix}icons/apple-touch-icon.png"/>
@@ -280,7 +280,7 @@ def copy_corpus() -> None:
 
 def build_llms(graph: dict) -> str:
     lines = [
-        "# Project Concrete December 26",
+        "# Project CONCRETE (December 26 Prototype)",
         "",
         "> Documentation test for CONCRETE. ConceptNotes are the authority. Working names may change. Secret keys are not in this repository.",
         "",
@@ -352,7 +352,7 @@ def main() -> int:
 
     write(SITE / "llms.txt", build_llms(graph))
     root_llms = [
-        "# Project Concrete December 26",
+        "# Project CONCRETE (December 26 Prototype)",
         "",
         "> Documentation test for CONCRETE. ConceptNotes are the authority. Working names may change. Secret keys are not in this repository.",
         "",

@@ -34,7 +34,7 @@ class SynthesizeRequest(BaseModel):
     question: str = ""
 
 
-web_app = FastAPI(title="Project Concrete December 26", version="0.1.0")
+web_app = FastAPI(title="Project CONCRETE (December 26 Prototype)", version="0.1.0")
 web_app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

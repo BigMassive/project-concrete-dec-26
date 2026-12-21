@@ -1,6 +1,6 @@
 # Architecture charter
 
-Project Concrete December 26 is a **documentation test** for the next CONCRETE round. It continues the programme after `sep_26_concrete`. The September tree stays separate until this approach is kept or reverted.
+Project CONCRETE (December 26 Prototype) is a **documentation test** for the next CONCRETE round. It continues the programme after `sep_26_concrete`. The September tree stays separate until this approach is kept or reverted.
 
 This charter fixes the words, the layers, and the rule that documentation and any later code grow together. Programme narrative stays on [BigMassive/CONCRETE](https://github.com/BigMassive/CONCRETE). This repository holds decision density for the December documentation approach.
 

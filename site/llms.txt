@@ -1,4 +1,4 @@
-# Project Concrete December 26
+# Project CONCRETE (December 26 Prototype)
 
 > Documentation test for CONCRETE. ConceptNotes are the authority. Working names may change. Secret keys are not in this repository.
 

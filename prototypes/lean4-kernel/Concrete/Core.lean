@@ -1,5 +1,5 @@
 /-
-  Concrete.Core — starter structures for Project Concrete December 26.
+  Concrete.Core — starter structures for Project CONCRETE (December 26 Prototype).
 
   September names are stable. Conceptual type names are provisional.
 -/

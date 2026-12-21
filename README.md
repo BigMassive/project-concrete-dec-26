@@ -1,4 +1,4 @@
-# Project Concrete December 26
+# Project CONCRETE (December 26 Prototype)
 
 Documentation test for the next **CONCRETE** round. `sep_26_concrete` stays a separate tree until this approach is kept or reverted.
 

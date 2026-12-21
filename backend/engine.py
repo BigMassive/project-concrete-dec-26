@@ -338,7 +338,7 @@ def documentation_prompt(
     }[request["depth"]]
     return "\n\n".join(
         [
-            "You are the documentation generator for Project Concrete December 26.",
+            "You are the documentation generator for Project CONCRETE (December 26 Prototype).",
             "The programme is CONCRETE. This is not a separate standard and not FQ2S.",
             "You generate documentation for any prompt: explain, compare, draft a section, write an operator note, answer a design question, or produce a short spec.",
             "Ground every claim in the supplied charter, running example, and ConceptNotes.",
@@ -448,7 +448,7 @@ def render_pdf(markdown_text: str) -> bytes:
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <title>Project Concrete December 26 documentation</title>
+  <title>Project CONCRETE (December 26 Prototype) documentation</title>
   <style>
     body {{ font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif; margin: 2.2cm; color: #1b1b1b; line-height: 1.45; }}
     h1, h2, h3 {{ font-family: "Avenir Next", "Segoe UI", sans-serif; }}
