@@ -66,7 +66,7 @@
     if (!block.nextElementSibling || !block.nextElementSibling.classList.contains("diagram-hint")) {
       const hint = document.createElement("p");
       hint.className = "diagram-hint";
-      hint.textContent = "Tap or click the diagram to open it full size.";
+      hint.textContent = "Tap or click the diagram to open it. Then pinch to zoom and drag to move.";
       block.after(hint);
     }
   }
@@ -90,17 +90,14 @@
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", "Diagram, full size");
+    // Inline fallback so the viewer still covers the screen if a phone holds an older stylesheet.
+    overlay.style.cssText =
+      "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;height:100dvh;z-index:1000;display:flex;flex-direction:column;background:var(--paper,#f4efe4);touch-action:none;";
 
-    const bar = document.createElement("div");
-    bar.className = "diagram-viewer-bar";
-    const help = document.createElement("span");
-    help.className = "diagram-viewer-help";
-    help.textContent = "Pinch or scroll to zoom. Drag to move.";
-    const zoomOut = button("−", "Zoom out");
-    const zoomIn = button("+", "Zoom in");
-    const reset = button("Fit", "Fit diagram to screen");
     const close = button("Close", "Close diagram");
-    bar.append(help, zoomOut, zoomIn, reset, close);
+    close.className = "diagram-viewer-close";
+    close.style.cssText =
+      "position:absolute;top:calc(0.7rem + env(safe-area-inset-top, 0px));right:0.7rem;z-index:2;min-width:4.5rem;min-height:2.75rem;padding:0.45rem 0.9rem;font:inherit;";
 
     const stage = document.createElement("div");
     stage.className = "diagram-viewer-stage";
@@ -108,14 +105,17 @@
     svg.removeAttribute("style");
     svg.setAttribute("width", naturalWidth);
     svg.setAttribute("height", naturalHeight);
+    svg.style.cssText = "position:absolute;top:0;left:0;max-width:none;transform-origin:0 0;";
     stage.appendChild(svg);
-    overlay.append(bar, stage);
+    stage.style.cssText = "position:relative;flex:1;overflow:hidden;touch-action:none;";
+    overlay.append(stage, close);
     document.body.appendChild(overlay);
-    document.body.classList.add("diagram-open");
+    lockPage();
 
     let scale = 1;
     let x = 0;
     let y = 0;
+    let moved = false;
     const pointers = new Map();
     let pinchStart = null;
 
@@ -126,14 +126,6 @@
     function fit() {
       const rect = stage.getBoundingClientRect();
       scale = Math.min(rect.width / naturalWidth, rect.height / naturalHeight, 1) * 0.96;
-      centreAt(scale);
-    }
-
-    // Open at full size when the diagram is wider than the screen, so labels stay readable.
-    function openAt() {
-      const rect = stage.getBoundingClientRect();
-      const fitted = Math.min(rect.width / naturalWidth, rect.height / naturalHeight, 1) * 0.96;
-      scale = naturalWidth > rect.width ? Math.max(fitted, Math.min(1, rect.height / naturalHeight)) : fitted;
       centreAt(scale);
     }
 
@@ -154,23 +146,17 @@
       apply();
     }
 
-    function centre() {
-      const rect = stage.getBoundingClientRect();
-      return [rect.width / 2, rect.height / 2];
-    }
-
-    zoomIn.addEventListener("click", () => zoomAt(1.4, ...centre()));
-    zoomOut.addEventListener("click", () => zoomAt(1 / 1.4, ...centre()));
-    reset.addEventListener("click", fit);
-
     stage.addEventListener("wheel", (event) => {
       event.preventDefault();
       const rect = stage.getBoundingClientRect();
+      moved = true;
       zoomAt(event.deltaY < 0 ? 1.15 : 1 / 1.15, event.clientX - rect.left, event.clientY - rect.top);
     }, { passive: false });
 
     stage.addEventListener("pointerdown", (event) => {
-      stage.setPointerCapture(event.pointerId);
+      try {
+        stage.setPointerCapture(event.pointerId);
+      } catch (_error) {}
       pointers.set(event.pointerId, [event.clientX, event.clientY]);
       if (pointers.size === 2) pinchStart = pinchState();
     });
@@ -181,6 +167,7 @@
       if (pointers.size === 1) {
         x += event.clientX - previous[0];
         y += event.clientY - previous[1];
+        moved = true;
         apply();
       } else if (pointers.size === 2 && pinchStart) {
         const now = pinchState();
@@ -191,6 +178,7 @@
         x = now.midX - rect.left - anchorX * target;
         y = now.midY - rect.top - anchorY * target;
         scale = target;
+        moved = true;
         apply();
       }
     });
@@ -215,23 +203,44 @@
 
     function shut() {
       document.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", fit);
+      window.removeEventListener("resize", onResize);
       overlay.remove();
-      document.body.classList.remove("diagram-open");
+      unlockPage();
       onClose();
     }
     function onKey(event) {
       if (event.key === "Escape") shut();
-      if (event.key === "+" || event.key === "=") zoomAt(1.4, ...centre());
-      if (event.key === "-") zoomAt(1 / 1.4, ...centre());
     }
     close.addEventListener("click", shut);
     document.addEventListener("keydown", onKey);
-    window.addEventListener("resize", fit);
+    function onResize() {
+      if (!moved) fit();
+    }
+    window.addEventListener("resize", onResize);
 
-    openAt();
-    close.focus();
+    // Start with the whole diagram in view; the reader pinches or scrolls to zoom.
+    fit();
+    close.focus({ preventScroll: true });
     return { close: shut };
+  }
+
+  // iPhone Safari ignores overflow:hidden on the body, so pin the page in place instead.
+  let lockedAt = 0;
+  function lockPage() {
+    lockedAt = window.scrollY;
+    document.body.classList.add("diagram-open");
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${lockedAt}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+  }
+  function unlockPage() {
+    document.body.classList.remove("diagram-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    window.scrollTo(0, lockedAt);
   }
 
   function button(text, label) {

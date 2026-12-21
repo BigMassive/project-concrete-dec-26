@@ -428,29 +428,20 @@ body.diagram-open { overflow: hidden; }
 .diagram-viewer {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 1000;
   display: flex;
   flex-direction: column;
   background: var(--paper);
 }
 
-.diagram-viewer-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.7rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.diagram-viewer-help {
-  flex: 1;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.diagram-viewer-bar button {
-  min-width: 2.4rem;
-  padding: 0.3rem 0.6rem;
+.diagram-viewer-close {
+  position: absolute;
+  top: calc(0.7rem + env(safe-area-inset-top, 0px));
+  right: 0.7rem;
+  z-index: 2;
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
 }
 
 .diagram-viewer-stage {
@@ -468,11 +459,6 @@ body.diagram-open { overflow: hidden; }
   max-width: none;
   transform-origin: 0 0;
 }
-
-@media (max-width: 30rem) {
-  .diagram-viewer-help { display: none; }
-}
-
 main pre:not(.mermaid) {
   padding: 0.8rem;
   overflow-x: auto;

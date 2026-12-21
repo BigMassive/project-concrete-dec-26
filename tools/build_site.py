@@ -18,6 +18,8 @@ IMAGES_DIR = ROOT / "docs" / "images"
 GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
 CORPUS = SITE / "corpus"
 MERMAID_SRC = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"
+# Bump when styles.css or diagrams.js change, so phones do not keep an old cached copy.
+ASSET_VERSION = "4"
 
 LAYER_TITLES = {
     "programme": "Programme",
@@ -225,7 +227,7 @@ def diagram_scripts(body: str, prefix: str) -> str:
         return ""
     return (
         f'\n  <script src="{MERMAID_SRC}"></script>'
-        f'\n  <script src="{prefix}diagrams.js"></script>'
+        f'\n  <script src="{prefix}diagrams.js?v={ASSET_VERSION}"></script>'
     )
 
 
@@ -242,9 +244,9 @@ def page(title: str, body: str, *, depth: int = 0, body_class: str = "") -> str:
   <link rel="icon" type="image/png" href="{prefix}icons/favicon-32.png" sizes="32x32"/>
   <link rel="apple-touch-icon" href="{prefix}icons/apple-touch-icon.png"/>
   <meta name="color-scheme" content="light dark"/>
-  <link rel="stylesheet" href="{prefix}styles.css"/>
+  <link rel="stylesheet" href="{prefix}styles.css?v={ASSET_VERSION}"/>
   <link rel="describedby" href="{prefix}llms.txt"/>
-  <script src="{prefix}theme.js"></script>{diagram_scripts(body, prefix)}
+  <script src="{prefix}theme.js?v={ASSET_VERSION}"></script>{diagram_scripts(body, prefix)}
 </head>
 <body{class_attr}>
   <header class="masthead">
