@@ -28,7 +28,7 @@ Spellings follow the September vocabulary unless this charter says otherwise.
 | **Lab harness** | Disposable Docker Compose topology. Labelled as harness, not product architecture. |
 | **RINA** | Programme networking path. Later overlay. The first lab path remains TCP/IP. |
 
-These September spellings are canonical in bricks, Lean modules, and the website.
+These September spellings are canonical in ConceptNotes, Lean modules, and the website.
 
 ## Conceptual layer (working names)
 
@@ -43,6 +43,7 @@ The following ideas belong in CONCRETE. They are not a separate standard. The sp
 | **Recorded conflict** | Disagreement is stored. A four-valued reading (true, false, neither, both) is one way to do that. |
 | **CHERI / seL4** | Product isolation story for a node. Still paper in the September prototype. |
 | **Session** | A short-lived binding of a principal to a node, an extent, and a capability set. |
+| **ConceptNote** | December working name for one concept node in this corpus. The spelling may change. The node stays. |
 
 Do not brand this layer as FQ2S. Do not treat Operation North Sea Drift as the CONCRETE scene. Helen and Alice remain the running example.
 
@@ -56,18 +57,18 @@ Do not brand this layer as FQ2S. Do not treat Operation North Sea Drift as the C
 6. **Veneer and scene** — Godot, Helen and Alice.
 7. **Later paper** — CHERI, seL4, RINA, session, and the Lean kernel track.
 
-A brick may depend only on bricks in the same or an earlier layer. `tools/build_graph.py` rejects a missing prerequisite and any cycle.
+A ConceptNote may depend only on ConceptNotes in the same or an earlier layer. `tools/build_graph.py` rejects a missing prerequisite and any cycle.
 
 ## Documentation corpus
 
-- `docs/bricks/` holds one concept per file. Each file is a graph node. Bricks do not carry reader personas.
+- `docs/concept-notes/` holds one concept per file. Each file is a graph node. ConceptNotes do not carry reader personas.
 - `docs/overviews/` holds short static overviews.
-- `docs/bricks/documentation.md` documents the documentation, including later reminders and secret keys.
+- `docs/concept-notes/documentation.md` documents the documentation, including later reminders and secret keys.
 - `docs/concept_graph.json` is generated. The synthesis engine walks it.
 
-A request is a documentation prompt, optionally with a depth and topic hints. The engine selects matching bricks from the prompt and hints, pulls transitive prerequisites in topological order, and generates Markdown. When a Gemini key is available outside the repository, Gemini writes the documentation. When it is unset, the service returns a grounded offline draft.
+A request is a documentation prompt, optionally with a depth and topic hints. The engine selects matching ConceptNotes from the prompt and hints, pulls transitive prerequisites in topological order, and generates Markdown. When a Gemini key is available outside the repository, Gemini writes the documentation. When it is unset, the service returns a grounded offline draft.
 
-September already has long-form docs and ADRs. December tests a stronger documentation shape: short bricks, explicit prerequisites, static pages, and a generator grounded in the same graph.
+September already has long-form docs and ADRs. December tests a stronger documentation shape: short ConceptNotes, explicit prerequisites, static pages, and a generator grounded in the same graph.
 
 ## Software and formal verification track
 
@@ -83,4 +84,4 @@ The public site is static HTML, CSS, and vanilla JavaScript, suitable for GitHub
 
 ## Running example
 
-Every brick ties back to **Helen and Alice**, specified in [RUNNING_EXAMPLE.md](RUNNING_EXAMPLE.md). Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering capability is refused.
+Every ConceptNote ties back to **Helen and Alice**, specified in [RUNNING_EXAMPLE.md](RUNNING_EXAMPLE.md). Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering capability is refused.

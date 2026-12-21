@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Wendy-link · Project Concrete December 26</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="describedby" href="../llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+<p class="meta-line"><strong>Id:</strong> <code>wendy-link</code> · <strong>Layer:</strong> objects</p>
+<h2>Depends on</h2>
+<ul>
+<li><a href="../concept-notes/info-object.html">Info object</a> <code>info-object</code></li>
+<li><a href="../concept-notes/data-object.html">Data</a> <code>data-object</code></li>
+</ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="../concept-notes/helen-alice.html">Helen and Alice</a> <code>helen-alice</code></li>
+</ul>
+<h1>Wendy-link</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> A Wendy-link is an information object. Its foreground links entry is <code>wendy</code> plus one or two <code>{DID, commit CID}</code> ends, and an optional point. A leaf has one end and text. A relationship has two ends. It is not a hyperlink.</p>
+</blockquote>
+<p>The CID on an end is that name’s ContentHead commit at link time. The link keeps the version the user attached after the name moves on. The same entry is stored on each end, except a nested readership pair, which stores the background entry on the tighter side only. A passage is several point links.</p>
+<p>Discovery draws an edge from the Wendy-link node to each end and shades the edge when the citation’s commit sits behind the live head. Walking Wendy-links from G is how a restart finds D1–D5, workspaces, and other circle objects that are linked from the root. Objects that genesis wrote but never linked from G will not be found by that walk.</p>
+<p>Fail closed: write the IPFS commits, then move the IOTA ContentHeads. If either name cannot take the link, roll those heads back. A data link does not require that name’s payload-write right.</p>
+<p>A Wendy-link can be read as “a named citation with a version”. It is not replaced by a URL field on the object. The two-phase write stays.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>Alice authors an information object and may attach a Wendy-link. Helen’s circle is discoverable because G is linked to the directories and titles. If Alice’s public key or person DID is stored and never linked from G, a restart walk will not load her, and login will not find the key. That is a Wendy-link duty, not a Godot duty.</p>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parse brick frontmatter, validate the prerequisite DAG, write docs/concept_graph.json."""
+"""Parse ConceptNote frontmatter, validate the prerequisite DAG, write docs/concept_graph.json."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ except ImportError as exc:  # pragma: no cover
     raise SystemExit("PyYAML is required: pip install pyyaml") from exc
 
 ROOT = Path(__file__).resolve().parents[1]
-BRICKS_DIR = ROOT / "docs" / "bricks"
+CONCEPT_NOTES_DIR = ROOT / "docs" / "concept-notes"
 GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
 
 REQUIRED_FIELDS = (
@@ -28,7 +28,7 @@ REQUIRED_FIELDS = (
 )
 
 
-def parse_brick(path: Path) -> dict:
+def parse_concept_note(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---"):
         raise ValueError(f"{path.name}: missing YAML frontmatter")
@@ -42,23 +42,23 @@ def parse_brick(path: Path) -> dict:
     if missing:
         raise ValueError(f"{path.name}: missing fields {missing}")
     body = parts[2].strip()
-    brick_id = str(meta["id"])
-    if path.stem != brick_id:
-        raise ValueError(f"{path.name}: filename stem must match id {brick_id!r}")
+    note_id = str(meta["id"])
+    if path.stem != note_id:
+        raise ValueError(f"{path.name}: filename stem must match id {note_id!r}")
     return {
-        "id": brick_id,
+        "id": note_id,
         "title": str(meta["title"]),
         "layer": str(meta["layer"]),
         "prerequisites": list(meta["prerequisites"] or []),
         "conformance_tiers": list(meta["conformance_tiers"] or []),
         "lean4_modules": list(meta["lean4_modules"] or []),
         "example_scene": str(meta["example_scene"]),
-        "path": f"docs/bricks/{path.name}",
+        "path": f"docs/concept-notes/{path.name}",
         "body": body,
     }
 
 
-def detect_cycle(bricks: dict[str, dict]) -> list[str] | None:
+def detect_cycle(notes: dict[str, dict]) -> list[str] | None:
     visiting: set[str] = set()
     visited: set[str] = set()
     stack: list[str] = []
@@ -66,7 +66,7 @@ def detect_cycle(bricks: dict[str, dict]) -> list[str] | None:
     def walk(node: str) -> list[str] | None:
         visiting.add(node)
         stack.append(node)
-        for pred in bricks[node]["prerequisites"]:
+        for pred in notes[node]["prerequisites"]:
             if pred in visiting:
                 cycle_start = stack.index(pred)
                 return stack[cycle_start:] + [pred]
@@ -79,25 +79,25 @@ def detect_cycle(bricks: dict[str, dict]) -> list[str] | None:
         visited.add(node)
         return None
 
-    for brick_id in bricks:
-        if brick_id not in visited:
-            found = walk(brick_id)
+    for note_id in notes:
+        if note_id not in visited:
+            found = walk(note_id)
             if found:
                 return found
     return None
 
 
-def topological_order(bricks: dict[str, dict]) -> list[str]:
-    incoming = {brick_id: 0 for brick_id in bricks}
-    for brick in bricks.values():
-        for pred in brick["prerequisites"]:
-            incoming[brick["id"]] += 1
-    ready = sorted(brick_id for brick_id, count in incoming.items() if count == 0)
+def topological_order(notes: dict[str, dict]) -> list[str]:
+    incoming = {note_id: 0 for note_id in notes}
+    for note in notes.values():
+        for pred in note["prerequisites"]:
+            incoming[note["id"]] += 1
+    ready = sorted(note_id for note_id, count in incoming.items() if count == 0)
     order: list[str] = []
-    dependents: dict[str, list[str]] = {brick_id: [] for brick_id in bricks}
-    for brick in bricks.values():
-        for pred in brick["prerequisites"]:
-            dependents[pred].append(brick["id"])
+    dependents: dict[str, list[str]] = {note_id: [] for note_id in notes}
+    for note in notes.values():
+        for pred in note["prerequisites"]:
+            dependents[pred].append(note["id"])
     while ready:
         node = ready.pop(0)
         order.append(node)
@@ -106,42 +106,42 @@ def topological_order(bricks: dict[str, dict]) -> list[str]:
             if incoming[child] == 0:
                 ready.append(child)
                 ready.sort()
-    if len(order) != len(bricks):
+    if len(order) != len(notes):
         raise ValueError("topological sort failed; graph is cyclic")
     return order
 
 
 def build_graph() -> dict:
-    if not BRICKS_DIR.is_dir():
-        raise FileNotFoundError(f"missing bricks directory: {BRICKS_DIR}")
-    bricks: dict[str, dict] = {}
-    for path in sorted(BRICKS_DIR.glob("*.md")):
-        brick = parse_brick(path)
-        if brick["id"] in bricks:
-            raise ValueError(f"duplicate brick id {brick['id']}")
-        bricks[brick["id"]] = brick
+    if not CONCEPT_NOTES_DIR.is_dir():
+        raise FileNotFoundError(f"missing ConceptNotes directory: {CONCEPT_NOTES_DIR}")
+    notes: dict[str, dict] = {}
+    for path in sorted(CONCEPT_NOTES_DIR.glob("*.md")):
+        note = parse_concept_note(path)
+        if note["id"] in notes:
+            raise ValueError(f"duplicate ConceptNote id {note['id']}")
+        notes[note["id"]] = note
 
-    for brick in bricks.values():
-        for pred in brick["prerequisites"]:
-            if pred not in bricks:
-                raise ValueError(f"{brick['id']}: unknown prerequisite {pred!r}")
+    for note in notes.values():
+        for pred in note["prerequisites"]:
+            if pred not in notes:
+                raise ValueError(f"{note['id']}: unknown prerequisite {pred!r}")
 
-    cycle = detect_cycle(bricks)
+    cycle = detect_cycle(notes)
     if cycle:
         raise ValueError("dependency cycle: " + " -> ".join(cycle))
 
-    order = topological_order(bricks)
-    public_bricks = {}
-    for brick_id, brick in bricks.items():
-        public = dict(brick)
+    order = topological_order(notes)
+    public_notes = {}
+    for note_id, note in notes.items():
+        public = dict(note)
         public.pop("body", None)
-        public_bricks[brick_id] = public
+        public_notes[note_id] = public
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "brick_count": len(public_bricks),
+        "concept_note_count": len(public_notes),
         "order": order,
-        "bricks": public_bricks,
+        "concept_notes": public_notes,
     }
 
 
@@ -152,7 +152,7 @@ def main() -> int:
         print(f"build_graph failed: {exc}", file=sys.stderr)
         return 1
     GRAPH_PATH.write_text(json.dumps(graph, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {GRAPH_PATH.relative_to(ROOT)} ({graph['brick_count']} bricks)")
+    print(f"wrote {GRAPH_PATH.relative_to(ROOT)} ({graph['concept_note_count']} ConceptNotes)")
     print("order: " + ", ".join(graph["order"]))
     return 0
 

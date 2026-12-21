@@ -231,7 +231,7 @@ async function buildBriefing(event) {
     briefing.innerHTML = renderMarkdown(data.markdown || "");
     briefing.hidden = false;
     meta.hidden = false;
-    meta.textContent = `Mode: ${data.mode}. Bricks: ${(data.bricks || []).join(", ")}. Prerequisites pulled: ${(data.prerequisites || []).join(", ") || "none"}.`;
+    meta.textContent = `Mode: ${data.mode}. ConceptNotes: ${(data.concept_notes || []).join(", ")}. Prerequisites pulled: ${(data.prerequisites || []).join(", ") || "none"}.`;
     status.textContent = data.cached ? "Served from the in-memory cache." : "Documentation ready.";
     pdf.disabled = false;
   } catch (error) {

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>CHERI · Project Concrete December 26</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="describedby" href="../llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+<p class="meta-line"><strong>Id:</strong> <code>cheri</code> · <strong>Layer:</strong> later</p>
+<h2>Depends on</h2>
+<ul>
+<li><a href="../concept-notes/capability.html">Capability</a> <code>capability</code></li>
+</ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="../concept-notes/sel4.html">seL4</a> <code>sel4</code></li>
+</ul>
+<h1>CHERI</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> CHERI attaches bounds and permissions to pointers. In CONCRETE it is part of the product isolation story for a node. September’s lab does not run CHERI. The ConceptNote is paper.</p>
+</blockquote>
+<p>A capability in CONCRETE is authority for an action or resource. CHERI is a hardware capability for memory. The two stories rhyme and must not be collapsed. A node that claims it can enforce a scoped close on the machine will eventually need pointer bounds. Until then, OTP checks and a labelled lab vault are the working path.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>Alice’s login must not let a console bug use Helen’s key. Today that is a vault and session rule on the BEAM. CHERI is the later machine story for the same separation.</p>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>

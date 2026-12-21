@@ -1,0 +1,60 @@
+---
+id: documentation
+title: Documentation
+layer: programme
+prerequisites: [concrete]
+conformance_tiers: [paper]
+lean4_modules: []
+example_scene: helen-alice
+---
+
+# Documentation
+
+> **Concept Primer.** This repository documents CONCRETE as a graph of ConceptNotes. Static pages, the project generator, and a reader’s own AI tools all read that same graph. Secret keys stay outside the repository.
+
+December tests a stronger documentation shape. **ConceptNote** is the December working name for one concept node. Each ConceptNote has a stable id, a layer, and prerequisites. The generated graph is `docs/concept_graph.json`. The Helen and Alice scene is the worked example.
+
+The public site is a hybrid. Static pages give overviews and the linked ConceptNotes. The project generator answers a free-text question about this corpus. A copyable prompt lets a reader take a wider question to their own AI tool.
+
+## How the pieces share the work
+
+GitHub holds the repository. GitHub Pages holds the static pages. Those pages work when the author’s desktop is off.
+
+The generator is a Python service. Locally it can run with uvicorn. In public it is meant to run on Modal. Modal receives the question, matches ConceptNotes, pulls prerequisites, and either stitches an offline draft or asks Gemini to write the answer. Gemini writes. Modal grounds.
+
+A reader’s own AI tool does not need Modal or the author’s Gemini key. It can read the public ConceptNotes and follow the copyable prompt.
+
+## Stable names
+
+A ConceptNote id is the stable name. `content-head` stays `content-head` while the prose grows. The public page path follows that id. Adding a ConceptNote does not move the old ones. If a public spelling later changes, the old path keeps a short pointer to the new one.
+
+Working names such as Quantale may change. The concept stays. The id changes only when the public name really changes.
+
+## How to use this later
+
+When you return to this project and need to remember how it works:
+
+1. Read this ConceptNote, then `ARCHITECTURE_CHARTER.md` and `RUNNING_EXAMPLE.md`.
+2. Open the ConceptNote index. Follow prerequisites and “used by” links rather than hunting filenames.
+3. Ask the generator a question about this corpus, or copy the outside-AI prompt and add your question.
+4. If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote, rebuild the graph, and rebuild the site.
+5. Keep September in `sep_26_concrete`. Do not edit that tree from this repository.
+
+A useful reminder question is: “What does this December repository document, and where does a CONCRETE claim live?”
+
+## Secret keys
+
+Secret keys stay out of the repository altogether. `.gitignore` is a safety net, not the plan.
+
+- Do not create `.env`, `secrets.env`, or any key file inside this tree.
+- Do not paste a key into Markdown, HTML, JavaScript, a commit, a chat log stored in the repo, or `site/`.
+- Local live generation reads `GEMINI_API_KEY` from the process environment, or from a secrets file outside the repository. The default outside path is `~/.config/concrete-dec-26/secrets.env`. `CONCRETE_SECRETS_FILE` may name another outside path.
+- The engine refuses to load a secrets file that sits inside the repository.
+- Public deploy stores the same key as a Modal secret named `gemini-api-key`. The static site never receives the key.
+- `python3 tools/check_secrets.py` fails if a key file or a live-looking key appears in the tree.
+
+The website has no logins. Readers never paste a key. Rotate a leaked key in Google AI Studio, replace the outside file or Modal secret, and treat the old key as dead.
+
+## Tie-in to Helen and Alice
+
+The scene stays in the ConceptNotes. A later reminder can start from Helen founding the circle and Alice authoring an object, then walk to ContentHead, capability, and the documentation ConceptNote if the question is about the corpus itself.

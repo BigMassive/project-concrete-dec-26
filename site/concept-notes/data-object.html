@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Data · Project Concrete December 26</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="describedby" href="../llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+<p class="meta-line"><strong>Id:</strong> <code>data-object</code> · <strong>Layer:</strong> objects</p>
+<h2>Depends on</h2>
+<ul>
+<li><a href="../concept-notes/did.html">DID</a> <code>did</code></li>
+</ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="../concept-notes/content-head.html">ContentHead</a> <code>content-head</code></li>
+<li><a href="../concept-notes/wendy-link.html">Wendy-link</a> <code>wendy-link</code></li>
+</ul>
+<h1>Data</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> Data is the same commit and the same content blob as information, without a read tree or a write tree. Access is a capability. A principal-facing read returns a marker.</p>
+</blockquote>
+<p>The split matters because some objects are machinery of the circle rather than a document with a reader list. D1–D5 are data. A workspace layout is data. A user directory entry <code>{public_key, username}</code> is data. Running a workspace is cap-gated. The picture is not the authority record.</p>
+<p>A data blob still carries bytes and a <code>describes</code> citation, except the foundation’s first commit. Updating data writes a new commit and moves the same DID’s ContentHead. A reader who may read the name may walk ancestors. The live head stays put.</p>
+<p>September’s temporary debugging grant put <code>everyone</code> on the read tree of Wendy-links that end on early data. That grant is labelled. It is not the long-term access rule for data. The long-term rule is the capability.</p>
+<p>D3 does not gain a read tree “for convenience”. A data GET does not return the payload the way an information GET does. A leaked workspace CID is a capability question, not a public document.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>When Helen admits Alice, D1 and D3 change. Those writes are data mutates. Alice’s later discovery uses D5. None of those objects is Alice’s authored information. Mixing the two kinds is how a briefing starts promising payload reads the capability check never granted.</p>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>

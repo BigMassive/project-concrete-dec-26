@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ContentHead · Project Concrete December 26</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="describedby" href="../llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+<p class="meta-line"><strong>Id:</strong> <code>content-head</code> · <strong>Layer:</strong> objects</p>
+<h2>Depends on</h2>
+<ul>
+<li><a href="../concept-notes/info-object.html">Info object</a> <code>info-object</code></li>
+<li><a href="../concept-notes/data-object.html">Data</a> <code>data-object</code></li>
+</ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="../concept-notes/lean4-kernel.html">Lean 4 kernel track</a> <code>lean4-kernel</code></li>
+</ul>
+<h1>ContentHead</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> ContentHead is the commit CID on the DID document. A mutate names a DID, writes bytes to IPFS, and moves ContentHead. OTP allows the move only when the principal’s capability covers the action.</p>
+</blockquote>
+<p>Name and head are different facts. The DID stays. The head moves when a new commit becomes current. Readers who need “what is this name now?” resolve the DID, read ContentHead, then fetch that CID from IPFS. Readers who need “what was cited then?” use the commit CID stored on a Wendy-link or a citation.</p>
+<p>When the Identity package is configured, OTP is not a second ledger for the head. An index-only registry may exist as a cache. After restart, the walk and the Identity document must still agree. September’s later work made iota-only names the rule: if Identity is configured, a lab DID is not a second authority.</p>
+<p>A failed head move must fail closed. If a Wendy-link cannot be written on both ends, the heads roll back to the commits that were current. The error names the refused DID.</p>
+<p>ContentHead can be modelled as the mutable field of a named object in <code>Concrete.Core</code>. The Identity update goes through a typed path, not by scraping a CLI. A stale plaque is a refresh bug until the backend head is checked.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>Alice’s first authoring writes a commit and moves ContentHead. If she edits the object, the DID is unchanged and the head advances. Helen can still resolve the same name. A denied mutate leaves the head where it was. Godot, after refresh, must show that unmoved head.</p>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>

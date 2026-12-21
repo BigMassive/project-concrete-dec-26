@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>DID · Project Concrete December 26</title>
+  <link rel="stylesheet" href="../styles.css"/>
+  <link rel="describedby" href="../llms.txt"/>
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../index.html#ask">Ask</a>
+    </nav>
+  </header>
+  <main>
+<p class="meta-line"><strong>Id:</strong> <code>did</code> · <strong>Layer:</strong> names</p>
+<h2>Depends on</h2>
+<ul>
+<li><a href="../concept-notes/ground-truth.html">Ground truth</a> <code>ground-truth</code></li>
+</ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="../concept-notes/data-object.html">Data</a> <code>data-object</code></li>
+<li><a href="../concept-notes/info-object.html">Info object</a> <code>info-object</code></li>
+<li><a href="../concept-notes/circle-of-trust.html">Circle of Trust</a> <code>circle-of-trust</code></li>
+<li><a href="../concept-notes/lean4-kernel.html">Lean 4 kernel track</a> <code>lean4-kernel</code></li>
+</ul>
+<h1>DID</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> A DID is a durable name. In this prototype a name on an instance is <code>did:iota:&lt;chain id&gt;:&lt;identity object id&gt;</code>. The chain id comes from that genesis. IINL is a Mar_26 residue and is not the naming path.</p>
+</blockquote>
+<p>A filename is not a durable name. A database row id is not a durable name. CONCRETE needs a name that can move its head, be cited at a past commit, and be recognised on one Circle of Trust. The DID is that name. The DID document holds the ContentHead. The head points at the current commit CID on IPFS.</p>
+<p>The instance itself is a DID when it needs a name beyond the chain id. Another Circle of Trust is another instance, named from the outer one by a DID. Several roots on one chain are not several circles.</p>
+<p>Phase 1 September used <code>did:concrete:lab:…</code> while Identity was unconfigured. That leftover remains a lab method. Configured work uses <code>did:iota:…</code>. December briefings should say which path a sentence is about.</p>
+<p>The DID is the stable identifier in <code>Concrete.Core</code>. A second durable name is not minted for the same object “for the UI”. Discovery finds DIDs. Editing a plaque does not rename them.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>G is a DID. Alice’s new information object is a DID. D3 names people with DIDs. When Alice discovers names after login, she is walking durable names, not a local Godot list. If a Wendy-link cites Alice’s object, it cites that DID and the commit CID current when the link was written.</p>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository.</p>
+  </footer>
+</body>
+</html>

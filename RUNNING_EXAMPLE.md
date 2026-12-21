@@ -1,6 +1,6 @@
 # Running example: Helen and Alice
 
-Helen and Alice are the scene every December brick must be able to explain. The scene is the September Circle of Trust beat, retold here so a briefing can walk it without opening `sep_26_concrete`.
+Helen and Alice are the scene every December ConceptNote must be able to explain. The scene is the September Circle of Trust beat, retold here so a briefing can walk it without opening `sep_26_concrete`.
 
 One laptop is node-1. Helen is the first user. King is her role, not her username. She holds the bootstrap capability **any**.
 
@@ -29,4 +29,4 @@ Alice authors an information object: a DID, a first commit on IPFS, and a Conten
 
 A newcomer can follow Helen and Alice without the ADR set. An architect can see ground truth: Identity for the head, IPFS for bytes, OTP for the check, Godot as veneer. An implementer can see which facts September already built and which December is only documenting.
 
-The default `example_scene` in brick frontmatter is `helen-alice`.
+The default `example_scene` in ConceptNote frontmatter is `helen-alice`.

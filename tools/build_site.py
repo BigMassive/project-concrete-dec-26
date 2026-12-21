@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render static overview and brick pages into site/ from the Markdown corpus."""
+"""Render static overview and ConceptNote pages into site/ from the Markdown corpus."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-BRICKS_DIR = ROOT / "docs" / "bricks"
+CONCEPT_NOTES_DIR = ROOT / "docs" / "concept-notes"
 OVERVIEWS_DIR = ROOT / "docs" / "overviews"
 GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
 CORPUS = SITE / "corpus"
@@ -64,9 +64,13 @@ def rewrite_href(href: str) -> str:
         name = Path(href).name
         if name == "RUNNING_EXAMPLE.md":
             return "../corpus/RUNNING_EXAMPLE.md" if href.startswith("../") else "corpus/RUNNING_EXAMPLE.md"
-        if "/bricks/" in href or href.startswith("../bricks/") or href.startswith("docs/bricks/"):
+        if (
+            "/concept-notes/" in href
+            or href.startswith("../concept-notes/")
+            or href.startswith("docs/concept-notes/")
+        ):
             stem = Path(href).stem
-            prefix = "../bricks/" if href.startswith("../") else "bricks/"
+            prefix = "../concept-notes/" if href.startswith("../") else "concept-notes/"
             return f"{prefix}{stem}.html"
         if href.startswith("../../"):
             return "../corpus/" + Path(href).name
@@ -175,9 +179,9 @@ def page(title: str, body: str, *, depth: int = 0) -> str:
     <p class="kicker">CONCRETE documentation</p>
     <nav class="nav">
       <a href="{prefix}index.html">Home</a>
-      <a href="{prefix}bricks/index.html">Bricks</a>
+      <a href="{prefix}concept-notes/index.html">ConceptNotes</a>
       <a href="{prefix}overviews/programme.html">Overviews</a>
-      <a href="{prefix}bricks/documentation.html">How this works</a>
+      <a href="{prefix}concept-notes/documentation.html">How this works</a>
       <a href="{prefix}index.html#ask">Ask</a>
     </nav>
   </header>
@@ -197,18 +201,20 @@ def link_list(ids: list[str], graph: dict, *, depth: int) -> str:
         return "<p class=\"muted\">None.</p>"
     prefix = "../" * depth
     items = []
-    for brick_id in ids:
-        title = graph["bricks"][brick_id]["title"]
-        items.append(f'<li><a href="{prefix}bricks/{brick_id}.html">{html.escape(title)}</a> <code>{brick_id}</code></li>')
+    for note_id in ids:
+        title = graph["concept_notes"][note_id]["title"]
+        items.append(
+            f'<li><a href="{prefix}concept-notes/{note_id}.html">{html.escape(title)}</a> <code>{note_id}</code></li>'
+        )
     return "<ul>\n" + "\n".join(items) + "\n</ul>"
 
 
-def used_by(graph: dict, brick_id: str) -> list[str]:
+def used_by(graph: dict, note_id: str) -> list[str]:
     found = []
-    for other_id, brick in graph["bricks"].items():
-        if brick_id in brick["prerequisites"]:
+    for other_id, note in graph["concept_notes"].items():
+        if note_id in note["prerequisites"]:
             found.append(other_id)
-    return [brick_id for brick_id in graph["order"] if brick_id in found]
+    return [other_id for other_id in graph["order"] if other_id in found]
 
 
 def write(path: Path, text: str) -> None:
@@ -223,10 +229,10 @@ def copy_corpus() -> None:
     shutil.copy2(ROOT / "ARCHITECTURE_CHARTER.md", CORPUS / "ARCHITECTURE_CHARTER.md")
     shutil.copy2(ROOT / "RUNNING_EXAMPLE.md", CORPUS / "RUNNING_EXAMPLE.md")
     shutil.copy2(GRAPH_PATH, CORPUS / "concept_graph.json")
-    bricks_out = CORPUS / "bricks"
-    bricks_out.mkdir()
-    for path in sorted(BRICKS_DIR.glob("*.md")):
-        shutil.copy2(path, bricks_out / path.name)
+    notes_out = CORPUS / "concept-notes"
+    notes_out.mkdir()
+    for path in sorted(CONCEPT_NOTES_DIR.glob("*.md")):
+        shutil.copy2(path, notes_out / path.name)
     overviews_out = CORPUS / "overviews"
     overviews_out.mkdir()
     for path in sorted(OVERVIEWS_DIR.glob("*.md")):
@@ -237,26 +243,26 @@ def build_llms(graph: dict) -> str:
     lines = [
         "# Project Concrete December 26",
         "",
-        "> Documentation test for CONCRETE. Concept bricks are the authority. Working names may change. Secret keys are not in this repository.",
+        "> Documentation test for CONCRETE. ConceptNotes are the authority. Working names may change. Secret keys are not in this repository.",
         "",
-        "Start with the charter, the running example, and the documentation brick.",
+        "Start with the charter, the running example, and the documentation ConceptNote.",
         "",
         "## Core",
         "",
         "- [Architecture charter](corpus/ARCHITECTURE_CHARTER.md): Canonical words and layers",
         "- [Running example](corpus/RUNNING_EXAMPLE.md): Helen and Alice",
-        "- [Documentation](corpus/bricks/documentation.md): How this corpus works, including later reminders and secret keys",
-        "- [Concept graph](corpus/concept_graph.json): Brick ids, layers, and prerequisites",
+        "- [Documentation](corpus/concept-notes/documentation.md): How this corpus works, including later reminders and secret keys",
+        "- [Concept graph](corpus/concept_graph.json): ConceptNote ids, layers, and prerequisites",
         "",
         "## Overviews",
         "",
     ]
     for name in OVERVIEW_ORDER:
         lines.append(f"- [{name}](corpus/overviews/{name}.md)")
-    lines.extend(["", "## Bricks", ""])
-    for brick_id in graph["order"]:
-        title = graph["bricks"][brick_id]["title"]
-        lines.append(f"- [{title}](corpus/bricks/{brick_id}.md): `{brick_id}`")
+    lines.extend(["", "## ConceptNotes", ""])
+    for note_id in graph["order"]:
+        title = graph["concept_notes"][note_id]["title"]
+        lines.append(f"- [{title}](corpus/concept-notes/{note_id}.md): `{note_id}`")
     lines.append("")
     return "\n".join(lines)
 
@@ -270,27 +276,32 @@ def main() -> int:
 
     index_items = []
     for layer, title in LAYER_TITLES.items():
-        ids = [brick_id for brick_id in graph["order"] if graph["bricks"][brick_id]["layer"] == layer]
+        ids = [note_id for note_id in graph["order"] if graph["concept_notes"][note_id]["layer"] == layer]
         if not ids:
             continue
         index_items.append(f"<h2>{html.escape(title)}</h2>")
         index_items.append(link_list(ids, graph, depth=1))
     write(
-        SITE / "bricks" / "index.html",
-        page("Bricks", "<h1>Concept bricks</h1>\n<p>Each brick is one concept. Follow depends-on and used-by links.</p>\n" + "\n".join(index_items), depth=1),
+        SITE / "concept-notes" / "index.html",
+        page(
+            "ConceptNotes",
+            "<h1>ConceptNotes</h1>\n<p>Each ConceptNote is one concept. Follow depends-on and used-by links.</p>\n"
+            + "\n".join(index_items),
+            depth=1,
+        ),
     )
 
-    for brick_id, brick in graph["bricks"].items():
-        body = strip_frontmatter((BRICKS_DIR / f"{brick_id}.md").read_text(encoding="utf-8"))
+    for note_id, note in graph["concept_notes"].items():
+        body = strip_frontmatter((CONCEPT_NOTES_DIR / f"{note_id}.md").read_text(encoding="utf-8"))
         related = [
-            f'<p class="meta-line"><strong>Id:</strong> <code>{brick_id}</code> · <strong>Layer:</strong> {html.escape(brick["layer"])}</p>',
+            f'<p class="meta-line"><strong>Id:</strong> <code>{note_id}</code> · <strong>Layer:</strong> {html.escape(note["layer"])}</p>',
             "<h2>Depends on</h2>",
-            link_list(brick["prerequisites"], graph, depth=1),
+            link_list(note["prerequisites"], graph, depth=1),
             "<h2>Used by</h2>",
-            link_list(used_by(graph, brick_id), graph, depth=1),
+            link_list(used_by(graph, note_id), graph, depth=1),
             markdown_to_html(body),
         ]
-        write(SITE / "bricks" / f"{brick_id}.html", page(brick["title"], "\n".join(related), depth=1))
+        write(SITE / "concept-notes" / f"{note_id}.html", page(note["title"], "\n".join(related), depth=1))
 
     for name in OVERVIEW_ORDER:
         source = OVERVIEWS_DIR / f"{name}.md"
@@ -301,29 +312,29 @@ def main() -> int:
     root_llms = [
         "# Project Concrete December 26",
         "",
-        "> Documentation test for CONCRETE. Concept bricks are the authority. Working names may change. Secret keys are not in this repository.",
+        "> Documentation test for CONCRETE. ConceptNotes are the authority. Working names may change. Secret keys are not in this repository.",
         "",
-        "Start with the charter, the running example, and the documentation brick.",
+        "Start with the charter, the running example, and the documentation ConceptNote.",
         "",
         "## Core",
         "",
         "- [Architecture charter](ARCHITECTURE_CHARTER.md): Canonical words and layers",
         "- [Running example](RUNNING_EXAMPLE.md): Helen and Alice",
-        "- [Documentation](docs/bricks/documentation.md): How this corpus works, including later reminders and secret keys",
-        "- [Concept graph](docs/concept_graph.json): Brick ids, layers, and prerequisites",
+        "- [Documentation](docs/concept-notes/documentation.md): How this corpus works, including later reminders and secret keys",
+        "- [Concept graph](docs/concept_graph.json): ConceptNote ids, layers, and prerequisites",
         "",
         "## Overviews",
         "",
     ]
     for name in OVERVIEW_ORDER:
         root_llms.append(f"- [{name}](docs/overviews/{name}.md)")
-    root_llms.extend(["", "## Bricks", ""])
-    for brick_id in graph["order"]:
-        title = graph["bricks"][brick_id]["title"]
-        root_llms.append(f"- [{title}](docs/bricks/{brick_id}.md): `{brick_id}`")
+    root_llms.extend(["", "## ConceptNotes", ""])
+    for note_id in graph["order"]:
+        title = graph["concept_notes"][note_id]["title"]
+        root_llms.append(f"- [{title}](docs/concept-notes/{note_id}.md): `{note_id}`")
     root_llms.append("")
     write(ROOT / "llms.txt", "\n".join(root_llms))
-    print(f"wrote site pages for {graph['brick_count']} bricks")
+    print(f"wrote site pages for {graph['concept_note_count']} ConceptNotes")
     return 0
 
 

@@ -1,15 +1,15 @@
 # Project Concrete December 26
 
-> Documentation test for CONCRETE. Concept bricks are the authority. Working names may change. Secret keys are not in this repository.
+> Documentation test for CONCRETE. ConceptNotes are the authority. Working names may change. Secret keys are not in this repository.
 
-Start with the charter, the running example, and the documentation brick.
+Start with the charter, the running example, and the documentation ConceptNote.
 
 ## Core
 
 - [Architecture charter](corpus/ARCHITECTURE_CHARTER.md): Canonical words and layers
 - [Running example](corpus/RUNNING_EXAMPLE.md): Helen and Alice
-- [Documentation](corpus/bricks/documentation.md): How this corpus works, including later reminders and secret keys
-- [Concept graph](corpus/concept_graph.json): Brick ids, layers, and prerequisites
+- [Documentation](corpus/concept-notes/documentation.md): How this corpus works, including later reminders and secret keys
+- [Concept graph](corpus/concept_graph.json): ConceptNote ids, layers, and prerequisites
 
 ## Overviews
 
@@ -20,30 +20,30 @@ Start with the charter, the running example, and the documentation brick.
 - [conceptual](corpus/overviews/conceptual.md)
 - [later-paper](corpus/overviews/later-paper.md)
 
-## Bricks
+## ConceptNotes
 
-- [CONCRETE](corpus/bricks/concrete.md): `concrete`
-- [Documentation](corpus/bricks/documentation.md): `documentation`
-- [Ground truth](corpus/bricks/ground-truth.md): `ground-truth`
-- [DID](corpus/bricks/did.md): `did`
-- [Data](corpus/bricks/data-object.md): `data-object`
-- [Godot veneer](corpus/bricks/godot-veneer.md): `godot-veneer`
-- [Info object](corpus/bricks/info-object.md): `info-object`
-- [ContentHead](corpus/bricks/content-head.md): `content-head`
-- [Lab harness](corpus/bricks/lab-harness.md): `lab-harness`
-- [Principal](corpus/bricks/principal.md): `principal`
-- [Capability](corpus/bricks/capability.md): `capability`
-- [Bootstrap capability](corpus/bricks/bootstrap-capability.md): `bootstrap-capability`
-- [CHERI](corpus/bricks/cheri.md): `cheri`
-- [Circle of Trust](corpus/bricks/circle-of-trust.md): `circle-of-trust`
-- [Lean 4 kernel track](corpus/bricks/lean4-kernel.md): `lean4-kernel`
-- [RINA](corpus/bricks/rina.md): `rina`
-- [seL4](corpus/bricks/sel4.md): `sel4`
-- [Space-time piece](corpus/bricks/space-time.md): `space-time`
-- [Possibilia](corpus/bricks/possibilia.md): `possibilia`
-- [Quantale](corpus/bricks/quantale.md): `quantale`
-- [Scoped close](corpus/bricks/scoped-close.md): `scoped-close`
-- [Recorded conflict](corpus/bricks/recorded-conflict.md): `recorded-conflict`
-- [Session](corpus/bricks/session.md): `session`
-- [Wendy-link](corpus/bricks/wendy-link.md): `wendy-link`
-- [Helen and Alice](corpus/bricks/helen-alice.md): `helen-alice`
+- [CONCRETE](corpus/concept-notes/concrete.md): `concrete`
+- [Documentation](corpus/concept-notes/documentation.md): `documentation`
+- [Ground truth](corpus/concept-notes/ground-truth.md): `ground-truth`
+- [DID](corpus/concept-notes/did.md): `did`
+- [Data](corpus/concept-notes/data-object.md): `data-object`
+- [Godot veneer](corpus/concept-notes/godot-veneer.md): `godot-veneer`
+- [Info object](corpus/concept-notes/info-object.md): `info-object`
+- [ContentHead](corpus/concept-notes/content-head.md): `content-head`
+- [Lab harness](corpus/concept-notes/lab-harness.md): `lab-harness`
+- [Principal](corpus/concept-notes/principal.md): `principal`
+- [Capability](corpus/concept-notes/capability.md): `capability`
+- [Bootstrap capability](corpus/concept-notes/bootstrap-capability.md): `bootstrap-capability`
+- [CHERI](corpus/concept-notes/cheri.md): `cheri`
+- [Circle of Trust](corpus/concept-notes/circle-of-trust.md): `circle-of-trust`
+- [Lean 4 kernel track](corpus/concept-notes/lean4-kernel.md): `lean4-kernel`
+- [RINA](corpus/concept-notes/rina.md): `rina`
+- [seL4](corpus/concept-notes/sel4.md): `sel4`
+- [Space-time piece](corpus/concept-notes/space-time.md): `space-time`
+- [Possibilia](corpus/concept-notes/possibilia.md): `possibilia`
+- [Quantale](corpus/concept-notes/quantale.md): `quantale`
+- [Scoped close](corpus/concept-notes/scoped-close.md): `scoped-close`
+- [Recorded conflict](corpus/concept-notes/recorded-conflict.md): `recorded-conflict`
+- [Session](corpus/concept-notes/session.md): `session`
+- [Wendy-link](corpus/concept-notes/wendy-link.md): `wendy-link`
+- [Helen and Alice](corpus/concept-notes/helen-alice.md): `helen-alice`
