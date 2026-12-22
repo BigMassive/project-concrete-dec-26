@@ -27,6 +27,16 @@ REQUIRED_FIELDS = (
     "example_scene",
 )
 
+LAYER_ORDER = {
+    "programme": 1,
+    "names": 2,
+    "objects": 3,
+    "authority": 4,
+    "conceptual": 5,
+    "scene": 6,
+    "later": 7,
+}
+
 
 def parse_concept_note(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
@@ -122,9 +132,19 @@ def build_graph() -> dict:
         notes[note["id"]] = note
 
     for note in notes.values():
+        layer = note["layer"]
+        if layer not in LAYER_ORDER:
+            raise ValueError(f"{note['id']}: unknown layer {layer!r}")
         for pred in note["prerequisites"]:
             if pred not in notes:
                 raise ValueError(f"{note['id']}: unknown prerequisite {pred!r}")
+            pred_layer = notes[pred]["layer"]
+            if pred_layer not in LAYER_ORDER:
+                raise ValueError(f"{pred}: unknown layer {pred_layer!r}")
+            if LAYER_ORDER[pred_layer] > LAYER_ORDER[layer]:
+                raise ValueError(
+                    f"{note['id']}: prerequisite {pred!r} is in later layer {pred_layer!r}"
+                )
 
     cycle = detect_cycle(notes)
     if cycle:

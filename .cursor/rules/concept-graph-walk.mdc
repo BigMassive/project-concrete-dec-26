@@ -12,5 +12,6 @@ For a CONCRETE question, do not rely on the question using ConceptNote titles.
 3. If the retriever is unavailable, map the question onto ConceptNotes by meaning, then open prerequisites, one-hop used-by notes, and notes named in the opened text.
 4. Bring those concepts together in the answer. Keep September spellings. Treat `docs/concept-notes/` as the authority.
 5. If the corpus does not cover the question, say so. Do not invent architecture.
+6. When a ConceptNote is drafted, added, or revised, run the coherence pass in `docs/concept-notes/documentation.md`.
 
 Example: `python3 tools/retrieve.py --paths "Can Alice change Helen's document?"` should lead to Helen and Alice, principal, capability, and ContentHead, then their prerequisites.

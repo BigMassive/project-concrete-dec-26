@@ -57,7 +57,9 @@ Do not brand this layer as FQ2S. Do not treat Operation North Sea Drift as the C
 6. **Veneer and scene** — Godot, Helen and Alice.
 7. **Later paper** — CHERI, seL4, RINA, session, and the Lean kernel track.
 
-A ConceptNote may depend only on ConceptNotes in the same or an earlier layer. `tools/build_graph.py` rejects a missing prerequisite and any cycle. `tools/build_index.py` writes the retrieval index from the same notes.
+A ConceptNote may depend only on ConceptNotes in the same or an earlier layer. `tools/build_graph.py` rejects a missing prerequisite, a cycle, an unknown layer, and a prerequisite in a later layer. `tools/build_index.py` writes the retrieval index from the same notes.
+
+When a ConceptNote is drafted, added, or revised, run the coherence pass in `docs/concept-notes/documentation.md`. Check the graph, the other ConceptNotes, the sources, and any point the sources leave open.
 
 ## Documentation corpus
 

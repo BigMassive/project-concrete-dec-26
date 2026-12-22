@@ -107,6 +107,6 @@ python3 tools/build_site.py
 python3 tools/check_secrets.py
 ```
 
-The builder fails if a prerequisite id is missing or if the ConceptNote graph contains a cycle.
+The builder fails if a prerequisite id is missing, if the ConceptNote graph contains a cycle, if a layer is unknown, or if a note depends on a later layer.
 
 `python3 tools/build_index.py --embeddings` rebuilds embeddings only for ConceptNotes whose text changed. Use `--force-embeddings` to rebuild every vector. A first full pass can run as long as the corpus needs. After a ConceptNote is added or edited, the next `tools/retrieve.py` or generator run refreshes the graph, index, embeddings, and site.

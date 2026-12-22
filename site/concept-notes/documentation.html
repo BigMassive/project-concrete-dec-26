@@ -49,6 +49,17 @@
 <h2>Stable names</h2>
 <p>A ConceptNote id is the stable name. <code>content-head</code> stays <code>content-head</code> while the prose grows. The public page path follows that id. Adding a ConceptNote does not move the old ones. If a public spelling later changes, the old path keeps a short pointer to the new one.</p>
 <p>Working names such as Quantale may change. The concept stays. The id changes only when the public name really changes.</p>
+<h2>Authoring and the coherence pass</h2>
+<p>Add or revise one ConceptNote at a time. Show the sources. Write the file after the author accepts the draft.</p>
+<p>Each ConceptNote keeps one concept, a filename stem that matches the id, the required frontmatter, September spellings, a Concept Primer, and a Helen and Alice tie-in. A note may depend only on notes in the same or an earlier layer. ConceptNotes do not carry reader personas.</p>
+<p>When a ConceptNote is drafted, added, or revised, check it in four ways:</p>
+<ol>
+<li><strong>Graph.</strong> The id, layer, and prerequisites must be valid. A prerequisite must exist. The graph must stay acyclic. <code>tools/build_graph.py</code> rejects a missing prerequisite, a cycle, an unknown layer, and a prerequisite in a later layer.</li>
+<li><strong>Other ConceptNotes.</strong> If the draft disagrees with a note already in <code>docs/concept-notes/</code>, the existing ConceptNote wins until the author chooses to change it. Name the clash. Leave the neighbour unchanged until that choice is made.</li>
+<li><strong>Sources.</strong> Label September lab facts, December documentation, the programme site, and later paper apart. If those sources disagree, say so in the note, or name the disagreement for later.</li>
+<li><strong>Open points.</strong> If the sources do not settle a point, say so. Do not invent architecture.</li>
+</ol>
+<p>After the file is written, run <code>python3 tools/retrieve.py --paths</code> with an ordinary question that should find the note. Check that the walk brings the right neighbours. The next retrieve or generator run refreshes the graph, retrieval index, embeddings, and site.</p>
 <h2>Figures and diagrams</h2>
 <p>Use a diagram when it explains a ConceptNote better than prose alone. Prefer these forms, in order:</p>
 <ol>
@@ -63,7 +74,7 @@
 <li>Read this ConceptNote, then <code>ARCHITECTURE_CHARTER.md</code> and <code>RUNNING_EXAMPLE.md</code>.</li>
 <li>Open the ConceptNote index. Follow the neighbourhood on a note: depends-on and used-by, one hop away.</li>
 <li>Ask the generator a question about this corpus, run <code>python3 tools/retrieve.py</code> with the question, or copy the outside-AI prompt and add your question.</li>
-<li>If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote. The next retrieve or generator run refreshes the graph, retrieval index, embeddings, and site. Embedding rebuilds reuse unchanged ConceptNotes. A first full embedding pass may take a long time when the corpus is large.</li>
+<li>If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote. Run the coherence pass. The next retrieve or generator run refreshes the graph, retrieval index, embeddings, and site. Embedding rebuilds reuse unchanged ConceptNotes. A first full embedding pass may take a long time when the corpus is large.</li>
 <li>After changing <code>site/styles.css</code> or <code>site/diagrams.js</code>, bump <code>ASSET_VERSION</code> in <code>tools/build_site.py</code> and rebuild the site. A phone may otherwise keep an old cached copy of those files.</li>
 <li>Keep September in <code>sep_26_concrete</code>. Do not edit that tree from this repository.</li>
 </ol>

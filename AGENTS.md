@@ -21,6 +21,19 @@ A CONCRETE question may use ordinary wording rather than ConceptNote titles. Run
 - If the corpus does not cover a question, say so. Do not invent architecture.
 - ConceptNotes do not carry reader personas. If a question asks for a manner of explanation, adapt the answer and keep the ConceptNote facts.
 
+## Authoring
+
+Add or revise one ConceptNote at a time. Show the sources. Write the file after the author accepts the draft. The full pass is in `docs/concept-notes/documentation.md`.
+
+When a ConceptNote is drafted, added, or revised, check it against:
+
+1. The graph: valid id, layer, and prerequisites; no missing note; no cycle; no later-layer prerequisite.
+2. The other ConceptNotes: if the draft disagrees, the existing note wins until the author chooses to change it. Name the clash.
+3. The sources: label September lab facts, December documentation, the programme site, and later paper apart. If those sources disagree, say so.
+4. Open points: if the sources do not settle a point, say so. Do not invent architecture.
+
+After the file is written, run `python3 tools/retrieve.py --paths` with an ordinary question that should find the note, and check that the walk brings the right neighbours.
+
 ## Secrets
 
 Secret keys stay outside this repository. Do not create `.env` or any key file in the tree. Do not paste a key into a tracked file.
