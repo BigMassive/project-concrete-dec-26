@@ -166,6 +166,20 @@ main h2 {
   flex: none;
 }
 
+.github-note {
+  margin: 1.8rem 0 0;
+}
+
+.github-home-buttons {
+  margin-top: 1.2rem;
+}
+
+.github-mark {
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+}
+
 .discord-heading { margin: 0 0 0.8rem; }
 
 .discord-logo {
@@ -175,20 +189,25 @@ main h2 {
 }
 
 .discord-mark-on-light,
-.discord-logo-on-dark { display: none; }
+.discord-logo-on-dark,
+.github-mark-on-light { display: none; }
 
 :root[data-theme="dark"] .discord-mark-on-dark,
-:root[data-theme="dark"] .discord-logo-on-light { display: none; }
+:root[data-theme="dark"] .discord-logo-on-light,
+:root[data-theme="dark"] .github-mark-on-dark { display: none; }
 
 :root[data-theme="dark"] .discord-mark-on-light,
-:root[data-theme="dark"] .discord-logo-on-dark { display: block; }
+:root[data-theme="dark"] .discord-logo-on-dark,
+:root[data-theme="dark"] .github-mark-on-light { display: block; }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .discord-mark-on-dark,
-  :root:not([data-theme="light"]) .discord-logo-on-light { display: none; }
+  :root:not([data-theme="light"]) .discord-logo-on-light,
+  :root:not([data-theme="light"]) .github-mark-on-dark { display: none; }
 
   :root:not([data-theme="light"]) .discord-mark-on-light,
-  :root:not([data-theme="light"]) .discord-logo-on-dark { display: block; }
+  :root:not([data-theme="light"]) .discord-logo-on-dark,
+  :root:not([data-theme="light"]) .github-mark-on-light { display: block; }
 }
 
 .discord-join {
