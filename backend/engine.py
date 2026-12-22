@@ -9,6 +9,20 @@ import re
 from pathlib import Path
 from typing import Any
 
+from backend.retrieve import (
+    CANDIDATE_LIMIT,
+    EMBEDDING_DIMENSIONS,
+    EMBEDDING_MODEL,
+    EMBEDDINGS_PATH,
+    MAX_SEEDS,
+    candidate_catalogue,
+    hybrid_scores,
+    load_corpus,
+    load_graph,
+    primer_of,
+    retrieve,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
 CONCEPT_NOTES_DIR = ROOT / "docs" / "concept-notes"
@@ -28,70 +42,6 @@ FALLBACK_FOOTER = (
     "_The live model was busy or did not answer in time, so this draft is assembled "
     "from the concept graph. Try again later for a written answer._"
 )
-
-TOPIC_ALIASES = {
-    "concrete": "concrete",
-    "programme": "concrete",
-    "ground-truth": "ground-truth",
-    "ground": "ground-truth",
-    "truth": "ground-truth",
-    "lab": "lab-harness",
-    "harness": "lab-harness",
-    "lab-harness": "lab-harness",
-    "did": "did",
-    "dids": "did",
-    "principal": "principal",
-    "pubkey": "principal",
-    "circle": "circle-of-trust",
-    "cot": "circle-of-trust",
-    "circle-of-trust": "circle-of-trust",
-    "info": "info-object",
-    "information": "info-object",
-    "info-object": "info-object",
-    "data": "data-object",
-    "data-object": "data-object",
-    "contenthead": "content-head",
-    "head": "content-head",
-    "content-head": "content-head",
-    "wendy": "wendy-link",
-    "wendy-link": "wendy-link",
-    "capability": "capability",
-    "capabilities": "capability",
-    "cap": "capability",
-    "bootstrap": "bootstrap-capability",
-    "king": "bootstrap-capability",
-    "bootstrap-capability": "bootstrap-capability",
-    "godot": "godot-veneer",
-    "veneer": "godot-veneer",
-    "console": "godot-veneer",
-    "godot-veneer": "godot-veneer",
-    "helen": "helen-alice",
-    "alice": "helen-alice",
-    "helen-alice": "helen-alice",
-    "space-time": "space-time",
-    "spacetime": "space-time",
-    "hqdm": "space-time",
-    "possibilia": "possibilia",
-    "quantale": "quantale",
-    "scoped-close": "scoped-close",
-    "scope": "scoped-close",
-    "conflict": "recorded-conflict",
-    "recorded-conflict": "recorded-conflict",
-    "cheri": "cheri",
-    "sel4": "sel4",
-    "rina": "rina",
-    "session": "session",
-    "login": "session",
-    "lean": "lean4-kernel",
-    "lean4": "lean4-kernel",
-    "lean4-kernel": "lean4-kernel",
-    "documentation": "documentation",
-    "docs": "documentation",
-    "corpus": "documentation",
-    "conceptnote": "documentation",
-    "concept-note": "documentation",
-    "concept-notes": "documentation",
-}
 
 _CACHE: dict[str, dict[str, Any]] = {}
 
@@ -167,78 +117,6 @@ def cache_key(payload: dict[str, Any]) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
-def load_graph() -> dict[str, Any]:
-    if not GRAPH_PATH.is_file():
-        from tools.build_graph import build_graph
-
-        graph = build_graph()
-        GRAPH_PATH.write_text(json.dumps(graph, indent=2) + "\n", encoding="utf-8")
-        return graph
-    return json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
-
-
-def _note_matches_topic(note: dict[str, Any], topic: str) -> bool:
-    alias = TOPIC_ALIASES.get(topic, topic)
-    if alias == note["id"]:
-        return True
-    haystacks = [
-        note["id"].lower(),
-        note["title"].lower(),
-        note["layer"].lower(),
-    ]
-    return any(topic == field or alias == field for field in haystacks)
-
-
-def seeds_from_prompt(graph: dict[str, Any], prompt: str) -> list[str]:
-    text = prompt.lower()
-    tokens = set(re.findall(r"[a-z0-9][a-z0-9:-]*", text))
-    matched: list[str] = []
-    for note_id, note in graph["concept_notes"].items():
-        title = note["title"].lower()
-        if note_id in text or title in text:
-            matched.append(note_id)
-            continue
-        for token in tokens:
-            alias = TOPIC_ALIASES.get(token)
-            if alias == note_id:
-                matched.append(note_id)
-                break
-    return matched
-
-
-def select_seed_notes(graph: dict[str, Any], topics: list[str], prompt: str) -> list[str]:
-    notes = graph["concept_notes"]
-    matched: list[str] = []
-    for topic in topics:
-        for note_id, note in notes.items():
-            if _note_matches_topic(note, topic) and note_id not in matched:
-                matched.append(note_id)
-    for note_id in seeds_from_prompt(graph, prompt):
-        if note_id not in matched:
-            matched.append(note_id)
-    if matched:
-        return matched
-    if prompt:
-        return ["concrete", "helen-alice"]
-    return ["concrete", "documentation", "helen-alice"]
-
-
-def transitive_prerequisites(graph: dict[str, Any], seeds: list[str]) -> list[str]:
-    notes = graph["concept_notes"]
-    needed: set[str] = set()
-
-    def walk(note_id: str) -> None:
-        if note_id in needed or note_id not in notes:
-            return
-        needed.add(note_id)
-        for pred in notes[note_id]["prerequisites"]:
-            walk(pred)
-
-    for seed in seeds:
-        walk(seed)
-    return [note_id for note_id in graph["order"] if note_id in needed]
-
-
 def load_note_body(note_id: str) -> str:
     path = CONCEPT_NOTES_DIR / f"{note_id}.md"
     text = path.read_text(encoding="utf-8")
@@ -247,11 +125,6 @@ def load_note_body(note_id: str) -> str:
         if len(parts) == 3:
             return parts[2].strip()
     return text.strip()
-
-
-def primer_of(body: str) -> str:
-    match = re.search(r"> \*\*Concept Primer\.\*\*\s*(.*)", body)
-    return match.group(1).strip() if match else ""
 
 
 def catalogue(graph: dict[str, Any]) -> str:
@@ -324,6 +197,7 @@ def documentation_prompt(
     request: dict[str, Any],
     graph: dict[str, Any],
     note_ids: list[str],
+    catalogue_text: str | None = None,
 ) -> str:
     packets = []
     for note_id in note_ids:
@@ -347,6 +221,8 @@ def documentation_prompt(
             "Keep September spellings: DID, ContentHead, principal, capability, Wendy-link, Circle of Trust, G, bootstrap capability, Helen, Alice.",
             "Conceptual working names may be used as in the ConceptNotes: space-time piece, possibilia, Quantale, scoped close, recorded conflict. Say when a spelling is provisional.",
             "Tie operational claims to Helen and Alice when that helps.",
+            "The prompt may use ordinary wording rather than ConceptNote titles. Map it onto the supplied notes.",
+            "Bring related ConceptNotes together when the answer depends on them, including co-dependencies the prompt did not name.",
             depth_rule,
             "Write Markdown. Start with a direct answer or draft that satisfies the prompt. Then give the supporting documentation. End with a short Sources list of ConceptNote ids.",
             f"Depth: {request['depth']}",
@@ -357,28 +233,23 @@ def documentation_prompt(
             charter,
             "Running example:",
             example,
-            "Catalogue of all ConceptNotes:",
-            catalogue(graph),
+            "Candidate ConceptNotes from hybrid retrieval:",
+            catalogue_text or catalogue(graph),
             "Selected ConceptNotes in prerequisite order:",
             "\n\n".join(packets),
         ]
     )
 
 
-def synthesize_with_gemini(
-    request: dict[str, Any],
-    graph: dict[str, Any],
-    note_ids: list[str],
-    offline_markdown: str,
-) -> str:
+def gemini_client():
     api_key = gemini_key()
     if not api_key:
-        return offline_markdown
+        return None
 
     from google import genai
     from google.genai import types
 
-    client = genai.Client(
+    return genai.Client(
         api_key=api_key,
         http_options=types.HttpOptions(
             timeout=GEMINI_TIMEOUT_MS,
@@ -390,12 +261,139 @@ def synthesize_with_gemini(
             ),
         ),
     )
+
+
+def parse_note_ids(text: str, graph: dict[str, Any]) -> list[str]:
+    blob = text.strip()
+    if blob.startswith("```"):
+        blob = re.sub(r"^```(?:json)?\s*", "", blob)
+        blob = re.sub(r"\s*```$", "", blob)
+    try:
+        parsed = json.loads(blob)
+    except json.JSONDecodeError:
+        match = re.search(r"\[.*\]", blob, flags=re.S)
+        if not match:
+            return []
+        try:
+            parsed = json.loads(match.group(0))
+        except json.JSONDecodeError:
+            return []
+    if not isinstance(parsed, list):
+        return []
+    found: list[str] = []
+    for item in parsed:
+        note_id = str(item).strip()
+        if note_id in graph["concept_notes"] and note_id not in found:
+            found.append(note_id)
+    return found[:MAX_SEEDS]
+
+
+def _embedding_values(result: Any) -> list[float]:
+    embeddings = getattr(result, "embeddings", None) or []
+    if embeddings:
+        values = getattr(embeddings[0], "values", None)
+        if values:
+            return [float(value) for value in values]
+    embedding = getattr(result, "embedding", None)
+    values = getattr(embedding, "values", None) if embedding is not None else None
+    return [float(value) for value in values] if values else []
+
+
+def embed_texts(texts: list[str]) -> list[list[float]]:
+    client = gemini_client()
+    if client is None:
+        return []
+    vectors: list[list[float]] = []
+    for text in texts:
+        result = client.models.embed_content(
+            model=EMBEDDING_MODEL,
+            contents=text,
+            config={"output_dimensionality": EMBEDDING_DIMENSIONS},
+        )
+        values = _embedding_values(result)
+        if len(values) != EMBEDDING_DIMENSIONS:
+            raise RuntimeError("embedding dimension mismatch")
+        vectors.append(values)
+    return vectors
+
+
+def embed_query(prompt: str) -> list[float] | None:
+    if not prompt or not EMBEDDINGS_PATH.is_file():
+        return None
+    vectors = embed_texts([prompt])
+    return vectors[0] if vectors else None
+
+
+def gemini_seed_notes(prompt: str, catalogue_text: str, graph: dict[str, Any]) -> list[str]:
+    client = gemini_client()
+    if client is None or not prompt:
+        return []
+    request = "\n\n".join(
+        [
+            "Select the ConceptNote ids needed to answer this documentation question.",
+            "The question may use ordinary wording rather than the note titles.",
+            "Include notes the question implies, and notes needed because of co-dependencies.",
+            "Return only a JSON array of ids from the candidate list.",
+            f"Question: {prompt}",
+            "Candidates:",
+            catalogue_text,
+        ]
+    )
+    response = client.models.generate_content(model=GEMINI_MODEL, contents=request)
+    text = getattr(response, "text", None) or ""
+    return parse_note_ids(text, graph)
+
+
+def synthesize_with_gemini(
+    request: dict[str, Any],
+    graph: dict[str, Any],
+    note_ids: list[str],
+    offline_markdown: str,
+    catalogue_text: str,
+) -> str:
+    client = gemini_client()
+    if client is None:
+        return offline_markdown
     response = client.models.generate_content(
         model=GEMINI_MODEL,
-        contents=documentation_prompt(request, graph, note_ids),
+        contents=documentation_prompt(request, graph, note_ids, catalogue_text),
     )
     text = getattr(response, "text", None) or ""
     return text.strip() + "\n" if text.strip() else offline_markdown
+
+
+def retrieve_for_request(request: dict[str, Any], *, live: bool) -> dict[str, Any]:
+    corpus = load_corpus()
+    query_vector = None
+    extra_seeds: list[str] = []
+    if live:
+        try:
+            query_vector = embed_query(request["prompt"])
+        except Exception as exc:
+            print(f"query embedding unavailable: {type(exc).__name__}: {str(exc)[:200]}")
+        preview = retrieve(
+            request["prompt"],
+            request["topics"],
+            corpus=corpus,
+            query_vector=query_vector,
+        )
+        if preview["seeds"] in (["concrete", "helen-alice"], ["concrete", "documentation", "helen-alice"]):
+            try:
+                scores = hybrid_scores(corpus, request["prompt"], query_vector=query_vector)
+                extra_seeds = gemini_seed_notes(
+                    request["prompt"],
+                    candidate_catalogue(corpus, scores, CANDIDATE_LIMIT),
+                    corpus.graph,
+                )
+            except Exception as exc:
+                print(f"gemini seed selection unavailable: {type(exc).__name__}: {str(exc)[:200]}")
+    return retrieve(
+        request["prompt"],
+        request["topics"],
+        corpus=corpus,
+        query_vector=query_vector,
+        extra_seeds=extra_seeds,
+    )
 
 
 def synthesize(payload: dict[str, Any], *, use_cache: bool = True) -> dict[str, Any]:
@@ -406,16 +404,23 @@ def synthesize(payload: dict[str, Any], *, use_cache: bool = True) -> dict[str, 
         cached["cached"] = True
         return cached
 
-    graph = load_graph()
-    seeds = select_seed_notes(graph, request["topics"], request["prompt"])
-    note_ids = transitive_prerequisites(graph, seeds)
-    offline = stitch_offline(request, graph, note_ids)
     live = bool(gemini_key())
+    retrieval = retrieve_for_request(request, live=live)
+    graph = load_graph()
+    seeds = retrieval["seeds"]
+    note_ids = retrieval["concept_notes"]
+    corpus = load_corpus()
+    catalogue_text = candidate_catalogue(
+        corpus,
+        {note_id: retrieval["scores"].get(note_id, 0.0) for note_id in retrieval["candidates"]},
+        CANDIDATE_LIMIT,
+    )
+    offline = stitch_offline(request, graph, note_ids)
     mode = "gemini" if live else "offline"
     markdown = offline
     if live:
         try:
-            markdown = synthesize_with_gemini(request, graph, note_ids, offline)
+            markdown = synthesize_with_gemini(request, graph, note_ids, offline, catalogue_text)
         except Exception as exc:
             print(f"gemini unavailable, serving offline draft: {type(exc).__name__}: {str(exc)[:200]}")
             markdown = stitch_offline(request, graph, note_ids, footer=FALLBACK_FOOTER)
@@ -430,6 +435,7 @@ def synthesize(payload: dict[str, Any], *, use_cache: bool = True) -> dict[str, 
         "concept_notes": note_ids,
         "seeds": seeds,
         "prerequisites": prerequisites,
+        "retrieval_mode": retrieval["mode"],
         "mode": mode,
         "cached": False,
         "cache_key": key,

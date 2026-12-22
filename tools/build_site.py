@@ -337,6 +337,9 @@ def copy_corpus() -> None:
     shutil.copy2(ROOT / "ARCHITECTURE_CHARTER.md", CORPUS / "ARCHITECTURE_CHARTER.md")
     shutil.copy2(ROOT / "RUNNING_EXAMPLE.md", CORPUS / "RUNNING_EXAMPLE.md")
     shutil.copy2(GRAPH_PATH, CORPUS / "concept_graph.json")
+    index_path = ROOT / "docs" / "concept_index.json"
+    if index_path.is_file():
+        shutil.copy2(index_path, CORPUS / "concept_index.json")
     notes_out = CORPUS / "concept-notes"
     notes_out.mkdir()
     for path in sorted(CONCEPT_NOTES_DIR.glob("*.md")):
@@ -368,6 +371,7 @@ def build_llms(graph: dict) -> str:
         "- [Running example](corpus/RUNNING_EXAMPLE.md): Helen and Alice",
         "- [Documentation](corpus/concept-notes/documentation.md): How this corpus works, including later reminders and secret keys",
         "- [Concept graph](corpus/concept_graph.json): ConceptNote ids, layers, and prerequisites",
+        "- [Concept index](corpus/concept_index.json): Retrieval index for ConceptNote titles, layers, and neighbourhoods",
         "",
         "## Overviews",
         "",
@@ -440,6 +444,7 @@ def main() -> int:
         "- [Running example](RUNNING_EXAMPLE.md): Helen and Alice",
         "- [Documentation](docs/concept-notes/documentation.md): How this corpus works, including later reminders and secret keys",
         "- [Concept graph](docs/concept_graph.json): ConceptNote ids, layers, and prerequisites",
+        "- [Concept index](docs/concept_index.json): Retrieval index for ConceptNote titles, layers, and neighbourhoods",
         "",
         "## Overviews",
         "",

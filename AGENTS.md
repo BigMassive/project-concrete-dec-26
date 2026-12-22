@@ -9,6 +9,10 @@ This repository is a documentation test for CONCRETE. September remains in `sep_
 3. `docs/concept-notes/documentation.md`
 4. `docs/concept_graph.json`
 
+## Graph walk
+
+A CONCRETE question may use ordinary wording rather than ConceptNote titles. Run `python3 tools/retrieve.py --paths` with the question, then open every listed file. The retriever refreshes the graph and index if a ConceptNote was added or changed, then maps the question onto ConceptNotes and walks prerequisites, notes named in those notes, and a bounded set of used-by notes. If the retriever is unavailable, do that walk by hand. Bring those concepts together. Example: “Can Alice change Helen’s document?” needs Helen and Alice, principal, capability, and ContentHead.
+
 ## Authority
 
 - `docs/concept-notes/` is the authority for CONCRETE claims.

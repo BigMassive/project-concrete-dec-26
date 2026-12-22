@@ -37,8 +37,8 @@
 <p>The public site is a hybrid. Static pages give overviews and the linked ConceptNotes. Each ConceptNote page is a bordered note. Beside the list, the page also shows a one-hop neighbourhood: the notes it depends on, and the notes that use it. The project generator answers a free-text question about this corpus. A copyable prompt lets a reader take a wider question to their own AI tool.</p>
 <h2>How the pieces share the work</h2>
 <p>GitHub holds the repository. GitHub Pages holds the static pages. Those pages work when the author’s desktop is off.</p>
-<p>The generator is a Python service. Locally it can run with uvicorn. In public it is meant to run on Modal. Modal receives the question, matches ConceptNotes, pulls prerequisites, and either stitches an offline draft or asks Gemini to write the answer. Gemini writes. Modal grounds.</p>
-<p>A reader’s own AI tool does not need Modal or the author’s Gemini key. It can read the public ConceptNotes and follow the copyable prompt.</p>
+<p>The generator is a Python service. Locally it can run with uvicorn. In public it is meant to run on Modal. Modal receives the question and maps it onto ConceptNotes, including when the question uses ordinary wording rather than note titles. Hybrid search finds starting notes from titles, aliases, note text, and, when a Gemini key is available outside the repository, embeddings. It then walks the graph: prerequisites of those starting notes, notes named in their text, and a bounded set of one-hop used-by notes. After that it either stitches an offline draft or asks Gemini to write the answer. Gemini writes. Modal grounds.</p>
+<p>A reader’s own AI tool does not need Modal or the author’s Gemini key. It can read the public ConceptNotes and follow the copyable prompt. On a clone, <code>python3 tools/retrieve.py</code> runs the same graph walk and prints the ConceptNotes to open.</p>
 <pre class="mermaid">flowchart LR
   notes[ConceptNotes in GitHub] --&gt; pages[Static pages]
   notes --&gt; modal[Generator on Modal]
@@ -62,8 +62,8 @@
 <ol>
 <li>Read this ConceptNote, then <code>ARCHITECTURE_CHARTER.md</code> and <code>RUNNING_EXAMPLE.md</code>.</li>
 <li>Open the ConceptNote index. Follow the neighbourhood on a note: depends-on and used-by, one hop away.</li>
-<li>Ask the generator a question about this corpus, or copy the outside-AI prompt and add your question.</li>
-<li>If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote, rebuild the graph, and rebuild the site.</li>
+<li>Ask the generator a question about this corpus, run <code>python3 tools/retrieve.py</code> with the question, or copy the outside-AI prompt and add your question.</li>
+<li>If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote. The next retrieve or generator run refreshes the graph, retrieval index, embeddings, and site. Embedding rebuilds reuse unchanged ConceptNotes. A first full embedding pass may take a long time when the corpus is large.</li>
 <li>After changing <code>site/styles.css</code> or <code>site/diagrams.js</code>, bump <code>ASSET_VERSION</code> in <code>tools/build_site.py</code> and rebuild the site. A phone may otherwise keep an old cached copy of those files.</li>
 <li>Keep September in <code>sep_26_concrete</code>. Do not edit that tree from this repository.</li>
 </ol>

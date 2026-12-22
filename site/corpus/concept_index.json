@@ -1,0 +1,394 @@
+{
+  "concept_note_count": 25,
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dimensions": 768,
+  "notes": [
+    {
+      "id": "concrete",
+      "title": "CONCRETE",
+      "layer": "programme",
+      "prerequisites": [],
+      "used_by": [
+        "documentation",
+        "ground-truth",
+        "principal",
+        "space-time"
+      ],
+      "path": "docs/concept-notes/concrete.md",
+      "primer": "CONCRETE is a programme for minimal digital foundations that people and organisations can co-adopt: security, data, information, computation, and resource management. Self-determination and teamwork are both first-class. This December repository is a documentation test of that programme, not a new programme.",
+      "token_count": 252
+    },
+    {
+      "id": "documentation",
+      "title": "Documentation",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/documentation.md",
+      "primer": "This repository documents CONCRETE as a graph of ConceptNotes. Static pages, the project generator, and a reader\u2019s own AI tools all read that same graph. Secret keys stay outside the repository.",
+      "token_count": 692
+    },
+    {
+      "id": "ground-truth",
+      "title": "Ground truth",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [
+        "did",
+        "godot-veneer",
+        "lab-harness"
+      ],
+      "path": "docs/concept-notes/ground-truth.md",
+      "primer": "Ground truth is the authoritative state. For a durable name, that state is the ContentHead on the IOTA Identity document, pointing at an IPFS CID. OTP executes, caches, and checks capabilities. Godot calls OTP HTTP and stores no durable head.",
+      "token_count": 204
+    },
+    {
+      "id": "did",
+      "title": "DID",
+      "layer": "names",
+      "prerequisites": [
+        "ground-truth"
+      ],
+      "used_by": [
+        "data-object",
+        "info-object",
+        "circle-of-trust",
+        "lean4-kernel"
+      ],
+      "path": "docs/concept-notes/did.md",
+      "primer": "A DID is a durable name. In this prototype a name on an instance is `did:iota:<chain id>:<identity object id>`. The chain id comes from that genesis. IINL is a Mar_26 residue and is not the naming path.",
+      "token_count": 171
+    },
+    {
+      "id": "data-object",
+      "title": "Data",
+      "layer": "objects",
+      "prerequisites": [
+        "did"
+      ],
+      "used_by": [
+        "content-head",
+        "wendy-link"
+      ],
+      "path": "docs/concept-notes/data-object.md",
+      "primer": "Data is the same commit and the same content blob as information, without a read tree or a write tree. Access is a capability. A principal-facing read returns a marker.",
+      "token_count": 180
+    },
+    {
+      "id": "godot-veneer",
+      "title": "Godot veneer",
+      "layer": "scene",
+      "prerequisites": [
+        "ground-truth"
+      ],
+      "used_by": [
+        "helen-alice"
+      ],
+      "path": "docs/concept-notes/godot-veneer.md",
+      "primer": "Godot is the thin physical-world view: environments, avatars, drawn nodes, and the node console. It is not durable ground truth. It talks to OTP HTTP and stores no durable head.",
+      "token_count": 176
+    },
+    {
+      "id": "info-object",
+      "title": "Info object",
+      "layer": "objects",
+      "prerequisites": [
+        "did"
+      ],
+      "used_by": [
+        "content-head",
+        "wendy-link"
+      ],
+      "path": "docs/concept-notes/info-object.md",
+      "primer": "An info object is versioned bytes with a durable DID and a ContentHead. The head is a ConcreteCommit: content tree, links tree, read tree, write tree, and parent. The read tree and the write tree are the access rule for information.",
+      "token_count": 215
+    },
+    {
+      "id": "content-head",
+      "title": "ContentHead",
+      "layer": "objects",
+      "prerequisites": [
+        "info-object",
+        "data-object"
+      ],
+      "used_by": [
+        "lean4-kernel"
+      ],
+      "path": "docs/concept-notes/content-head.md",
+      "primer": "ContentHead is the commit CID on the DID document. A mutate names a DID, writes bytes to IPFS, and moves ContentHead. OTP allows the move only when the principal\u2019s capability covers the action.",
+      "token_count": 189
+    },
+    {
+      "id": "lab-harness",
+      "title": "Lab harness",
+      "layer": "programme",
+      "prerequisites": [
+        "ground-truth"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/lab-harness.md",
+      "primer": "The lab harness is the disposable Docker Compose topology that gives a prototype private IPFS and a local IOTA network. It is not the product node architecture. If a briefing mentions the harness, it must say so.",
+      "token_count": 201
+    },
+    {
+      "id": "principal",
+      "title": "Principal",
+      "layer": "names",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [
+        "capability",
+        "circle-of-trust",
+        "session"
+      ],
+      "path": "docs/concept-notes/principal.md",
+      "primer": "A principal is the person acting on a node. The truth of that person is the index-0 ML-DSA-87 public key, encoded `mldsa87:\u2026`. A username is an alias. A PIN is a console secret, not the principal.",
+      "token_count": 184
+    },
+    {
+      "id": "capability",
+      "title": "Capability",
+      "layer": "authority",
+      "prerequisites": [
+        "principal"
+      ],
+      "used_by": [
+        "bootstrap-capability",
+        "cheri",
+        "lean4-kernel",
+        "scoped-close"
+      ],
+      "path": "docs/concept-notes/capability.md",
+      "primer": "A capability is authority, held as data or information, granted for a specific action or resource. Access is cap-checked. A GraphEdit lock flag is not the access control. Nothing on the critical path proceeds without a covering capability.",
+      "token_count": 207
+    },
+    {
+      "id": "bootstrap-capability",
+      "title": "Bootstrap capability",
+      "layer": "authority",
+      "prerequisites": [
+        "capability"
+      ],
+      "used_by": [
+        "helen-alice"
+      ],
+      "path": "docs/concept-notes/bootstrap-capability.md",
+      "primer": "The bootstrap capability is auto-minted to the first user on the first node of a fresh instance. It authorises anything anywhere. The storyboard name is **any**. The first holder is Helen, in the role of King.",
+      "token_count": 174
+    },
+    {
+      "id": "cheri",
+      "title": "CHERI",
+      "layer": "later",
+      "prerequisites": [
+        "capability"
+      ],
+      "used_by": [
+        "sel4"
+      ],
+      "path": "docs/concept-notes/cheri.md",
+      "primer": "CHERI attaches bounds and permissions to pointers. In CONCRETE it is part of the product isolation story for a node. September\u2019s lab does not run CHERI. The ConceptNote is paper.",
+      "token_count": 98
+    },
+    {
+      "id": "circle-of-trust",
+      "title": "Circle of Trust",
+      "layer": "names",
+      "prerequisites": [
+        "did",
+        "principal"
+      ],
+      "used_by": [
+        "rina",
+        "helen-alice"
+      ],
+      "path": "docs/concept-notes/circle-of-trust.md",
+      "primer": "A Circle of Trust is one organisation or authority domain that runs one IOTA instance. Many circles are many instances. An embedded circle is another instance, named from the outer one by a DID. It is not several roots on one chain, and it is not generic PKI \u201ccircle of trust\u201d prose.",
+      "token_count": 206
+    },
+    {
+      "id": "lean4-kernel",
+      "title": "Lean 4 kernel track",
+      "layer": "later",
+      "prerequisites": [
+        "did",
+        "capability",
+        "content-head"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/lean4-kernel.md",
+      "primer": "The Lean 4 kernel is the formal twin of the documentation graph. It starts with DID, ContentHead, Principal, Capability, and placeholders for space-time and recorded conflict. Documentation and code move together.",
+      "token_count": 96
+    },
+    {
+      "id": "rina",
+      "title": "RINA",
+      "layer": "later",
+      "prerequisites": [
+        "circle-of-trust"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/rina.md",
+      "primer": "RINA is the Recursive InterNetwork Architecture: communication as distributed IPC. In CONCRETE it is the programme networking path. The first lab path remains TCP/IP. A TCP harness must be labelled as a harness.",
+      "token_count": 106
+    },
+    {
+      "id": "sel4",
+      "title": "seL4",
+      "layer": "later",
+      "prerequisites": [
+        "cheri"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/sel4.md",
+      "primer": "seL4 is a formally verified microkernel. In CONCRETE it is the intended isolation boundary of a product node. September\u2019s vault is an Elixir process, labelled as a stand-in to be rewritten later.",
+      "token_count": 103
+    },
+    {
+      "id": "space-time",
+      "title": "Space-time piece",
+      "layer": "conceptual",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [
+        "possibilia",
+        "scoped-close"
+      ],
+      "path": "docs/concept-notes/space-time.md",
+      "primer": "HQDM already says a thing is a piece of space-time. A claim names the region and the interval it is about. There is no free-floating current value that applies everywhere and for all time. The working name **space-time piece** may change. The idea stays.",
+      "token_count": 197
+    },
+    {
+      "id": "possibilia",
+      "title": "Possibilia",
+      "layer": "conceptual",
+      "prerequisites": [
+        "space-time"
+      ],
+      "used_by": [
+        "quantale",
+        "recorded-conflict"
+      ],
+      "path": "docs/concept-notes/possibilia.md",
+      "primer": "Possibilia are the histories still compatible with the evidence a party holds. New evidence shrinks that set. It does not invent a single official past. **Possibilia** is a working name.",
+      "token_count": 183
+    },
+    {
+      "id": "quantale",
+      "title": "Quantale",
+      "layer": "conceptual",
+      "prerequisites": [
+        "possibilia"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/quantale.md",
+      "primer": "A Quantale is an ordered algebra for combining evidence and authority. Fusion is associative, respects order, and does not depend on which party spoke first. **Quantale** is a working name for that combination rule.",
+      "token_count": 169
+    },
+    {
+      "id": "scoped-close",
+      "title": "Scoped close",
+      "layer": "conceptual",
+      "prerequisites": [
+        "capability",
+        "space-time"
+      ],
+      "used_by": [
+        "recorded-conflict",
+        "session"
+      ],
+      "path": "docs/concept-notes/scoped-close.md",
+      "primer": "A claim may be treated as settled only inside a declared scope: a set of parties, a space-time piece, and a capability. Outside that scope the claim stays open. **Scoped close** is a working name.",
+      "token_count": 152
+    },
+    {
+      "id": "recorded-conflict",
+      "title": "Recorded conflict",
+      "layer": "conceptual",
+      "prerequisites": [
+        "possibilia",
+        "scoped-close"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/recorded-conflict.md",
+      "primer": "Disagreement is stored. One working notation is four-valued: true, false, neither, or both. \u201cNeither\u201d means the evidence does not yet decide. \u201cBoth\u201d means live evidence supports the claim and its denial. The notation may change. Recording the conflict stays.",
+      "token_count": 151
+    },
+    {
+      "id": "session",
+      "title": "Session",
+      "layer": "later",
+      "prerequisites": [
+        "principal",
+        "scoped-close"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/session.md",
+      "primer": "A session binds a principal to a node for a stretch of time. Keys stay in that principal\u2019s vault. Exit session drops that use. Another user\u2019s vaults stay untouched. **Session** is the CONCRETE word; other actor names are not required.",
+      "token_count": 123
+    },
+    {
+      "id": "wendy-link",
+      "title": "Wendy-link",
+      "layer": "objects",
+      "prerequisites": [
+        "info-object",
+        "data-object"
+      ],
+      "used_by": [
+        "helen-alice"
+      ],
+      "path": "docs/concept-notes/wendy-link.md",
+      "primer": "A Wendy-link is an information object. Its foreground links entry is `wendy` plus one or two `{DID, commit CID}` ends, and an optional point. A leaf has one end and text. A relationship has two ends. It is not a hyperlink.",
+      "token_count": 206
+    },
+    {
+      "id": "helen-alice",
+      "title": "Helen and Alice",
+      "layer": "scene",
+      "prerequisites": [
+        "bootstrap-capability",
+        "circle-of-trust",
+        "wendy-link",
+        "godot-veneer"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/helen-alice.md",
+      "primer": "Helen and Alice are the running scene. Helen founds a Circle of Trust as King. Alice is admitted, logs in, discovers names, and authors an information object. A principal without a covering capability is refused.",
+      "token_count": 163
+    }
+  ],
+  "corpus_fingerprint": {
+    "bootstrap-capability": "94474ccd4974fd21d0f2289c216ee265bd7de74f9d51acfca862ea0d1fc8ffa2",
+    "capability": "1ec01ec86649953872cde7b203a2b4758abc985f2570692eda04d48e374ea659",
+    "cheri": "b4c3b9b68d386c0150bd02b3448839a15d579a1d475482ff50126efd1d3363e9",
+    "circle-of-trust": "ce85b3bab557c8380435bf6625ce700fc27e2ddbe794d65dbf17f0b683e97c46",
+    "concrete": "76d2544af30cc5f4050589e729ce046d4792ca9a4900289ebc9e9bdb735fb7c6",
+    "content-head": "8388069057fb48bae8986fe239a4d4126b55cc916fd172fd9db9b7a3cd3743bf",
+    "data-object": "c1ae07b312df1f30b549be1aa5efb531f8ba59b360f2330a4e11520a6f9c6382",
+    "did": "712d1e7a6a12196677b171fd644ce34e6e52b310256716696eeab0a4aeabaead",
+    "documentation": "00663c41c5279c1a511f2441a50f505120f2572628850605df15bed0824e390d",
+    "godot-veneer": "29482caf8c04688e1092d7e40305f83d4a77e05724b8d88bd9015a0d64589d86",
+    "ground-truth": "bfa68747bc02ca679140339d6771ce573364a165ec1a5a2941af547646d56e1f",
+    "helen-alice": "6284503e05636daf22cce275503055d2357de41c668a6033e33febd56cf6f3e7",
+    "info-object": "94cbf21b762eff5b90606cefd77bf6d0daf09e1983bb8d7d3a1c9779c903570c",
+    "lab-harness": "e5cb391f0492fd00f97fc4363fbfab45d64e87ad5d083c158ba7dbc1e7473ad1",
+    "lean4-kernel": "729c2c230d25c7ab85a0555a887d423c580c4b365373b16fe95f27e058c8bc24",
+    "possibilia": "ba04dcf665a07f4dd1329231cdc5396f918b28d722c0db805e8bc06f4f9fefa0",
+    "principal": "19d7d34fc5b7a49f5a7da0e32e893b16390cc730ccac9865a33537b0c0c5c99b",
+    "quantale": "78d81359495d9f69134f3a67c91d1ad94ab994dc9f8a4d26eb6be1a23150362c",
+    "recorded-conflict": "d275cb57c91d18a3921225c59cbb9f4428d1f5c4cd892551bc437a3b2de3cac6",
+    "rina": "5fbccdcb563a694c653e56a5e0eb8cc37080f54e14ef6f0aff89e3f9142968ee",
+    "scoped-close": "48ada7d09a7952f571a5d3b8f3029a2b11b5134b13976fc6fd6fc8c2247b0278",
+    "sel4": "00df748e8cbc17e3d7a16a248fc423717161a4f27ac99cb04f67a71b0ad3bcd5",
+    "session": "593653efcfc07488a77bd44442aa9db36be09634a546acad5639dfec1dc5e0ef",
+    "space-time": "9adb45a502c99eec8f2edfbd2b130209109e4d77d724380d97734a6a1f727498",
+    "wendy-link": "60c551f939012665f45a0007cd292274d6b77e83f1d28375dd986e6cc6633ce7"
+  }
+}

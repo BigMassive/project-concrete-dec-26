@@ -10,6 +10,7 @@ Start with the charter, the running example, and the documentation ConceptNote.
 - [Running example](RUNNING_EXAMPLE.md): Helen and Alice
 - [Documentation](docs/concept-notes/documentation.md): How this corpus works, including later reminders and secret keys
 - [Concept graph](docs/concept_graph.json): ConceptNote ids, layers, and prerequisites
+- [Concept index](docs/concept_index.json): Retrieval index for ConceptNote titles, layers, and neighbourhoods
 
 ## Overviews
 

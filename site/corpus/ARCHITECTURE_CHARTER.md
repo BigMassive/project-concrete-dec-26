@@ -57,7 +57,7 @@ Do not brand this layer as FQ2S. Do not treat Operation North Sea Drift as the C
 6. **Veneer and scene** — Godot, Helen and Alice.
 7. **Later paper** — CHERI, seL4, RINA, session, and the Lean kernel track.
 
-A ConceptNote may depend only on ConceptNotes in the same or an earlier layer. `tools/build_graph.py` rejects a missing prerequisite and any cycle.
+A ConceptNote may depend only on ConceptNotes in the same or an earlier layer. `tools/build_graph.py` rejects a missing prerequisite and any cycle. `tools/build_index.py` writes the retrieval index from the same notes.
 
 ## Documentation corpus
 
@@ -65,8 +65,9 @@ A ConceptNote may depend only on ConceptNotes in the same or an earlier layer. `
 - `docs/overviews/` holds short static overviews.
 - `docs/concept-notes/documentation.md` documents the documentation, including later reminders and secret keys.
 - `docs/concept_graph.json` is generated. The synthesis engine walks it.
+- `docs/concept_index.json` is generated. `docs/concept_embeddings.json` is generated when a Gemini key is available outside the repository. Unchanged ConceptNotes keep their embeddings. A first full pass may run as long as the corpus needs. The next retrieve or generator run refreshes the graph, index, embeddings, and site when a ConceptNote is added or changed.
 
-A request is a documentation prompt, optionally with a depth and topic hints. The engine selects matching ConceptNotes from the prompt and hints, pulls transitive prerequisites in topological order, and generates Markdown. When a Gemini key is available outside the repository, Gemini writes the documentation. When it is unset, the service returns a grounded offline draft.
+A request is a documentation prompt, optionally with a depth and topic hints. The engine maps the prompt onto ConceptNotes, including when the prompt uses ordinary wording rather than note titles. Hybrid search finds starting notes. The walk then pulls prerequisites of those notes, notes named in their text, and a bounded set of one-hop used-by notes, in topological order, and generates Markdown. `tools/retrieve.py` runs that same walk for a reader’s own tool. When a Gemini key is available outside the repository, Gemini writes the documentation. When it is unset, the service returns a grounded offline draft.
 
 September already has long-form docs and ADRs. December tests a stronger documentation shape: short ConceptNotes, explicit prerequisites, static pages, and a generator grounded in the same graph.
 
