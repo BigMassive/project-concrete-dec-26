@@ -23,6 +23,7 @@ Start with the charter, the running example, and the documentation ConceptNote.
 
 ## ConceptNotes
 
+- [Computing pre-history](corpus/concept-notes/computing-pre-history.md): `computing-pre-history`
 - [CONCRETE](corpus/concept-notes/concrete.md): `concrete`
 - [Documentation](corpus/concept-notes/documentation.md): `documentation`
 - [Ground truth](corpus/concept-notes/ground-truth.md): `ground-truth`
@@ -33,8 +34,9 @@ Start with the charter, the running example, and the documentation ConceptNote.
 - [ContentHead](corpus/concept-notes/content-head.md): `content-head`
 - [Lab harness](corpus/concept-notes/lab-harness.md): `lab-harness`
 - [Principal](corpus/concept-notes/principal.md): `principal`
+- [Authority](corpus/concept-notes/authority.md): `authority`
+- [Bootstrap authority](corpus/concept-notes/bootstrap-authority.md): `bootstrap-authority`
 - [Capability](corpus/concept-notes/capability.md): `capability`
-- [Bootstrap capability](corpus/concept-notes/bootstrap-capability.md): `bootstrap-capability`
 - [CHERI](corpus/concept-notes/cheri.md): `cheri`
 - [Circle of Trust](corpus/concept-notes/circle-of-trust.md): `circle-of-trust`
 - [Lean 4 kernel track](corpus/concept-notes/lean4-kernel.md): `lean4-kernel`

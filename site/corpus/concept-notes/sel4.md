@@ -12,7 +12,7 @@ example_scene: helen-alice
 
 > **Concept Primer.** seL4 is a formally verified microkernel. In CONCRETE it is the intended isolation boundary of a product node. September’s vault is an Elixir process, labelled as a stand-in to be rewritten later.
 
-The kernel isolates subjects and endpoints. A decoder fault should not become authority over another principal’s vault. seL4 proofs cover the kernel. They do not, by themselves, prove ContentHead moves or capability coverage. Those remain CONCRETE duties.
+The kernel isolates subjects and endpoints. A decoder fault should not become authority over another principal’s vault. A capability is the kernel’s unforgeable token: without it, nothing happens. seL4 proofs cover the kernel. They do not, by themselves, prove ContentHead moves or authority coverage. Those remain CONCRETE duties. An authority is later translated into capabilities.
 
 ## Tie-in to Helen and Alice
 

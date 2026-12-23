@@ -6,7 +6,7 @@ This charter fixes the words, the layers, and the rule that documentation and an
 
 ## Canonical terminology
 
-Spellings follow the September vocabulary unless this charter says otherwise.
+Spellings follow the September vocabulary unless this charter says otherwise. December keeps **capability** aligned with seL4, and uses **authority** for the grant one user gives another.
 
 | Term | Meaning in this repository |
 |------|----------------------------|
@@ -16,10 +16,11 @@ Spellings follow the September vocabulary unless this charter says otherwise.
 | **DID** | Durable name. On a configured instance: `did:iota:…`. |
 | **ContentHead** | The commit CID on the DID document. Name → head lives on IOTA Identity when that package is configured. |
 | **Info object** | Versioned bytes with a DID and a ContentHead. Information carries a read tree and a write tree. |
-| **Data** | The same commit shape without a read tree or a write tree. Access is a capability. |
+| **Data** | The same commit shape without a read tree or a write tree. Access is an authority. |
 | **Principal** | The person acting. Truth is the index-0 ML-DSA-87 public key. A username is an alias. |
-| **Capability** | Authority granted for a specific action or resource. Nothing on the critical path without a covering capability. |
-| **Bootstrap capability** | Storyboard name **any**. Auto-minted to the first user on the first node. Do-anything on a fresh instance. |
+| **Authority** | What one user gives to another user. Held as data or information. Later translated into capabilities. Nothing on the critical path without a covering authority. |
+| **Capability** | seL4 token: unique unforgeable permission to access or use a specific resource in the system. Without a capability, nothing happens. |
+| **Bootstrap authority** | Special authority. In essence it comes from the CONCRETE design team. Storyboard name **any**. Given to the first user on the first node. Do-anything on a fresh instance. |
 | **King** | The bootstrap role. The first holder has a human name: Helen. |
 | **G** | The single root information DID of the circle. |
 | **Wendy-link** | An information object that cites one or two `{DID, commit CID}` ends. Not a hyperlink. |
@@ -28,7 +29,7 @@ Spellings follow the September vocabulary unless this charter says otherwise.
 | **Lab harness** | Disposable Docker Compose topology. Labelled as harness, not product architecture. |
 | **RINA** | Programme networking path. Later overlay. The first lab path remains TCP/IP. |
 
-These September spellings are canonical in ConceptNotes, Lean modules, and the website.
+These spellings are canonical in ConceptNotes, Lean modules, and the website. September called the user grant a capability. December does not.
 
 ## Conceptual layer (working names)
 
@@ -39,10 +40,10 @@ The following ideas belong in CONCRETE. They are not a separate standard. The sp
 | **Space-time piece** | HQDM already says a thing is a piece of space-time. A claim names the region and interval it is about. |
 | **Possibilia** | The histories still compatible with the evidence a party holds. |
 | **Quantale** | An ordered combination rule so local judgements can be fused without a central editor. |
-| **Scoped close** | A claim may be treated as settled only inside a declared scope: parties, extent, and capability. |
+| **Scoped close** | A claim may be treated as settled only inside a declared scope: parties, extent, and authority. |
 | **Recorded conflict** | Disagreement is stored. A four-valued reading (true, false, neither, both) is one way to do that. |
 | **CHERI / seL4** | Product isolation story for a node. Still paper in the September prototype. |
-| **Session** | A short-lived binding of a principal to a node, an extent, and a capability set. |
+| **Session** | A short-lived binding of a principal to a node, an extent, and an authority set. |
 | **ConceptNote** | December working name for one concept node in this corpus. The spelling may change. The node stays. |
 
 Do not brand this layer as FQ2S. Do not treat Operation North Sea Drift as the CONCRETE scene. Helen and Alice remain the running example.
@@ -52,7 +53,7 @@ Do not brand this layer as FQ2S. Do not treat Operation North Sea Drift as the C
 1. **Programme** — CONCRETE, ground truth, lab harness.
 2. **Names and people** — DID, principal, Circle of Trust.
 3. **Objects** — info object, data, ContentHead, Wendy-link.
-4. **Authority** — capability and bootstrap capability.
+4. **Authority** — authority, capability, and bootstrap authority.
 5. **Conceptual** — space-time, possibilia, Quantale, scoped close, recorded conflict.
 6. **Veneer and scene** — Godot, Helen and Alice.
 7. **Later paper** — CHERI, seL4, RINA, session, and the Lean kernel track.
@@ -77,8 +78,8 @@ September already has long-form docs and ADRs. December tests a stronger documen
 
 Placeholders live under `prototypes/`:
 
-- `prototypes/lean4-kernel/` — Lean 4 structures for DID, ContentHead, principal, capability, and the conceptual placeholders.
-- `prototypes/smt-overlap-sim/` — later checks on capability coverage, name/head consistency, and space-time overlap.
+- `prototypes/lean4-kernel/` — Lean 4 structures for DID, ContentHead, principal, authority, and the conceptual placeholders.
+- `prototypes/smt-overlap-sim/` — later checks on authority coverage, name/head consistency, and space-time overlap.
 - `prototypes/node-runtime/` — later node runtime notes. September’s OTP runtime stays in `sep_26_concrete`.
 
 ## Runtime posture
@@ -87,4 +88,4 @@ The public site is static HTML, CSS, and vanilla JavaScript, suitable for GitHub
 
 ## Running example
 
-Every ConceptNote ties back to **Helen and Alice**, specified in [RUNNING_EXAMPLE.md](RUNNING_EXAMPLE.md). Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering capability is refused.
+Every ConceptNote ties back to **Helen and Alice**, specified in [RUNNING_EXAMPLE.md](RUNNING_EXAMPLE.md). Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering authority is refused.

@@ -2,24 +2,22 @@
 id: capability
 title: Capability
 layer: authority
-prerequisites: [principal]
-conformance_tiers: [slice]
-lean4_modules: [Concrete.Core]
+prerequisites: [authority]
+conformance_tiers: [paper]
+lean4_modules: []
 example_scene: helen-alice
 ---
 
 # Capability
 
-> **Concept Primer.** A capability is authority, held as data or information, granted for a specific action or resource. Access is cap-checked. A GraphEdit lock flag is not the access control. Nothing on the critical path proceeds without a covering capability.
+> **Concept Primer.** A capability is the seL4 token: a unique unforgeable permission to access or use a specific resource in the system. Without a capability, nothing happens. An authority that a user gives to another user is later translated into capabilities.
 
-The meaning of a capability is an ontological reference: a set of information and data objects, each a citation of the commit current when the reference was written. A later reference may name a different set. An earlier one keeps the set it named. A capability may include identity thresholds. The holder may self-restrict.
+The programme site states the seL4 sense. A capability bestows fine-grained access to sub-components, processes, networking, memory, disks, and other resources of the node. CONCRETE’s access-control story is based on that kernel model. The golden thread runs from the authoriser to the hardware.
 
-September’s OTP record still carries holder pubkey, verb, resource, and optional workspace pointer on some paths. The later account treats the capability as an object the walk can reach. Either way, the check is on the node, fail closed. A workspace layout that looks unlocked does not mint verbs. Editing a graph in a way that would widen authority is denied server-side.
+December therefore keeps two words apart. An **authority** is the grant one user gives another. A **capability** is the seL4 token that the machine actually honours. September’s lab checked holder, verb, and resource, and called that record a capability. That is a September lab fact. The product translation from authority into seL4 capabilities is later paper. This note does not invent that mechanism.
 
-Most user capabilities in the Helen and Alice beat point at a workspace CID. Running that workspace is the capability. Discovery is cap-gated in the same spirit. A capability is not an IOTA ControllerCap. The lab wallet that signs Identity updates is not the user’s capability.
-
-The useful questions are which principal holds which verb on which resource. The picture and the authority record stay apart. The check sits on the mutate path, not in the veneer.
+CHERI capabilities are hardware pointer bounds. They rhyme with seL4 capabilities and must not be collapsed into a user grant. An IOTA ControllerCap signs an Identity update. It is not a seL4 capability, and it is not a user’s authority.
 
 ## Tie-in to Helen and Alice
 
-Alice may run a workspace she has been granted. She may not run W1. The denial is the missing covering capability, not a special lock on W1. Helen can run W1 because she holds **any**. Godot must show OTP’s refusal, not a local success.
+When Alice is refused W1, the lab shows a missing grant. In the product story that refusal is also a missing capability: the node has nothing unforgeable that lets her run W1. Helen’s bootstrap authority is the special grant that can later cover such a capability. The beat itself still runs on the lab node.

@@ -1,7 +1,8 @@
 {
-  "generated_at": "2026-12-22T09:02:22.937503+00:00",
-  "concept_note_count": 25,
+  "generated_at": "2026-12-22T17:17:39.668998+00:00",
+  "concept_note_count": 27,
   "order": [
+    "computing-pre-history",
     "concrete",
     "documentation",
     "ground-truth",
@@ -12,8 +13,9 @@
     "content-head",
     "lab-harness",
     "principal",
+    "authority",
+    "bootstrap-authority",
     "capability",
-    "bootstrap-capability",
     "cheri",
     "circle-of-trust",
     "lean4-kernel",
@@ -29,25 +31,9 @@
     "helen-alice"
   ],
   "concept_notes": {
-    "bootstrap-capability": {
-      "id": "bootstrap-capability",
-      "title": "Bootstrap capability",
-      "layer": "authority",
-      "prerequisites": [
-        "capability"
-      ],
-      "conformance_tiers": [
-        "slice"
-      ],
-      "lean4_modules": [
-        "Concrete.Core"
-      ],
-      "example_scene": "helen-alice",
-      "path": "docs/concept-notes/bootstrap-capability.md"
-    },
-    "capability": {
-      "id": "capability",
-      "title": "Capability",
+    "authority": {
+      "id": "authority",
+      "title": "Authority",
       "layer": "authority",
       "prerequisites": [
         "principal"
@@ -58,6 +44,36 @@
       "lean4_modules": [
         "Concrete.Core"
       ],
+      "example_scene": "helen-alice",
+      "path": "docs/concept-notes/authority.md"
+    },
+    "bootstrap-authority": {
+      "id": "bootstrap-authority",
+      "title": "Bootstrap authority",
+      "layer": "authority",
+      "prerequisites": [
+        "authority"
+      ],
+      "conformance_tiers": [
+        "slice"
+      ],
+      "lean4_modules": [
+        "Concrete.Core"
+      ],
+      "example_scene": "helen-alice",
+      "path": "docs/concept-notes/bootstrap-authority.md"
+    },
+    "capability": {
+      "id": "capability",
+      "title": "Capability",
+      "layer": "authority",
+      "prerequisites": [
+        "authority"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
       "example_scene": "helen-alice",
       "path": "docs/concept-notes/capability.md"
     },
@@ -89,6 +105,18 @@
       "lean4_modules": [],
       "example_scene": "helen-alice",
       "path": "docs/concept-notes/circle-of-trust.md"
+    },
+    "computing-pre-history": {
+      "id": "computing-pre-history",
+      "title": "Computing pre-history",
+      "layer": "programme",
+      "prerequisites": [],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "path": "docs/concept-notes/computing-pre-history.md"
     },
     "concrete": {
       "id": "concrete",
@@ -200,7 +228,7 @@
       "title": "Helen and Alice",
       "layer": "scene",
       "prerequisites": [
-        "bootstrap-capability",
+        "bootstrap-authority",
         "circle-of-trust",
         "wendy-link",
         "godot-veneer"
@@ -250,7 +278,7 @@
       "layer": "later",
       "prerequisites": [
         "did",
-        "capability",
+        "authority",
         "content-head"
       ],
       "conformance_tiers": [
@@ -342,7 +370,7 @@
       "title": "Scoped close",
       "layer": "conceptual",
       "prerequisites": [
-        "capability",
+        "authority",
         "space-time"
       ],
       "conformance_tiers": [

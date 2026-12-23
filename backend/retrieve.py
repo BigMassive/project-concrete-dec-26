@@ -57,18 +57,21 @@ TOPIC_ALIASES = {
     "content-head": "content-head",
     "wendy": "wendy-link",
     "wendy-link": "wendy-link",
+    "authority": "authority",
+    "authorities": "authority",
     "capability": "capability",
     "capabilities": "capability",
     "cap": "capability",
-    "allowed": "capability",
-    "permission": "capability",
-    "grant": "capability",
-    "granted": "capability",
-    "refuse": "capability",
-    "refused": "capability",
-    "bootstrap": "bootstrap-capability",
-    "king": "bootstrap-capability",
-    "bootstrap-capability": "bootstrap-capability",
+    "allowed": "authority",
+    "permission": "authority",
+    "grant": "authority",
+    "granted": "authority",
+    "refuse": "authority",
+    "refused": "authority",
+    "bootstrap": "bootstrap-authority",
+    "king": "bootstrap-authority",
+    "bootstrap-authority": "bootstrap-authority",
+    "bootstrap-capability": "bootstrap-authority",
     "godot": "godot-veneer",
     "veneer": "godot-veneer",
     "console": "godot-veneer",
@@ -102,18 +105,18 @@ TOPIC_ALIASES = {
 }
 
 ACTION_ALIASES = {
-    "change": ("content-head", "capability"),
-    "changed": ("content-head", "capability"),
-    "alter": ("content-head", "capability"),
+    "change": ("content-head", "authority"),
+    "changed": ("content-head", "authority"),
+    "alter": ("content-head", "authority"),
     "update": ("content-head", "did"),
     "updated": ("content-head", "did"),
-    "advance": ("content-head", "capability"),
-    "mutate": ("content-head", "capability"),
+    "advance": ("content-head", "authority"),
+    "mutate": ("content-head", "authority"),
     "edit": ("content-head", "info-object"),
-    "write": ("capability", "content-head"),
+    "write": ("authority", "content-head"),
     "wrote": ("content-head", "info-object"),
     "written": ("content-head", "info-object"),
-    "read": ("capability", "info-object"),
+    "read": ("authority", "info-object"),
 }
 
 LAYER_ALIASES = {
@@ -155,7 +158,7 @@ WEAK_BODY_ALIASES = {
     "lab", "docs", "corpus", "scope", "console", "king", "cap", "circle",
     "programme", "documentation", "login",
 }
-BODY_SCAN_SKIP = {"concrete", "documentation"}
+BODY_SCAN_SKIP = {"concrete", "documentation", "authority"}
 
 _CORPUS: Corpus | None = None
 

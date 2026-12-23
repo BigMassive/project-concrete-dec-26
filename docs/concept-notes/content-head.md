@@ -10,7 +10,7 @@ example_scene: helen-alice
 
 # ContentHead
 
-> **Concept Primer.** ContentHead is the commit CID on the DID document. A mutate names a DID, writes bytes to IPFS, and moves ContentHead. OTP allows the move only when the principal’s capability covers the action.
+> **Concept Primer.** ContentHead is the commit CID on the DID document. A mutate names a DID, writes bytes to IPFS, and moves ContentHead. OTP allows the move only when the principal’s authority covers the action.
 
 Name and head are different facts. The DID stays. The head moves when a new commit becomes current. Readers who need “what is this name now?” resolve the DID, read ContentHead, then fetch that CID from IPFS. Readers who need “what was cited then?” use the commit CID stored on a Wendy-link or a citation.
 

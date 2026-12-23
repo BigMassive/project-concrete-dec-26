@@ -23,15 +23,15 @@ from backend.retrieve import (  # noqa: E402
 CASES = (
     {
         "question": "Can Alice change Helen's document?",
-        "must_include": {"helen-alice", "principal", "capability", "content-head"},
+        "must_include": {"helen-alice", "principal", "authority", "content-head"},
     },
     {
         "question": "Who is allowed to update a name?",
-        "must_include": {"capability", "did", "content-head"},
+        "must_include": {"authority", "did", "content-head"},
     },
     {
         "question": "May Alice advance Helen's information object?",
-        "must_include": {"helen-alice", "capability", "info-object", "content-head"},
+        "must_include": {"helen-alice", "authority", "info-object", "content-head"},
     },
     {
         "question": "What is a Wendy-link?",
@@ -43,7 +43,7 @@ CASES = (
     },
     {
         "question": "Who may alter what Helen wrote?",
-        "must_include": {"helen-alice", "capability", "content-head"},
+        "must_include": {"helen-alice", "authority", "content-head"},
     },
 )
 
@@ -101,7 +101,7 @@ def check_scale(base) -> None:
     result = retrieve("Can Alice change Helen's document?", corpus=corpus)
     elapsed = time.perf_counter() - started
     selected = set(result["concept_notes"])
-    missing = {"helen-alice", "capability", "content-head"} - selected
+    missing = {"helen-alice", "authority", "content-head"} - selected
     if missing:
         fail(f"100x stand-in missed {sorted(missing)}; notes={result['concept_notes']}")
     if len(result["concept_notes"]) > MAX_SELECTED:

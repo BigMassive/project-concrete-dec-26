@@ -45,7 +45,7 @@ Working names such as Quantale may change. The concept stays. The id changes onl
 
 Add or revise one ConceptNote at a time. Show the sources. Write the file after the author accepts the draft.
 
-Each ConceptNote keeps one concept, a filename stem that matches the id, the required frontmatter, September spellings, a Concept Primer, and a Helen and Alice tie-in. A note may depend only on notes in the same or an earlier layer. ConceptNotes do not carry reader personas.
+Each ConceptNote keeps one concept, a filename stem that matches the id, the required frontmatter, the spellings fixed by the charter, a Concept Primer, and a Helen and Alice tie-in. A note may depend only on notes in the same or an earlier layer. ConceptNotes do not carry reader personas.
 
 When a ConceptNote is drafted, added, or revised, check it in four ways:
 
@@ -94,4 +94,4 @@ The website has no logins. Readers never paste a key. Rotate a leaked key in Goo
 
 ## Tie-in to Helen and Alice
 
-The scene stays in the ConceptNotes. A later reminder can start from Helen founding the circle and Alice authoring an object, then walk to ContentHead, capability, and the documentation ConceptNote if the question is about the corpus itself.
+The scene stays in the ConceptNotes. A later reminder can start from Helen founding the circle and Alice authoring an object, then walk to ContentHead, authority, and the documentation ConceptNote if the question is about the corpus itself.

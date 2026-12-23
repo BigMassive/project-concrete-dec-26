@@ -218,7 +218,7 @@ def documentation_prompt(
             "Ground every claim in the supplied charter, running example, and ConceptNotes.",
             "If the prompt asks for something the corpus does not contain, say so plainly and do not invent architecture.",
             "If the prompt names an audience or manner of explanation, adapt the writing to that request. The ConceptNotes themselves stay the authority.",
-            "Keep September spellings: DID, ContentHead, principal, capability, Wendy-link, Circle of Trust, G, bootstrap capability, Helen, Alice.",
+            "Keep September spellings: DID, ContentHead, principal, Wendy-link, Circle of Trust, G, Helen, Alice. Use authority for the grant one user gives another, capability for the seL4 token, and bootstrap authority for the special first grant.",
             "Conceptual working names may be used as in the ConceptNotes: space-time piece, possibilia, Quantale, scoped close, recorded conflict. Say when a spelling is provisional.",
             "Tie operational claims to Helen and Alice when that helps.",
             "The prompt may use ordinary wording rather than ConceptNote titles. Map it onto the supplied notes.",

@@ -10,11 +10,11 @@ example_scene: helen-alice
 
 # Ground truth
 
-> **Concept Primer.** Ground truth is the authoritative state. For a durable name, that state is the ContentHead on the IOTA Identity document, pointing at an IPFS CID. OTP executes, caches, and checks capabilities. Godot calls OTP HTTP and stores no durable head.
+> **Concept Primer.** Ground truth is the authoritative state. For a durable name, that state is the ContentHead on the IOTA Identity document, pointing at an IPFS CID. OTP executes, caches, and checks authorities. Godot calls OTP HTTP and stores no durable head.
 
 A veneer that keeps its own copy of the head will eventually disagree with the circle. CONCRETE refuses that split. The UI may draw a room, a console, and a plaque. When the plaque needs the current bytes, it asks the node. The node asks Identity for the head and IPFS for the content. If those stores are silent, the UI stays silent.
 
-Three stores hold three kinds of fact. Identity and IPFS are the Circle of Trust. OTP is this node: vault, power, boot stage, endorsement key, and who is logged in. Godot is the room and the console. A lab wallet that signs head updates is a harness key. It is not Helen’s capability.
+Three stores hold three kinds of fact. Identity and IPFS are the Circle of Trust. OTP is this node: vault, power, boot stage, endorsement key, and who is logged in. Godot is the room and the console. A lab wallet that signs head updates is a harness key. It is not Helen’s authority.
 
 When Identity is not configured, September kept a lab DID path so a test could run without Docker. New work uses the configured path. December documents that split so a briefing does not treat the leftover lab DID as the product name.
 

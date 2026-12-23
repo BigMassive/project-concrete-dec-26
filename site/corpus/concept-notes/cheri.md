@@ -12,7 +12,7 @@ example_scene: helen-alice
 
 > **Concept Primer.** CHERI attaches bounds and permissions to pointers. In CONCRETE it is part of the product isolation story for a node. September’s lab does not run CHERI. The ConceptNote is paper.
 
-A capability in CONCRETE is authority for an action or resource. CHERI is a hardware capability for memory. The two stories rhyme and must not be collapsed. A node that claims it can enforce a scoped close on the machine will eventually need pointer bounds. Until then, OTP checks and a labelled lab vault are the working path.
+A capability in CONCRETE is the seL4 token for a system resource. CHERI is a hardware capability for memory. An authority is the grant one user gives another. These stories rhyme and must not be collapsed. A node that claims it can enforce a scoped close on the machine will eventually need pointer bounds. Until then, OTP checks and a labelled lab vault are the working path.
 
 ## Tie-in to Helen and Alice
 

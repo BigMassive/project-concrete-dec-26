@@ -2,7 +2,7 @@
 id: helen-alice
 title: Helen and Alice
 layer: scene
-prerequisites: [bootstrap-capability, circle-of-trust, wendy-link, godot-veneer]
+prerequisites: [bootstrap-authority, circle-of-trust, wendy-link, godot-veneer]
 conformance_tiers: [slice]
 lean4_modules: [Concrete.Core]
 example_scene: helen-alice
@@ -10,7 +10,7 @@ example_scene: helen-alice
 
 # Helen and Alice
 
-> **Concept Primer.** Helen and Alice are the running scene. Helen founds a Circle of Trust as King. Alice is admitted, logs in, discovers names, and authors an information object. A principal without a covering capability is refused.
+> **Concept Primer.** Helen and Alice are the running scene. Helen founds a Circle of Trust as King. Alice is admitted, logs in, discovers names, and authors an information object. A principal without a covering authority is refused.
 
 The scene is specified in `RUNNING_EXAMPLE.md`. This ConceptNote gathers the prerequisites a briefing needs: bootstrap authority, one circle, Wendy-links from G, and a veneer that does not store the head.
 

@@ -40,6 +40,11 @@ OVERVIEW_ORDER = (
     "later-paper",
 )
 
+# Old public ids keep a short pointer after a rename.
+RENAMED_NOTES = {
+    "bootstrap-capability": "bootstrap-authority",
+}
+
 
 def strip_frontmatter(text: str) -> str:
     if text.startswith("---"):
@@ -423,6 +428,33 @@ def main() -> int:
         write(
             SITE / "concept-notes" / f"{note_id}.html",
             page(note["title"], "\n".join(related), depth=1, body_class="page-note"),
+        )
+
+    live_ids = set(graph["concept_notes"])
+    notes_dir = SITE / "concept-notes"
+    for path in notes_dir.glob("*.html"):
+        if path.stem != "index" and path.stem not in live_ids and path.stem not in RENAMED_NOTES:
+            path.unlink()
+    for old_id, new_id in RENAMED_NOTES.items():
+        if new_id not in live_ids:
+            continue
+        title = graph["concept_notes"][new_id]["title"]
+        write(
+            notes_dir / f"{old_id}.html",
+            page(
+                title,
+                (
+                    f"<h1>{html.escape(title)}</h1>\n"
+                    f"<p>This ConceptNote is now <a href=\"{html.escape(new_id)}.html\">"
+                    f"<code>{html.escape(new_id)}</code></a>.</p>"
+                ),
+                depth=1,
+                body_class="page-note",
+            ),
+        )
+        (CORPUS / "concept-notes" / f"{old_id}.md").write_text(
+            f"# Moved\n\nThis ConceptNote is now [`{new_id}`]({new_id}.md).\n",
+            encoding="utf-8",
         )
 
     for name in OVERVIEW_ORDER:

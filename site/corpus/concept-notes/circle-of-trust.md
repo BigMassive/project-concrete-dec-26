@@ -14,7 +14,7 @@ example_scene: helen-alice
 
 G is the single root information DID of the circle. Its Identity object id is the one field of a shared `cot_root` object on that instance. A second fill fails. Other names on that instance are not further circles. D1–D5 and workspace titles are found by walking Wendy-links from G.
 
-D1 is membership of people: user public keys. D2 is boxes: node endorsement keys. D3 is pubkey to username. D4 is pubkey to PIN, a lab exception with a tight read cap. D5 cites a person’s discovery root. The public key lives on one PublicKey sign of the person. Display names are their own signs.
+D1 is membership of people: user public keys. D2 is boxes: node endorsement keys. D3 is pubkey to username. D4 is pubkey to PIN, a lab exception with a tight read authority. D5 cites a person’s discovery root. The public key lives on one PublicKey sign of the person. Display names are their own signs.
 
 At genesis, node-1 writes its own endorsement key into D2. A later box joining an existing circle must not auto-write the remote G’s D2. A blank circle is a new instance. Zeroise kills this box. The chain copy of the circle remains.
 

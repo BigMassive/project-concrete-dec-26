@@ -14,10 +14,10 @@ example_scene: helen-alice
 
 CONCRETE needs a public rule for putting two honest records together. Hidden rules — last write wins, the UI is always right, the supervisor’s god-view overwrites node belief — fail when a third party arrives. An ordered combination rule keeps local judgements composable. Stronger evidence stays stronger. Combining a bootstrap grant with a watch-only grant does not silently upgrade the weaker holder.
 
-September already has pieces of this instinct: capability coverage, citation of a commit, and fail-closed mutates. The Quantale ConceptNote is the December place to say that combination itself must be lawful, not only the individual checks.
+September already has pieces of this instinct: authority coverage, citation of a commit, and fail-closed mutates. The Quantale ConceptNote is the December place to say that combination itself must be lawful, not only the individual checks.
 
 A fusion function that depends on arrival order is a defect. The algebra can later sit in Lean. The primer sentence is enough for a first pass; the working name Quantale can come after that.
 
 ## Tie-in to Helen and Alice
 
-Helen’s **any** capability and Alice’s narrower grant must combine without depending on who logged in last. A restart that reloads capability objects must reach the same coverage as the live node. If Godot’s local plaque and OTP’s check disagree, the combination rule has been skipped.
+Helen’s **any** authority and Alice’s narrower grant must combine without depending on who logged in last. A restart that reloads authority objects must reach the same coverage as the live node. If Godot’s local plaque and OTP’s check disagree, the combination rule has been skipped.

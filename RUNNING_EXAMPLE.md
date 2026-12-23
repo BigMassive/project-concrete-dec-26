@@ -2,7 +2,7 @@
 
 Helen and Alice are the scene every December ConceptNote must be able to explain. The scene is the September Circle of Trust beat, retold here so a briefing can walk it without opening `sep_26_concrete`.
 
-One laptop is node-1. Helen is the first user. King is her role, not her username. She holds the bootstrap capability **any**.
+One laptop is node-1. Helen is the first user. King is her role, not her username. She holds the bootstrap authority **any**.
 
 ## Genesis
 
@@ -16,12 +16,12 @@ Helen admits Alice. Alice’s public key is a principal. Her username is an alia
 
 Alice authors an information object: a DID, a first commit on IPFS, and a ContentHead move on the Identity document. She may attach a Wendy-link. The link cites `{DID, commit CID}` so the version she attached stays named after the head moves on.
 
-## The capability question
+## The authority question
 
 *May Alice advance Helen’s information object?*
 
-- If Alice holds no covering capability, OTP fails closed. Godot shows the backend denial.
-- Helen’s **any** capability covers the mutate.
+- If Alice holds no covering authority, OTP fails closed. Godot shows the backend denial.
+- Helen’s **any** authority covers the mutate.
 - A GraphEdit lock flag is not the access control.
 - The UI does not invent a successful local head.
 

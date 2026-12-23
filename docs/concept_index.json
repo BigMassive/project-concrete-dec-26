@@ -1,8 +1,18 @@
 {
-  "concept_note_count": 25,
+  "concept_note_count": 27,
   "embedding_model": "gemini-embedding-001",
   "embedding_dimensions": 768,
   "notes": [
+    {
+      "id": "computing-pre-history",
+      "title": "Computing pre-history",
+      "layer": "programme",
+      "prerequisites": [],
+      "used_by": [],
+      "path": "docs/concept-notes/computing-pre-history.md",
+      "primer": "Computing rests on maths, physics, and a long run of engineering decisions. Some of those decisions have been baked in over time. Computing is socio-technical. If there are things we do not like, we can change them.",
+      "token_count": 326
+    },
     {
       "id": "concrete",
       "title": "CONCRETE",
@@ -28,7 +38,7 @@
       "used_by": [],
       "path": "docs/concept-notes/documentation.md",
       "primer": "This repository documents CONCRETE as a graph of ConceptNotes. Static pages, the project generator, and a reader\u2019s own AI tools all read that same graph. Secret keys stay outside the repository.",
-      "token_count": 847
+      "token_count": 848
     },
     {
       "id": "ground-truth",
@@ -43,7 +53,7 @@
         "lab-harness"
       ],
       "path": "docs/concept-notes/ground-truth.md",
-      "primer": "Ground truth is the authoritative state. For a durable name, that state is the ContentHead on the IOTA Identity document, pointing at an IPFS CID. OTP executes, caches, and checks capabilities. Godot calls OTP HTTP and stores no durable head.",
+      "primer": "Ground truth is the authoritative state. For a durable name, that state is the ContentHead on the IOTA Identity document, pointing at an IPFS CID. OTP executes, caches, and checks authorities. Godot calls OTP HTTP and stores no durable head.",
       "token_count": 204
     },
     {
@@ -75,8 +85,8 @@
         "wendy-link"
       ],
       "path": "docs/concept-notes/data-object.md",
-      "primer": "Data is the same commit and the same content blob as information, without a read tree or a write tree. Access is a capability. A principal-facing read returns a marker.",
-      "token_count": 180
+      "primer": "Data is the same commit and the same content blob as information, without a read tree or a write tree. Access is an authority. A principal-facing read returns a marker.",
+      "token_count": 181
     },
     {
       "id": "godot-veneer",
@@ -119,7 +129,7 @@
         "lean4-kernel"
       ],
       "path": "docs/concept-notes/content-head.md",
-      "primer": "ContentHead is the commit CID on the DID document. A mutate names a DID, writes bytes to IPFS, and moves ContentHead. OTP allows the move only when the principal\u2019s capability covers the action.",
+      "primer": "ContentHead is the commit CID on the DID document. A mutate names a DID, writes bytes to IPFS, and moves ContentHead. OTP allows the move only when the principal\u2019s authority covers the action.",
       "token_count": 189
     },
     {
@@ -142,7 +152,7 @@
         "concrete"
       ],
       "used_by": [
-        "capability",
+        "authority",
         "circle-of-trust",
         "session"
       ],
@@ -151,35 +161,49 @@
       "token_count": 184
     },
     {
-      "id": "capability",
-      "title": "Capability",
+      "id": "authority",
+      "title": "Authority",
       "layer": "authority",
       "prerequisites": [
         "principal"
       ],
       "used_by": [
-        "bootstrap-capability",
-        "cheri",
+        "bootstrap-authority",
+        "capability",
         "lean4-kernel",
         "scoped-close"
       ],
-      "path": "docs/concept-notes/capability.md",
-      "primer": "A capability is authority, held as data or information, granted for a specific action or resource. Access is cap-checked. A GraphEdit lock flag is not the access control. Nothing on the critical path proceeds without a covering capability.",
-      "token_count": 207
+      "path": "docs/concept-notes/authority.md",
+      "primer": "An authority is what one user gives to another user. It is held as data or information, granted for a specific action or resource, and later translated into capabilities. Access is checked against the authority. A GraphEdit lock flag is not the access control. Nothing on the critical path proceeds without a covering authority.",
+      "token_count": 264
     },
     {
-      "id": "bootstrap-capability",
-      "title": "Bootstrap capability",
+      "id": "bootstrap-authority",
+      "title": "Bootstrap authority",
       "layer": "authority",
       "prerequisites": [
-        "capability"
+        "authority"
       ],
       "used_by": [
         "helen-alice"
       ],
-      "path": "docs/concept-notes/bootstrap-capability.md",
-      "primer": "The bootstrap capability is auto-minted to the first user on the first node of a fresh instance. It authorises anything anywhere. The storyboard name is **any**. The first holder is Helen, in the role of King.",
-      "token_count": 174
+      "path": "docs/concept-notes/bootstrap-authority.md",
+      "primer": "The bootstrap authority is a special authority. In essence it comes from the CONCRETE design team. It is given to the first user on the first node of a fresh instance. It authorises anything anywhere. The storyboard name is **any**. The first holder is Helen, in the role of King.",
+      "token_count": 226
+    },
+    {
+      "id": "capability",
+      "title": "Capability",
+      "layer": "authority",
+      "prerequisites": [
+        "authority"
+      ],
+      "used_by": [
+        "cheri"
+      ],
+      "path": "docs/concept-notes/capability.md",
+      "primer": "A capability is the seL4 token: a unique unforgeable permission to access or use a specific resource in the system. Without a capability, nothing happens. An authority that a user gives to another user is later translated into capabilities.",
+      "token_count": 181
     },
     {
       "id": "cheri",
@@ -193,7 +217,7 @@
       ],
       "path": "docs/concept-notes/cheri.md",
       "primer": "CHERI attaches bounds and permissions to pointers. In CONCRETE it is part of the product isolation story for a node. September\u2019s lab does not run CHERI. The ConceptNote is paper.",
-      "token_count": 98
+      "token_count": 105
     },
     {
       "id": "circle-of-trust",
@@ -217,12 +241,12 @@
       "layer": "later",
       "prerequisites": [
         "did",
-        "capability",
+        "authority",
         "content-head"
       ],
       "used_by": [],
       "path": "docs/concept-notes/lean4-kernel.md",
-      "primer": "The Lean 4 kernel is the formal twin of the documentation graph. It starts with DID, ContentHead, Principal, Capability, and placeholders for space-time and recorded conflict. Documentation and code move together.",
+      "primer": "The Lean 4 kernel is the formal twin of the documentation graph. It starts with DID, ContentHead, Principal, Authority, and placeholders for space-time and recorded conflict. Documentation and code move together.",
       "token_count": 96
     },
     {
@@ -247,7 +271,7 @@
       "used_by": [],
       "path": "docs/concept-notes/sel4.md",
       "primer": "seL4 is a formally verified microkernel. In CONCRETE it is the intended isolation boundary of a product node. September\u2019s vault is an Elixir process, labelled as a stand-in to be rewritten later.",
-      "token_count": 103
+      "token_count": 114
     },
     {
       "id": "space-time",
@@ -296,7 +320,7 @@
       "title": "Scoped close",
       "layer": "conceptual",
       "prerequisites": [
-        "capability",
+        "authority",
         "space-time"
       ],
       "used_by": [
@@ -304,8 +328,8 @@
         "session"
       ],
       "path": "docs/concept-notes/scoped-close.md",
-      "primer": "A claim may be treated as settled only inside a declared scope: a set of parties, a space-time piece, and a capability. Outside that scope the claim stays open. **Scoped close** is a working name.",
-      "token_count": 152
+      "primer": "A claim may be treated as settled only inside a declared scope: a set of parties, a space-time piece, and an authority. Outside that scope the claim stays open. **Scoped close** is a working name.",
+      "token_count": 157
     },
     {
       "id": "recorded-conflict",
@@ -353,40 +377,42 @@
       "title": "Helen and Alice",
       "layer": "scene",
       "prerequisites": [
-        "bootstrap-capability",
+        "bootstrap-authority",
         "circle-of-trust",
         "wendy-link",
         "godot-veneer"
       ],
       "used_by": [],
       "path": "docs/concept-notes/helen-alice.md",
-      "primer": "Helen and Alice are the running scene. Helen founds a Circle of Trust as King. Alice is admitted, logs in, discovers names, and authors an information object. A principal without a covering capability is refused.",
+      "primer": "Helen and Alice are the running scene. Helen founds a Circle of Trust as King. Alice is admitted, logs in, discovers names, and authors an information object. A principal without a covering authority is refused.",
       "token_count": 163
     }
   ],
   "corpus_fingerprint": {
-    "bootstrap-capability": "94474ccd4974fd21d0f2289c216ee265bd7de74f9d51acfca862ea0d1fc8ffa2",
-    "capability": "1ec01ec86649953872cde7b203a2b4758abc985f2570692eda04d48e374ea659",
-    "cheri": "b4c3b9b68d386c0150bd02b3448839a15d579a1d475482ff50126efd1d3363e9",
-    "circle-of-trust": "ce85b3bab557c8380435bf6625ce700fc27e2ddbe794d65dbf17f0b683e97c46",
+    "authority": "10a9552e4f2cdf9872174eada91da15f5a2673a7386761357dbf658a2f6c4401",
+    "bootstrap-authority": "1f39454f84f5780aaf429af025b797e4bf9b795d78c320a5299b2d3ce781fab2",
+    "capability": "db4291e285bfc84657dcc74f2fc9134cce18d3c8368fd8c97ef7c6a665926922",
+    "cheri": "0364c66b25c27c3dc3d89118013560eee31a26894dcacf4fd6b3bed1e30b0497",
+    "circle-of-trust": "f365e31ced23f0d993585e85ddd201d18b4e78e4656709dd4bc62ffc00d7e637",
+    "computing-pre-history": "c05b91afff4f4f3b2aac0fac7e2d73b9baee9d2dcb22314f8f7ce8d0573cb319",
     "concrete": "76d2544af30cc5f4050589e729ce046d4792ca9a4900289ebc9e9bdb735fb7c6",
-    "content-head": "8388069057fb48bae8986fe239a4d4126b55cc916fd172fd9db9b7a3cd3743bf",
-    "data-object": "c1ae07b312df1f30b549be1aa5efb531f8ba59b360f2330a4e11520a6f9c6382",
+    "content-head": "333ff41166f6e7e4f57f5d034537f9c581b677ac9898bcf3727dbec7ed1ae5e1",
+    "data-object": "09f32f065e9f0f84556a6be59430f658968762d2bc1dbfa094706f72e38e9274",
     "did": "712d1e7a6a12196677b171fd644ce34e6e52b310256716696eeab0a4aeabaead",
-    "documentation": "61147e1cb72561dc69901da552578265f0e856ebe1056d87c2547f9bb6f979de",
+    "documentation": "58f6f7598e4bed57cdac2823f4c71be8babad8311ab604d10a1a298b3cfa3b33",
     "godot-veneer": "29482caf8c04688e1092d7e40305f83d4a77e05724b8d88bd9015a0d64589d86",
-    "ground-truth": "bfa68747bc02ca679140339d6771ce573364a165ec1a5a2941af547646d56e1f",
-    "helen-alice": "6284503e05636daf22cce275503055d2357de41c668a6033e33febd56cf6f3e7",
-    "info-object": "94cbf21b762eff5b90606cefd77bf6d0daf09e1983bb8d7d3a1c9779c903570c",
-    "lab-harness": "e5cb391f0492fd00f97fc4363fbfab45d64e87ad5d083c158ba7dbc1e7473ad1",
-    "lean4-kernel": "729c2c230d25c7ab85a0555a887d423c580c4b365373b16fe95f27e058c8bc24",
-    "possibilia": "ba04dcf665a07f4dd1329231cdc5396f918b28d722c0db805e8bc06f4f9fefa0",
-    "principal": "19d7d34fc5b7a49f5a7da0e32e893b16390cc730ccac9865a33537b0c0c5c99b",
-    "quantale": "78d81359495d9f69134f3a67c91d1ad94ab994dc9f8a4d26eb6be1a23150362c",
+    "ground-truth": "8f74f39a6c0dd0eb5409a8c79993229ab086339d8a90c548f0762eaafc0351b2",
+    "helen-alice": "6ac17c533642bb13420b00f5c8959b6bfa7783fe7cc24f6de1adf0f7c1e347ee",
+    "info-object": "86e01eef6f324b005dbbde73e9612169a2be7d44aa0466c1e5cdac1a246ae29a",
+    "lab-harness": "857ce05e2a8722a95025cfad8d403a46d289f5b4cea51961d811305d04024b9e",
+    "lean4-kernel": "37f97a24f93a4c530556ce743aefbb9d1cc351ce0f7d2ff6d0e55c7987c5ab0e",
+    "possibilia": "56812dc77aa26c5564f9e3989da7e9aff53f0906bea39aa96b8fc51f7ee91338",
+    "principal": "94ece1a5fb54b3b3c6d7b162f3741d835eff4f00eb5dcbc17ad0e096af807a1d",
+    "quantale": "10675b9ab2d632c257decb256993e1b81ebc88e2125eeb5ba5899a7bc8146f7c",
     "recorded-conflict": "d275cb57c91d18a3921225c59cbb9f4428d1f5c4cd892551bc437a3b2de3cac6",
     "rina": "5fbccdcb563a694c653e56a5e0eb8cc37080f54e14ef6f0aff89e3f9142968ee",
-    "scoped-close": "48ada7d09a7952f571a5d3b8f3029a2b11b5134b13976fc6fd6fc8c2247b0278",
-    "sel4": "00df748e8cbc17e3d7a16a248fc423717161a4f27ac99cb04f67a71b0ad3bcd5",
+    "scoped-close": "be28d02c96fb939fc2069c7efb8431393fa45f7cc83d9a6f6dc3798987f1b5b6",
+    "sel4": "8bdedfd5de75dc70959e3c53482d2bba9ce724c07fad9dd745c0dcccf0fb62dc",
     "session": "593653efcfc07488a77bd44442aa9db36be09634a546acad5639dfec1dc5e0ef",
     "space-time": "9adb45a502c99eec8f2edfbd2b130209109e4d77d724380d97734a6a1f727498",
     "wendy-link": "60c551f939012665f45a0007cd292274d6b77e83f1d28375dd986e6cc6633ce7"

@@ -16,7 +16,7 @@ September’s working mock often stores one live head and treats that head as th
 
 Possibilia give that remainder a name. A party holds evidence. Some histories fit. Others do not. Two nodes of one circle do not need equal sets before work continues. Each party must say what its set still allows.
 
-This is not vagueness of language. A ContentHead can be sharp and a discovery walk can still be incomplete. A capability check can fail closed while the operator still does not know which grant was missing.
+This is not vagueness of language. A ContentHead can be sharp and a discovery walk can still be incomplete. An authority check can fail closed while the operator still does not know which grant was missing.
 
 ## Tie-in to Helen and Alice
 

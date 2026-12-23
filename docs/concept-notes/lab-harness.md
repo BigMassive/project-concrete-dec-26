@@ -14,7 +14,7 @@ example_scene: helen-alice
 
 September’s blank test starts clean and ends wiped. `session-up` starts IPFS and IOTA, publishes a new Identity package, and leaves OTP running. `session-down` stops the stack and wipes again. A named lab checkpoint continues one circle. It is a harness copy, not a second ledger.
 
-The harness may use a privileged lab supervisor for god-view: powered, boot stage, zeroised. That supervisor never holds the bootstrap capability. Product narrative remains equal peers. Four containers per node, vendored ledger trees, and a supervisor as mesh authority are residues December should not re-import as architecture.
+The harness may use a privileged lab supervisor for god-view: powered, boot stage, zeroised. That supervisor never holds the bootstrap authority. Product narrative remains equal peers. Four containers per node, vendored ledger trees, and a supervisor as mesh authority are residues December should not re-import as architecture.
 
 Required tools stay open source. Godot runs on the host. Stock IPFS and stock IOTA are stand-ins. Treating them as the final CONCRETE fabric is out of scope.
 

@@ -1,7 +1,8 @@
 /-
   Concrete.Core — starter structures for Project CONCRETE (December 26 Prototype).
 
-  September names are stable. Conceptual type names are provisional.
+  September names are stable, except Capability: December uses Authority for the user grant.
+  Conceptual type names are provisional.
 -/
 
 namespace Concrete
@@ -22,8 +23,8 @@ structure Principal where
   publicKey : String
   deriving Repr, DecidableEq
 
-/-- Authority for one verb on one resource. -/
-structure Capability where
+/-- User grant for one verb on one resource. Later translated into seL4 capabilities. -/
+structure Authority where
   holder : Principal
   verb : String
   resource : String
