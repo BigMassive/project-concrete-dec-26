@@ -6,6 +6,7 @@ __pycache__/
 secrets.env
 .modal/
 *.pdf
+local-sources/
 .DS_Store
 site/.cache/
 prototypes/lean4-kernel/.lake/
