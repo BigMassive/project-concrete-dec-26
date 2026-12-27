@@ -60,6 +60,8 @@ Do not brand this layer as FQ2S. Do not treat Operation North Sea Drift as the C
 
 A ConceptNote may depend only on ConceptNotes in the same or an earlier layer. `tools/build_graph.py` rejects a missing prerequisite, a cycle, an unknown layer, and a prerequisite in a later layer. `tools/build_index.py` writes the retrieval index from the same notes.
 
+Each ConceptNote may carry a `stability` field in its YAML frontmatter. The allowed values are `musing`, `candidate`, and `core`. `musing` is a speculative, initial, or exploratory idea. `candidate` is a draft architectural proposal or an unresolved seam. `core` is a canonical or settled foundation. If `stability` is omitted, the graph builder warns and treats the note as `candidate`. An unknown value is a build failure. A `core` note must not list a `musing` note as a prerequisite. The generated graph records `stability` on each node.
+
 When a ConceptNote is drafted, added, or revised, run the coherence pass in `docs/concept-notes/documentation.md`. Check the graph, the other ConceptNotes, the sources, and any point the sources leave open.
 
 ## Documentation corpus

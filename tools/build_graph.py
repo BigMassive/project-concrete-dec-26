@@ -37,8 +37,26 @@ LAYER_ORDER = {
     "later": 7,
 }
 
+STABILITY_LEVELS = ("musing", "candidate", "core")
+DEFAULT_STABILITY = "candidate"
 
-def parse_concept_note(path: Path) -> dict:
+
+def parse_stability(path: Path, meta: dict) -> tuple[str, str | None]:
+    if "stability" not in meta or meta["stability"] in (None, ""):
+        warning = (
+            f"{path.name}: stability omitted; defaulting to {DEFAULT_STABILITY!r}"
+        )
+        return DEFAULT_STABILITY, warning
+    stability = str(meta["stability"])
+    if stability not in STABILITY_LEVELS:
+        allowed = ", ".join(STABILITY_LEVELS)
+        raise ValueError(
+            f"{path.name}: unknown stability {stability!r}; allowed values: {allowed}"
+        )
+    return stability, None
+
+
+def parse_concept_note(path: Path) -> tuple[dict, str | None]:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---"):
         raise ValueError(f"{path.name}: missing YAML frontmatter")
@@ -55,6 +73,7 @@ def parse_concept_note(path: Path) -> dict:
     note_id = str(meta["id"])
     if path.stem != note_id:
         raise ValueError(f"{path.name}: filename stem must match id {note_id!r}")
+    stability, warning = parse_stability(path, meta)
     return {
         "id": note_id,
         "title": str(meta["title"]),
@@ -63,9 +82,10 @@ def parse_concept_note(path: Path) -> dict:
         "conformance_tiers": list(meta["conformance_tiers"] or []),
         "lean4_modules": list(meta["lean4_modules"] or []),
         "example_scene": str(meta["example_scene"]),
+        "stability": stability,
         "path": f"docs/concept-notes/{path.name}",
         "body": body,
-    }
+    }, warning
 
 
 def detect_cycle(notes: dict[str, dict]) -> list[str] | None:
@@ -125,11 +145,17 @@ def build_graph() -> dict:
     if not CONCEPT_NOTES_DIR.is_dir():
         raise FileNotFoundError(f"missing ConceptNotes directory: {CONCEPT_NOTES_DIR}")
     notes: dict[str, dict] = {}
+    warnings: list[str] = []
     for path in sorted(CONCEPT_NOTES_DIR.glob("*.md")):
-        note = parse_concept_note(path)
+        note, warning = parse_concept_note(path)
+        if warning:
+            warnings.append(warning)
         if note["id"] in notes:
             raise ValueError(f"duplicate ConceptNote id {note['id']}")
         notes[note["id"]] = note
+
+    for warning in warnings:
+        print(f"warning: {warning}", file=sys.stderr)
 
     for note in notes.values():
         layer = note["layer"]
@@ -144,6 +170,10 @@ def build_graph() -> dict:
             if LAYER_ORDER[pred_layer] > LAYER_ORDER[layer]:
                 raise ValueError(
                     f"{note['id']}: prerequisite {pred!r} is in later layer {pred_layer!r}"
+                )
+            if note["stability"] == "core" and notes[pred]["stability"] == "musing":
+                raise ValueError(
+                    f"{note['id']}: core note cannot depend on musing prerequisite {pred!r}"
                 )
 
     cycle = detect_cycle(notes)

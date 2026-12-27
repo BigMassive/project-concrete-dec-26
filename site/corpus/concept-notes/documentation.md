@@ -47,9 +47,11 @@ Add or revise one ConceptNote at a time. Show the sources. Write the file after 
 
 Each ConceptNote keeps one concept, a filename stem that matches the id, the required frontmatter, the spellings fixed by the charter, a Concept Primer, and a Helen and Alice tie-in. A note may depend only on notes in the same or an earlier layer. ConceptNotes do not carry reader personas.
 
+The optional frontmatter field `stability` is `musing`, `candidate`, or `core`. An omitted value is treated as `candidate`, with a warning. A `core` note must not depend on a `musing` note.
+
 When a ConceptNote is drafted, added, or revised, check it in four ways:
 
-1. **Graph.** The id, layer, and prerequisites must be valid. A prerequisite must exist. The graph must stay acyclic. `tools/build_graph.py` rejects a missing prerequisite, a cycle, an unknown layer, and a prerequisite in a later layer.
+1. **Graph.** The id, layer, prerequisites, and stability must be valid. A prerequisite must exist. The graph must stay acyclic. `tools/build_graph.py` rejects a missing prerequisite, a cycle, an unknown layer, a prerequisite in a later layer, an unknown stability value, and a `core` note that depends on a `musing` note.
 2. **Other ConceptNotes.** If the draft disagrees with a note already in `docs/concept-notes/`, the existing ConceptNote wins until the author chooses to change it. Name the clash. Leave the neighbour unchanged until that choice is made.
 3. **Sources.** Label September lab facts, December documentation, the programme site, and later paper apart. If those sources disagree, say so in the note, or name the disagreement for later.
 4. **Open points.** If the sources do not settle a point, say so. Do not invent architecture.

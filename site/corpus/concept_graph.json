@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T17:17:39.668998+00:00",
+  "generated_at": "2026-12-27T14:09:03.558895+00:00",
   "concept_note_count": 27,
   "order": [
     "computing-pre-history",
@@ -45,6 +45,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/authority.md"
     },
     "bootstrap-authority": {
@@ -61,6 +62,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/bootstrap-authority.md"
     },
     "capability": {
@@ -75,6 +77,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/capability.md"
     },
     "cheri": {
@@ -89,6 +92,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/cheri.md"
     },
     "circle-of-trust": {
@@ -104,6 +108,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/circle-of-trust.md"
     },
     "computing-pre-history": {
@@ -116,6 +121,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/computing-pre-history.md"
     },
     "concrete": {
@@ -128,6 +134,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/concrete.md"
     },
     "content-head": {
@@ -145,6 +152,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/content-head.md"
     },
     "data-object": {
@@ -161,6 +169,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/data-object.md"
     },
     "did": {
@@ -177,6 +186,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/did.md"
     },
     "documentation": {
@@ -191,6 +201,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/documentation.md"
     },
     "godot-veneer": {
@@ -205,6 +216,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/godot-veneer.md"
     },
     "ground-truth": {
@@ -221,6 +233,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/ground-truth.md"
     },
     "helen-alice": {
@@ -240,6 +253,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/helen-alice.md"
     },
     "info-object": {
@@ -256,6 +270,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/info-object.md"
     },
     "lab-harness": {
@@ -270,6 +285,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/lab-harness.md"
     },
     "lean4-kernel": {
@@ -288,6 +304,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/lean4-kernel.md"
     },
     "possibilia": {
@@ -302,6 +319,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/possibilia.md"
     },
     "principal": {
@@ -318,6 +336,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/principal.md"
     },
     "quantale": {
@@ -332,6 +351,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/quantale.md"
     },
     "recorded-conflict": {
@@ -349,6 +369,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/recorded-conflict.md"
     },
     "rina": {
@@ -363,6 +384,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/rina.md"
     },
     "scoped-close": {
@@ -378,6 +400,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/scoped-close.md"
     },
     "sel4": {
@@ -392,6 +415,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/sel4.md"
     },
     "session": {
@@ -407,6 +431,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/session.md"
     },
     "space-time": {
@@ -423,6 +448,7 @@
         "Concrete.Core"
       ],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/space-time.md"
     },
     "wendy-link": {
@@ -438,6 +464,7 @@
       ],
       "lean4_modules": [],
       "example_scene": "helen-alice",
+      "stability": "candidate",
       "path": "docs/concept-notes/wendy-link.md"
     }
   }

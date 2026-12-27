@@ -27,7 +27,7 @@ Add or revise one ConceptNote at a time. Show the sources. Write the file after 
 
 When a ConceptNote is drafted, added, or revised, check it against:
 
-1. The graph: valid id, layer, and prerequisites; no missing note; no cycle; no later-layer prerequisite.
+1. The graph: valid id, layer, prerequisites, and stability; no missing note; no cycle; no later-layer prerequisite; no `core` note depending on a `musing` note.
 2. The other ConceptNotes: if the draft disagrees, the existing note wins until the author chooses to change it. Name the clash.
 3. The sources: label September lab facts, December documentation, the programme site, and later paper apart. If those sources disagree, say so.
 4. Open points: if the sources do not settle a point, say so. Do not invent architecture.

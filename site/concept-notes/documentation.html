@@ -52,9 +52,10 @@
 <h2>Authoring and the coherence pass</h2>
 <p>Add or revise one ConceptNote at a time. Show the sources. Write the file after the author accepts the draft.</p>
 <p>Each ConceptNote keeps one concept, a filename stem that matches the id, the required frontmatter, the spellings fixed by the charter, a Concept Primer, and a Helen and Alice tie-in. A note may depend only on notes in the same or an earlier layer. ConceptNotes do not carry reader personas.</p>
+<p>The optional frontmatter field <code>stability</code> is <code>musing</code>, <code>candidate</code>, or <code>core</code>. An omitted value is treated as <code>candidate</code>, with a warning. A <code>core</code> note must not depend on a <code>musing</code> note.</p>
 <p>When a ConceptNote is drafted, added, or revised, check it in four ways:</p>
 <ol>
-<li><strong>Graph.</strong> The id, layer, and prerequisites must be valid. A prerequisite must exist. The graph must stay acyclic. <code>tools/build_graph.py</code> rejects a missing prerequisite, a cycle, an unknown layer, and a prerequisite in a later layer.</li>
+<li><strong>Graph.</strong> The id, layer, prerequisites, and stability must be valid. A prerequisite must exist. The graph must stay acyclic. <code>tools/build_graph.py</code> rejects a missing prerequisite, a cycle, an unknown layer, a prerequisite in a later layer, an unknown stability value, and a <code>core</code> note that depends on a <code>musing</code> note.</li>
 <li><strong>Other ConceptNotes.</strong> If the draft disagrees with a note already in <code>docs/concept-notes/</code>, the existing ConceptNote wins until the author chooses to change it. Name the clash. Leave the neighbour unchanged until that choice is made.</li>
 <li><strong>Sources.</strong> Label September lab facts, December documentation, the programme site, and later paper apart. If those sources disagree, say so in the note, or name the disagreement for later.</li>
 <li><strong>Open points.</strong> If the sources do not settle a point, say so. Do not invent architecture.</li>

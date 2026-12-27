@@ -38,7 +38,7 @@
       "used_by": [],
       "path": "docs/concept-notes/documentation.md",
       "primer": "This repository documents CONCRETE as a graph of ConceptNotes. Static pages, the project generator, and a reader\u2019s own AI tools all read that same graph. Secret keys stay outside the repository.",
-      "token_count": 848
+      "token_count": 876
     },
     {
       "id": "ground-truth",
@@ -399,7 +399,7 @@
     "content-head": "333ff41166f6e7e4f57f5d034537f9c581b677ac9898bcf3727dbec7ed1ae5e1",
     "data-object": "09f32f065e9f0f84556a6be59430f658968762d2bc1dbfa094706f72e38e9274",
     "did": "712d1e7a6a12196677b171fd644ce34e6e52b310256716696eeab0a4aeabaead",
-    "documentation": "58f6f7598e4bed57cdac2823f4c71be8babad8311ab604d10a1a298b3cfa3b33",
+    "documentation": "594523f579464ce2e732f3d871a14d8b446f7d329137d2396e75a0c49c40ac85",
     "godot-veneer": "29482caf8c04688e1092d7e40305f83d4a77e05724b8d88bd9015a0d64589d86",
     "ground-truth": "8f74f39a6c0dd0eb5409a8c79993229ab086339d8a90c548f0762eaafc0351b2",
     "helen-alice": "6ac17c533642bb13420b00f5c8959b6bfa7783fe7cc24f6de1adf0f7c1e347ee",
