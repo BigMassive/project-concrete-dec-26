@@ -36,6 +36,7 @@ Start with the charter, the running example, and the documentation ConceptNote.
 - [Principal](corpus/concept-notes/principal.md): `principal`
 - [Authority](corpus/concept-notes/authority.md): `authority`
 - [Bootstrap authority](corpus/concept-notes/bootstrap-authority.md): `bootstrap-authority`
+- [Boss-based access control](corpus/concept-notes/bbac-governance.md): `bbac-governance`
 - [Capability](corpus/concept-notes/capability.md): `capability`
 - [CHERI](corpus/concept-notes/cheri.md): `cheri`
 - [Circle of Trust](corpus/concept-notes/circle-of-trust.md): `circle-of-trust`

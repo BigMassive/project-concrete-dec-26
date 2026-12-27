@@ -1,5 +1,5 @@
 {
-  "concept_note_count": 27,
+  "concept_note_count": 28,
   "embedding_model": "gemini-embedding-001",
   "embedding_dimensions": 768,
   "notes": [
@@ -82,6 +82,7 @@
       ],
       "used_by": [
         "content-head",
+        "bbac-governance",
         "wendy-link"
       ],
       "path": "docs/concept-notes/data-object.md",
@@ -111,6 +112,7 @@
       ],
       "used_by": [
         "content-head",
+        "bbac-governance",
         "wendy-link"
       ],
       "path": "docs/concept-notes/info-object.md",
@@ -169,6 +171,7 @@
       ],
       "used_by": [
         "bootstrap-authority",
+        "bbac-governance",
         "capability",
         "lean4-kernel",
         "scoped-close"
@@ -185,11 +188,27 @@
         "authority"
       ],
       "used_by": [
+        "bbac-governance",
         "helen-alice"
       ],
       "path": "docs/concept-notes/bootstrap-authority.md",
       "primer": "The bootstrap authority is a special authority. In essence it comes from the CONCRETE design team. It is given to the first user on the first node of a fresh instance. It authorises anything anywhere. The storyboard name is **any**. The first holder is Helen, in the role of King.",
       "token_count": 226
+    },
+    {
+      "id": "bbac-governance",
+      "title": "Boss-based access control",
+      "layer": "authority",
+      "prerequisites": [
+        "authority",
+        "data-object",
+        "bootstrap-authority",
+        "info-object"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/bbac-governance.md",
+      "primer": "Boss-based access control is the socio-technical rule for raw data. The data is the King\u2019s. Nobody self-authorises. A boss and a user seek the dataset with the least potential information content that can still do the task. The boss gives the final authority. Guards monitor. The grant is logged.",
+      "token_count": 619
     },
     {
       "id": "capability",
@@ -390,6 +409,7 @@
   ],
   "corpus_fingerprint": {
     "authority": "10a9552e4f2cdf9872174eada91da15f5a2673a7386761357dbf658a2f6c4401",
+    "bbac-governance": "5780f8eb1798e5980b15376028d484a6ce4e3de5bed68f9d51e59bb3adeb329d",
     "bootstrap-authority": "1f39454f84f5780aaf429af025b797e4bf9b795d78c320a5299b2d3ce781fab2",
     "capability": "db4291e285bfc84657dcc74f2fc9134cce18d3c8368fd8c97ef7c6a665926922",
     "cheri": "0364c66b25c27c3dc3d89118013560eee31a26894dcacf4fd6b3bed1e30b0497",

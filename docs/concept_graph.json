@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T14:09:03.558895+00:00",
-  "concept_note_count": 27,
+  "generated_at": "2026-12-27T17:20:28.304991+00:00",
+  "concept_note_count": 28,
   "order": [
     "computing-pre-history",
     "concrete",
@@ -15,6 +15,7 @@
     "principal",
     "authority",
     "bootstrap-authority",
+    "bbac-governance",
     "capability",
     "cheri",
     "circle-of-trust",
@@ -47,6 +48,24 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/authority.md"
+    },
+    "bbac-governance": {
+      "id": "bbac-governance",
+      "title": "Boss-based access control",
+      "layer": "authority",
+      "prerequisites": [
+        "authority",
+        "data-object",
+        "bootstrap-authority",
+        "info-object"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/bbac-governance.md"
     },
     "bootstrap-authority": {
       "id": "bootstrap-authority",

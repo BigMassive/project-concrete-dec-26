@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Boss-based access control · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>bbac-governance</code> · <strong>Layer:</strong> authority</p>
+<h1>Boss-based access control</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> Boss-based access control is the socio-technical rule for raw data. The data is the King’s. Nobody self-authorises. A boss and a user seek the dataset with the least potential information content that can still do the task. The boss gives the final authority. Guards monitor. The grant is logged.</p>
+</blockquote>
+<p>BBAC is the briefing and site name for this approach. The letters follow ABAC and RBAC. The idea is different: access is a local risk–reward decision by a boss, in a distributed circle, rather than a central rule set. This note keeps the idea. The short name may stay.</p>
+<h2>Data, not information</h2>
+<p>Most people, most of the time, do not read raw data. They use a tool that turns data into something a person can see or hear. Raw-data access matters when someone is making a tool or doing analysis.</p>
+<p>Data has potential information content. It can be turned into information. Information is something a person can know and act on. Two datasets can concern the same subject and still differ sharply in what they would reveal. Metadata records that risk, points to alternatives, and can point to tools that reduce what a dataset would reveal. Everyone may add to that guidance.</p>
+<p>Giving someone data whose risk is inappropriate is not yet the breach. The breach comes if that person turns it into information and acts. Accessing the data behind a piece of information is a special case. The site says that act should raise a guard alarm.</p>
+<p>Information follows a different rule. Users self-manage need-to-know for information they treat as owned. Classification badges may remain. The live information control is the reader list. September’s info object carries that list as a read tree and a write tree. Data has no such trees. September’s data rule is an authority. A principal-facing data read returns a marker.</p>
+<h2>The boss grant</h2>
+<p>It is not your data. It is the King’s data. In another circle, King may be a CEO or a parent. King is the bootstrap role. Helen is the first holder in the running scene.</p>
+<p>A boss is anyone with authority to act as a boss for that user: a project boss, a hierarchical boss, an operations or C2 boss, or a parent. There can be many bosses. A person may act as their own boss to self-restrict. A boss needs authority to grant. A boss who grants access does not thereby gain that access.</p>
+<p>December wording: the grant is an <strong>authority</strong> from a boss to a user. A <strong>capability</strong> is the seL4 token. Briefing slides and September still often say capability for the grant. That older spelling is a source fact. The programme site says bosses provide tokens to users, and that a tool close to seL4 later translates those tokens into seL4 capabilities. The two words stay apart here. The join comes later.</p>
+<p>The site lists the working principles: the catalogue of data may be known; access decisions are made by bosses; there are no other embedded access rules for this data path; users choose the minimum potential information content for the task; users self-impose the most restrictive conditions, including delaying first access; requests and responses are logged; bosses judge the risk–reward balance. Bosses and users are deciding in a changing world. What is inappropriate today may be appropriate tomorrow.</p>
+<h2>Guards, trust, and circle size</h2>
+<p>Requests and access logs are watched. Counter-intelligence, or the equivalent guard in another circle, monitors for inappropriate grants and can step in, including with organisational sanction. Guards also nudge the other way: taking too little risk is a failure too. Guard tooling is closer to fraud detection than to a fixed allow-list.</p>
+<p>Trust in this process limits how large a circle can be. Briefing slides say circles should be as large as that trust allows. September’s lab rule is tighter: one IOTA instance, one circle. Sharing across circles can still be done by boss grants. The main loss named on the slides is search and discovery in the other circle.</p>
+<p>The site treats data ownership as a poor fit. People can hold responsibility for data without owning it. Honouring metadata cautions is part of that responsibility.</p>
+<h2>What September built, and what it deferred</h2>
+<p>September ADR 0005 minted a bootstrap grant to the first user on the first node, and deferred full BBAC, guards, and revocation graphs. The lab therefore shows a real fail-closed check, not the full socio-technical process. D1–D5 and workspaces are data. Discovery and running a workspace are gated by the grant. A GraphEdit lock is not the access control.</p>
+<p>Later paper consulted for this corpus does not discuss this approach. It covers other foundations.</p>
+<h2>Open points</h2>
+<p>The sources do not settle the guard hierarchy, the log format, the metadata schema, a numeric measure of potential information content, or how “all data is available” sits with September’s marker read. The charter still says an authority is what one user gives to another. This note follows the present wording: from a boss to a user. This note does not invent the missing mechanisms.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>Helen founds the circle as King and holds <strong>any</strong>. When she admits Alice, D1 and D3 change. Those writes are data mutates. Alice’s later discovery uses D5. None of those objects is Alice’s authored information. Alice may author an information object and manage its need-to-know. She may not treat a data name as a readable document. If Alice runs W1, a boss grant has been skipped. OTP fails closed. Godot shows that denial.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/authority.html"><span class="note-slip-title">Authority</span><span class="note-slip-meta"><code>authority</code> · Authority</span></a></li>
+<li><a class="note-slip" href="../concept-notes/data-object.html"><span class="note-slip-title">Data</span><span class="note-slip-meta"><code>data-object</code> · Objects</span></a></li>
+<li><a class="note-slip" href="../concept-notes/bootstrap-authority.html"><span class="note-slip-title">Bootstrap authority</span><span class="note-slip-meta"><code>bootstrap-authority</code> · Authority</span></a></li>
+<li><a class="note-slip" href="../concept-notes/info-object.html"><span class="note-slip-title">Info object</span><span class="note-slip-meta"><code>info-object</code> · Objects</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Boss-based access control</p>
+<p class="note-slip-meta"><code>bbac-governance</code> · Authority</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>
