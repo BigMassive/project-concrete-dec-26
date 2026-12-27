@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T17:20:28.304991+00:00",
-  "concept_note_count": 28,
+  "generated_at": "2026-12-27T18:56:58.450272+00:00",
+  "concept_note_count": 29,
   "order": [
     "computing-pre-history",
     "concrete",
@@ -12,6 +12,7 @@
     "info-object",
     "content-head",
     "lab-harness",
+    "maths",
     "principal",
     "authority",
     "bootstrap-authority",
@@ -325,6 +326,21 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/lean4-kernel.md"
+    },
+    "maths": {
+      "id": "maths",
+      "title": "Maths",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "core",
+      "path": "docs/concept-notes/maths.md"
     },
     "possibilia": {
       "id": "possibilia",

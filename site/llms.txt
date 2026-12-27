@@ -33,6 +33,7 @@ Start with the charter, the running example, and the documentation ConceptNote.
 - [Info object](corpus/concept-notes/info-object.md): `info-object`
 - [ContentHead](corpus/concept-notes/content-head.md): `content-head`
 - [Lab harness](corpus/concept-notes/lab-harness.md): `lab-harness`
+- [Maths](corpus/concept-notes/maths.md): `maths`
 - [Principal](corpus/concept-notes/principal.md): `principal`
 - [Authority](corpus/concept-notes/authority.md): `authority`
 - [Bootstrap authority](corpus/concept-notes/bootstrap-authority.md): `bootstrap-authority`

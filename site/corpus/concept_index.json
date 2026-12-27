@@ -1,5 +1,5 @@
 {
-  "concept_note_count": 28,
+  "concept_note_count": 29,
   "embedding_model": "gemini-embedding-001",
   "embedding_dimensions": 768,
   "notes": [
@@ -21,6 +21,7 @@
       "used_by": [
         "documentation",
         "ground-truth",
+        "maths",
         "principal",
         "space-time"
       ],
@@ -145,6 +146,18 @@
       "path": "docs/concept-notes/lab-harness.md",
       "primer": "The lab harness is the disposable Docker Compose topology that gives a prototype private IPFS and a local IOTA network. It is not the product node architecture. If a briefing mentions the harness, it must say so.",
       "token_count": 201
+    },
+    {
+      "id": "maths",
+      "title": "Maths",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/maths.md",
+      "primer": "CONCRETE needs the strongest possible foundation.  Maths is probably the most foundational element of CONCRETE.  We need to be able to prove properties of systems, and to be completely clear in our calculations. CONCRETE needs shared mathematical standards so a calculation, a comparison, and a recorded uncertainty do not depend on which node ran them. Finite machines cannot hold every real number. The standard is the agreed way to be precise, and the agreed way to be approximate.",
+      "token_count": 229
     },
     {
       "id": "principal",
@@ -426,6 +439,7 @@
     "info-object": "86e01eef6f324b005dbbde73e9612169a2be7d44aa0466c1e5cdac1a246ae29a",
     "lab-harness": "857ce05e2a8722a95025cfad8d403a46d289f5b4cea51961d811305d04024b9e",
     "lean4-kernel": "37f97a24f93a4c530556ce743aefbb9d1cc351ce0f7d2ff6d0e55c7987c5ab0e",
+    "maths": "f75d47ab7c6f96929692173cc06d964ed64fe55da8264f533054770536296d48",
     "possibilia": "56812dc77aa26c5564f9e3989da7e9aff53f0906bea39aa96b8fc51f7ee91338",
     "principal": "94ece1a5fb54b3b3c6d7b162f3741d835eff4f00eb5dcbc17ad0e096af807a1d",
     "quantale": "10675b9ab2d632c257decb256993e1b81ebc88e2125eeb5ba5899a7bc8146f7c",
