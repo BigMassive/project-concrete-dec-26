@@ -50,5 +50,6 @@ Start with the charter, the running example, and the documentation ConceptNote.
 - [Scoped close](corpus/concept-notes/scoped-close.md): `scoped-close`
 - [Recorded conflict](corpus/concept-notes/recorded-conflict.md): `recorded-conflict`
 - [Session](corpus/concept-notes/session.md): `session`
+- [Uncertainty](corpus/concept-notes/uncertainty.md): `uncertainty`
 - [Wendy-link](corpus/concept-notes/wendy-link.md): `wendy-link`
 - [Helen and Alice](corpus/concept-notes/helen-alice.md): `helen-alice`

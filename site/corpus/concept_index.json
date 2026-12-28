@@ -1,5 +1,5 @@
 {
-  "concept_note_count": 29,
+  "concept_note_count": 30,
   "embedding_model": "gemini-embedding-001",
   "embedding_dimensions": 768,
   "notes": [
@@ -154,7 +154,9 @@
       "prerequisites": [
         "concrete"
       ],
-      "used_by": [],
+      "used_by": [
+        "uncertainty"
+      ],
       "path": "docs/concept-notes/maths.md",
       "primer": "CONCRETE needs the strongest possible foundation.  Maths is probably the most foundational element of CONCRETE.  We need to be able to prove properties of systems, and to be completely clear in our calculations. CONCRETE needs shared mathematical standards so a calculation, a comparison, and a recorded uncertainty do not depend on which node ran them. Finite machines cannot hold every real number. The standard is the agreed way to be precise, and the agreed way to be approximate.",
       "token_count": 229
@@ -390,6 +392,18 @@
       "token_count": 123
     },
     {
+      "id": "uncertainty",
+      "title": "Uncertainty",
+      "layer": "programme",
+      "prerequisites": [
+        "maths"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/uncertainty.md",
+      "primer": "No measurement nor model of the world is exact.  To suggest otherwise is foolish.  Uncertainty is everywhere, yet current computer systems often give the illusion of exactness.  Uncertainty needs to become a first class citizen.",
+      "token_count": 283
+    },
+    {
       "id": "wendy-link",
       "title": "Wendy-link",
       "layer": "objects",
@@ -449,6 +463,7 @@
     "sel4": "8bdedfd5de75dc70959e3c53482d2bba9ce724c07fad9dd745c0dcccf0fb62dc",
     "session": "593653efcfc07488a77bd44442aa9db36be09634a546acad5639dfec1dc5e0ef",
     "space-time": "9adb45a502c99eec8f2edfbd2b130209109e4d77d724380d97734a6a1f727498",
+    "uncertainty": "ffbf7caea9601d05f8736e6e04b5363085d38b6d17da87e58803c1e4a7afdee1",
     "wendy-link": "60c551f939012665f45a0007cd292274d6b77e83f1d28375dd986e6cc6633ce7"
   }
 }

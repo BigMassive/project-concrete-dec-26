@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Uncertainty · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>uncertainty</code> · <strong>Layer:</strong> programme</p>
+<h1>Uncertainty</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong>  No measurement nor model of the world is exact.  To suggest otherwise is foolish.  Uncertainty is everywhere, yet current computer systems often give the illusion of exactness.  Uncertainty needs to become a first class citizen.</p>
+</blockquote>
+<p>All models are wrong but some are useful - George Box</p>
+<p>Doubt is not a pleasant condition but certainty is absurd - Voltaire</p>
+<p>Uncertainty is a fundamental reality in CONCRETE.  It underpins the concepts of risk and open / closed world assumptions in models and software.</p>
+<p>There are many different approaches to recording and calculating uncertainties - many of these will be incompatible with eachother.  Left unchecked, this does, and would cause stovepipes that would prevent interoperability.  CONCRETE therefore needs to provide an abstract common mathematical framework for uncertainty (see quantales).  This approach is itself based on foundational mathematics.</p>
+<p>Uncertainty also has important implications for our ontological models of the world.  There is a link here with the concept of possibilia (different possible worlds that fit our data).</p>
+<p>This tells us that at a practical level there will be a strong bond between data and associated measures of uncertainty (more data).</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>In this example, Helen gives Alice authorities to do things within their CONCRETE system.  A CONCRETE system will (see associated notes) have an approach to &#x27;identity&#x27;.  This identity system can never be 100% sure of any user&#x27;s identity (Alice might give her PIN to somebody else).  Authorities therefore include uncertainty metrics (how sure does Helen want the system to be about Alice&#x27;s identity before it can be used).  If the identity system has already identified Alice with a camera (for instance) and the certainty of that already meets the necessary criteria to use an authority, then there should be no reason for Alice to conduct a separate login task.</p>
+<h2>Tie-in to North Sea Drift</h2>
+<p>One of the main purposes of the North Sea Drift example is to demonstrate the role of uncertainty when dynamically fusing data from different groups.  After the canisters go overboard, Alpha, Beta, Gamma, and Delta hold incomplete radar sweeps, buoy telemetry, weather ensembles, and positioning fixes. A buoy stamp carries a ±50 ms drift bound. Gamma’s clock is given as ±2 ns. If any party dropped those bounds, the fused track would look sharper than the hardware and the sensors allow. Gamma may still help by sharing a wider position bound that keeps the true fix inside it, without exposing classified resolution.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/maths.html"><span class="note-slip-title">Maths</span><span class="note-slip-meta"><code>maths</code> · Programme</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Uncertainty</p>
+<p class="note-slip-meta"><code>uncertainty</code> · Programme</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

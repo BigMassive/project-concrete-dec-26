@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T18:56:58.450272+00:00",
-  "concept_note_count": 29,
+  "generated_at": "2026-12-28T10:53:06.788688+00:00",
+  "concept_note_count": 30,
   "order": [
     "computing-pre-history",
     "concrete",
@@ -29,6 +29,7 @@
     "scoped-close",
     "recorded-conflict",
     "session",
+    "uncertainty",
     "wendy-link",
     "helen-alice"
   ],
@@ -485,6 +486,21 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/space-time.md"
+    },
+    "uncertainty": {
+      "id": "uncertainty",
+      "title": "Uncertainty",
+      "layer": "programme",
+      "prerequisites": [
+        "maths"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/uncertainty.md"
     },
     "wendy-link": {
       "id": "wendy-link",
