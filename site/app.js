@@ -19,7 +19,7 @@ const EXAMPLE_PROMPTS = [
   "Explain ContentHead, and say what Alice's first authoring does to the head.",
   "Alice tries to run W1 and is refused. What should the console show?",
   "Compare data and information. Include who may read each kind.",
-  "How does this documentation work, and how should I use it later to remind myself?",
+  "How does this documentation work, and how should I use it to remind myself?",
 ];
 
 const selectedTopics = new Set();

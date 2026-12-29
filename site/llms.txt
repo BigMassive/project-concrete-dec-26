@@ -8,7 +8,7 @@ Start with the charter, the running example, and the documentation ConceptNote.
 
 - [Architecture charter](corpus/ARCHITECTURE_CHARTER.md): Canonical words and layers
 - [Running example](corpus/RUNNING_EXAMPLE.md): Helen and Alice
-- [Documentation](corpus/concept-notes/documentation.md): How this corpus works, including later reminders and secret keys
+- [Documentation](corpus/concept-notes/documentation.md): How this corpus works, including reminders and secret keys
 - [Concept graph](corpus/concept_graph.json): ConceptNote ids, layers, and prerequisites
 - [Concept index](corpus/concept_index.json): Retrieval index for ConceptNote titles, layers, and neighbourhoods
 
@@ -19,7 +19,7 @@ Start with the charter, the running example, and the documentation ConceptNote.
 - [authority](corpus/overviews/authority.md)
 - [scene](corpus/overviews/scene.md)
 - [conceptual](corpus/overviews/conceptual.md)
-- [later-paper](corpus/overviews/later-paper.md)
+- [node-track](corpus/overviews/node-track.md)
 
 ## ConceptNotes
 

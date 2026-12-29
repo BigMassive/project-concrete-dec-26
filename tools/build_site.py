@@ -28,7 +28,7 @@ LAYER_TITLES = {
     "authority": "Authority",
     "conceptual": "Conceptual working names",
     "scene": "Veneer and scene",
-    "later": "Later paper",
+    "node-track": "Node isolation, networking, and formal track",
 }
 
 OVERVIEW_ORDER = (
@@ -37,7 +37,7 @@ OVERVIEW_ORDER = (
     "authority",
     "scene",
     "conceptual",
-    "later-paper",
+    "node-track",
 )
 
 # Old public ids keep a short pointer after a rename.
@@ -374,7 +374,7 @@ def build_llms(graph: dict) -> str:
         "",
         "- [Architecture charter](corpus/ARCHITECTURE_CHARTER.md): Canonical words and layers",
         "- [Running example](corpus/RUNNING_EXAMPLE.md): Helen and Alice",
-        "- [Documentation](corpus/concept-notes/documentation.md): How this corpus works, including later reminders and secret keys",
+        "- [Documentation](corpus/concept-notes/documentation.md): How this corpus works, including reminders and secret keys",
         "- [Concept graph](corpus/concept_graph.json): ConceptNote ids, layers, and prerequisites",
         "- [Concept index](corpus/concept_index.json): Retrieval index for ConceptNote titles, layers, and neighbourhoods",
         "",
@@ -457,6 +457,12 @@ def main() -> int:
             encoding="utf-8",
         )
 
+    live_overviews = set(OVERVIEW_ORDER)
+    overviews_html = SITE / "overviews"
+    if overviews_html.is_dir():
+        for path in overviews_html.glob("*.html"):
+            if path.stem not in live_overviews:
+                path.unlink()
     for name in OVERVIEW_ORDER:
         source = OVERVIEWS_DIR / f"{name}.md"
         body = markdown_to_html(source.read_text(encoding="utf-8"))
@@ -474,7 +480,7 @@ def main() -> int:
         "",
         "- [Architecture charter](ARCHITECTURE_CHARTER.md): Canonical words and layers",
         "- [Running example](RUNNING_EXAMPLE.md): Helen and Alice",
-        "- [Documentation](docs/concept-notes/documentation.md): How this corpus works, including later reminders and secret keys",
+        "- [Documentation](docs/concept-notes/documentation.md): How this corpus works, including reminders and secret keys",
         "- [Concept graph](docs/concept_graph.json): ConceptNote ids, layers, and prerequisites",
         "- [Concept index](docs/concept_index.json): Retrieval index for ConceptNote titles, layers, and neighbourhoods",
         "",

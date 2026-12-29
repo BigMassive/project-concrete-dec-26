@@ -13,7 +13,7 @@ stability: candidate
 
 > **Concept Primer.** A principal may act under more than one pseudonym. A boss grants authority to a chosen pseudonym. That split stops a person combining grants from different bosses into a power none of those bosses meant to give.
 
-The programme site names this as the confused-deputy defence. Briefing slides: bosses give tasks to specific user pseudonyms; a person may have many. September vocabulary: the master seed derives keypairs by index; index 0 is the main identity; later indexes are the lab path for further keys. Product custody remains later paper.
+The programme site names this as the confused-deputy defence. Briefing slides: bosses give tasks to specific user pseudonyms; a person may have many. September vocabulary: the master seed derives keypairs by index; index 0 is the main identity; later indexes are the lab path for further keys. Product custody belongs with the rest of the identity story.
 
 A username is an alias. A pseudonym is a further acting identity. The sources do not yet settle how a pseudonym is named on a circle, or how discovery shows it. This note does not invent that encoding.
 

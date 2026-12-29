@@ -1,7 +1,7 @@
 ---
 id: session
 title: Session
-layer: later
+layer: node-track
 prerequisites: [principal, scoped-close]
 conformance_tiers: [slice]
 lean4_modules: []

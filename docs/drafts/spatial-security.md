@@ -1,7 +1,7 @@
 ---
 id: spatial-security
 title: Spatial security
-layer: later
+layer: node-track
 prerequisites: [node, circle-of-trust, distributed-identity]
 conformance_tiers: [paper]
 lean4_modules: []

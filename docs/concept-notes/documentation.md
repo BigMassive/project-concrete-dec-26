@@ -45,15 +45,15 @@ Working names such as Quantale may change. The concept stays. The id changes onl
 
 Add or revise one ConceptNote at a time. Show the sources. Write the file after the author accepts the draft.
 
-Each ConceptNote keeps one concept, a filename stem that matches the id, the required frontmatter, the spellings fixed by the charter, a Concept Primer, and a Helen and Alice tie-in. A note may depend only on notes in the same or an earlier layer. ConceptNotes do not carry reader personas.
+Each ConceptNote keeps one concept, a filename stem that matches the id, the required frontmatter, the spellings fixed by the charter, a Concept Primer, and a Helen and Alice tie-in. A note may depend only on notes in the same layer or a layer listed before it. ConceptNotes do not carry reader personas.
 
 The optional frontmatter field `stability` is `musing`, `candidate`, or `core`. An omitted value is treated as `candidate`, with a warning. A `core` note must not depend on a `musing` note.
 
 When a ConceptNote is drafted, added, or revised, check it in four ways:
 
-1. **Graph.** The id, layer, prerequisites, and stability must be valid. A prerequisite must exist. The graph must stay acyclic. `tools/build_graph.py` rejects a missing prerequisite, a cycle, an unknown layer, a prerequisite in a later layer, an unknown stability value, and a `core` note that depends on a `musing` note.
+1. **Graph.** The id, layer, prerequisites, and stability must be valid. A prerequisite must exist. The graph must stay acyclic. `tools/build_graph.py` rejects a missing prerequisite, a cycle, an unknown layer, a prerequisite from a layer listed after it, an unknown stability value, and a `core` note that depends on a `musing` note.
 2. **Other ConceptNotes.** If the draft disagrees with a note already in `docs/concept-notes/`, the existing ConceptNote wins until the author chooses to change it. Name the clash. Leave the neighbour unchanged until that choice is made.
-3. **Sources.** Label September lab facts, December documentation, the programme site, and later paper apart. If those sources disagree, say so in the note, or name the disagreement for later.
+3. **Sources.** Label September lab facts, December documentation, the programme site, and the consulted papers apart. If those sources disagree, say so in the note, or name the disagreement. This prototype works on the whole foundation together.
 4. **Open points.** If the sources do not settle a point, say so. Do not invent architecture.
 
 After the file is written, run `python3 tools/retrieve.py --paths` with an ordinary question that should find the note. Check that the walk brings the right neighbours. The next retrieve or generator run refreshes the graph, retrieval index, embeddings, and site.
@@ -68,7 +68,7 @@ Use a diagram when it explains a ConceptNote better than prose alone. Prefer the
 
 Keep image files in `docs/images/`. Place an image on its own line as an exclamation mark, then the description in square brackets, then the path in round brackets, for example `images/name.svg` under `docs/`. The description becomes the caption and the alt text. Every figure needs a sentence or two of prose beside it saying what it shows, because the generator and some readers see only the text. Do not put a claim only in a figure.
 
-## How to use this later
+## How to use this corpus
 
 When you return to this project and need to remember how it works:
 
@@ -96,4 +96,4 @@ The website has no logins. Readers never paste a key. Rotate a leaked key in Goo
 
 ## Tie-in to Helen and Alice
 
-The scene stays in the ConceptNotes. A later reminder can start from Helen founding the circle and Alice authoring an object, then walk to ContentHead, authority, and the documentation ConceptNote if the question is about the corpus itself.
+The scene stays in the ConceptNotes. A reminder can start from Helen founding the circle and Alice authoring an object, then walk to ContentHead, authority, and the documentation ConceptNote if the question is about the corpus itself.

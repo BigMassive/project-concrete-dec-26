@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:53:06.788688+00:00",
+  "generated_at": "2026-12-29T07:25:24.593008+00:00",
   "concept_note_count": 30,
   "order": [
     "computing-pre-history",
@@ -104,7 +104,7 @@
     "cheri": {
       "id": "cheri",
       "title": "CHERI",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "capability"
       ],
@@ -312,7 +312,7 @@
     "lean4-kernel": {
       "id": "lean4-kernel",
       "title": "Lean 4 kernel track",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "did",
         "authority",
@@ -411,7 +411,7 @@
     "rina": {
       "id": "rina",
       "title": "RINA",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "circle-of-trust"
       ],
@@ -442,7 +442,7 @@
     "sel4": {
       "id": "sel4",
       "title": "seL4",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "cheri"
       ],
@@ -457,7 +457,7 @@
     "session": {
       "id": "session",
       "title": "Session",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "principal",
         "scoped-close"

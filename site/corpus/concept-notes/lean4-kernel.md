@@ -1,7 +1,7 @@
 ---
 id: lean4-kernel
 title: Lean 4 kernel track
-layer: later
+layer: node-track
 prerequisites: [did, authority, content-head]
 conformance_tiers: [stub]
 lean4_modules: [Concrete.Core]

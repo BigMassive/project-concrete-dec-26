@@ -129,8 +129,9 @@ LAYER_ALIASES = {
     "authority": "authority",
     "conceptual": "conceptual",
     "scene": "scene",
-    "later": "later",
-    "paper": "later",
+    "node-track": "node-track",
+    "later": "node-track",
+    "paper": "node-track",
 }
 
 OVERVIEW_LAYERS = {
@@ -139,7 +140,8 @@ OVERVIEW_LAYERS = {
     "authority": ("authority",),
     "scene": ("scene",),
     "conceptual": ("conceptual",),
-    "later-paper": ("later",),
+    "node-track": ("node-track",),
+    "later-paper": ("node-track",),
 }
 
 _PHRASE_RE: dict[str, re.Pattern[str]] = {}

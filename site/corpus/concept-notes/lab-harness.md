@@ -18,7 +18,7 @@ The harness may use a privileged lab supervisor for god-view: powered, boot stag
 
 Required tools stay open source. Godot runs on the host. Stock IPFS and stock IOTA are stand-ins. Treating them as the final CONCRETE fabric is out of scope.
 
-December’s documentation site is not the lab harness. It briefs readers. It does not publish Identity packages or wipe `lab/data/`. September remains the tree that runs the lab until a later decision moves that work.
+December’s documentation site is not the lab harness. It briefs readers. It does not publish Identity packages or wipe `lab/data/`. September remains the tree that runs the lab.
 
 ## Tie-in to Helen and Alice
 

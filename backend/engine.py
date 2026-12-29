@@ -208,7 +208,7 @@ def documentation_prompt(
     depth_rule = {
         "brief": "Write a short documentation piece: answer first, then only the ideas the reader needs.",
         "deep": "Write a full documentation piece with explanation, scene, and implications.",
-        "spec": "Write a specification-flavoured piece: duties, names, prerequisites, and what is still paper.",
+        "spec": "Write a specification-flavoured piece: duties, names, prerequisites, and documented mechanisms.",
     }[request["depth"]]
     return "\n\n".join(
         [

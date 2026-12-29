@@ -29,7 +29,7 @@ When a ConceptNote is drafted, added, or revised, check it against:
 
 1. The graph: valid id, layer, prerequisites, and stability; no missing note; no cycle; no later-layer prerequisite; no `core` note depending on a `musing` note.
 2. The other ConceptNotes: if the draft disagrees, the existing note wins until the author chooses to change it. Name the clash.
-3. The sources: label September lab facts, December documentation, the programme site, and later paper apart. If those sources disagree, say so.
+3. The sources: label September lab facts, December documentation, the programme site, and the consulted papers apart. If those sources disagree, say so. This prototype works on the whole foundation together.
 4. Open points: if the sources do not settle a point, say so. Do not invent architecture.
 
 After the file is written, run `python3 tools/retrieve.py --paths` with an ordinary question that should find the note, and check that the walk brings the right neighbours.

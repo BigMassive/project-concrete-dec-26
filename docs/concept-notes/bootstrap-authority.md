@@ -18,7 +18,7 @@ September called this grant the bootstrap capability, and ADR 0005 recorded the 
 
 King is the role. Helen is the human name of the first holder. She can run W1 because she holds **any**, not because W1 is unlocked. After Alice is admitted, Alice does not inherit **any**. Further grants are ordinary authorities.
 
-ADR 0005 left a meaning URI off this grant. The ontological account of the grant is later. December documents the operational rule: first user, first node, do-anything, fail closed for everyone else.
+ADR 0005 left a meaning URI off this grant. December documents the operational rule: first user, first node, do-anything, fail closed for everyone else. The ontological account of the grant sits with the rest of the authority story.
 
 Zeroise clears this box and may offer King-making again. When Identity is configured, King-making still fails while the chain root holds a G. A blank circle is a new instance.
 

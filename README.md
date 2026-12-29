@@ -4,7 +4,7 @@ Documentation test for the next **CONCRETE** round. `sep_26_concrete` stays a se
 
 The corpus is a graph of ConceptNotes. Static pages publish those ConceptNotes and a few overviews. A reader can ask the generator a question about this project, or copy a prompt and take a wider question to their own AI tool. Lean, SMT, and a node runtime sit beside the docs so the software track can grow without moving the graph.
 
-Canonical terms and the running scene are in [ARCHITECTURE_CHARTER.md](ARCHITECTURE_CHARTER.md) and [RUNNING_EXAMPLE.md](RUNNING_EXAMPLE.md). How the documentation itself works, including later reminders and secret keys, is in [docs/concept-notes/documentation.md](docs/concept-notes/documentation.md).
+Canonical terms and the running scene are in [ARCHITECTURE_CHARTER.md](ARCHITECTURE_CHARTER.md) and [RUNNING_EXAMPLE.md](RUNNING_EXAMPLE.md). How the documentation itself works, including reminders and secret keys, is in [docs/concept-notes/documentation.md](docs/concept-notes/documentation.md). This prototype works on the whole foundation together.
 
 ## Layout
 
@@ -107,6 +107,6 @@ python3 tools/build_site.py
 python3 tools/check_secrets.py
 ```
 
-The builder fails if a prerequisite id is missing, if the ConceptNote graph contains a cycle, if a layer is unknown, or if a note depends on a later layer.
+The builder fails if a prerequisite id is missing, if the ConceptNote graph contains a cycle, if a layer is unknown, or if a note depends on a layer listed after it.
 
 `python3 tools/build_index.py --embeddings` rebuilds embeddings only for ConceptNotes whose text changed. Use `--force-embeddings` to rebuild every vector. A first full pass can run as long as the corpus needs. After a ConceptNote is added or edited, the next `tools/retrieve.py` or generator run refreshes the graph, index, embeddings, and site.

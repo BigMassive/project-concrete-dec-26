@@ -11,9 +11,9 @@ stability: candidate
 
 # Node
 
-> **Concept Primer.** A node is one computing participant. CONCRETE defines what it means to be a node. The September lab runtime is Elixir/OTP. The product isolation story remains CHERI, seL4, and a PQC TPM, still paper here.
+> **Concept Primer.** A node is one computing participant. CONCRETE defines what it means to be a node. The September lab runtime is Elixir/OTP. The product isolation story remains CHERI, seL4, and a PQC TPM, documented with the rest of the node story.
 
-The charter and September vocabulary agree on that split. Briefing slides say everything digital is a node in a decentralised mesh, and that CONCRETE defines the essence of being a node, including policies and services. Later paper starts from the same physical fact: a mathematical rule is only as trustworthy as the machine that runs it.
+The charter and September vocabulary agree on that split. Briefing slides say everything digital is a node in a decentralised mesh, and that CONCRETE defines the essence of being a node, including policies and services. The consulted papers start from the same physical fact: a mathematical rule is only as trustworthy as the machine that runs it.
 
 A node holds what is the box rather than the circle: vault, power, boot stage, endorsement key, and who is logged in. Circle facts live on Identity and IPFS. Godot draws the node. It does not become the node.
 

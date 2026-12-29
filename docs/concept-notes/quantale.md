@@ -16,7 +16,7 @@ CONCRETE needs a public rule for putting two honest records together. Hidden rul
 
 September already has pieces of this instinct: authority coverage, citation of a commit, and fail-closed mutates. The Quantale ConceptNote is the December place to say that combination itself must be lawful, not only the individual checks.
 
-A fusion function that depends on arrival order is a defect. The algebra can later sit in Lean. The primer sentence is enough for a first pass; the working name Quantale can come after that.
+A fusion function that depends on arrival order is a defect. The algebra can sit in Lean. The primer sentence is enough for a first pass; the working name Quantale can come after that.
 
 ## Tie-in to Helen and Alice
 

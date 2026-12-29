@@ -29,11 +29,11 @@
 <p class="meta-line"><strong>Id:</strong> <code>authority</code> · <strong>Layer:</strong> authority</p>
 <h1>Authority</h1>
 <blockquote>
-<p><strong>Concept Primer.</strong> An authority is what one user gives to another user. It is held as data or information, granted for a specific action or resource, and later translated into capabilities. Access is checked against the authority. A GraphEdit lock flag is not the access control. Nothing on the critical path proceeds without a covering authority.</p>
+<p><strong>Concept Primer.</strong> An authority is what one user gives to another user. It is held as data or information, granted for a specific action or resource, and translated into capabilities. Access is checked against the authority. A GraphEdit lock flag is not the access control. Nothing on the critical path proceeds without a covering authority.</p>
 </blockquote>
 <p>The meaning of an authority is an ontological reference: a set of information and data objects, each a citation of the commit current when the reference was written. A later reference may name a different set. An earlier one keeps the set it named. An authority may include identity thresholds. The holder may self-restrict.</p>
-<p>September’s vocabulary and lab called this grant a capability. That spelling stays a September lab fact. December keeps <strong>capability</strong> for the seL4 token, and uses <strong>authority</strong> for the grant a user gives. The programme site already says that a tool close to seL4 translates tokens into seL4 capabilities. The translation mechanism is later paper.</p>
-<p>September’s OTP record still carries holder pubkey, verb, resource, and optional workspace pointer on some paths. The later account treats the authority as an object the walk can reach. Either way, the check is on the node, fail closed. A workspace layout that looks unlocked does not mint verbs. Editing a graph in a way that would widen an authority is denied server-side.</p>
+<p>September’s vocabulary and lab called this grant a capability. That spelling stays a September lab fact. December keeps <strong>capability</strong> for the seL4 token, and uses <strong>authority</strong> for the grant a user gives. The programme site already says that a tool close to seL4 translates tokens into seL4 capabilities. The translation belongs with the rest of the access story.</p>
+<p>September’s OTP record still carries holder pubkey, verb, resource, and optional workspace pointer on some paths. The object account treats the authority as an object the walk can reach. Either way, the check is on the node, fail closed. A workspace layout that looks unlocked does not mint verbs. Editing a graph in a way that would widen an authority is denied server-side.</p>
 <p>Most user authorities in the Helen and Alice beat point at a workspace CID. Running that workspace is covered by the authority. Discovery is gated in the same spirit. An authority is not an IOTA ControllerCap. The lab wallet that signs Identity updates is not the user’s authority.</p>
 <p>The useful questions are which principal holds which verb on which resource. The picture and the authority record stay apart. The check sits on the mutate path, not in the veneer.</p>
 <h2>Tie-in to Helen and Alice</h2>
@@ -60,7 +60,7 @@
 <li><a class="note-slip" href="../concept-notes/bootstrap-authority.html"><span class="note-slip-title">Bootstrap authority</span><span class="note-slip-meta"><code>bootstrap-authority</code> · Authority</span></a></li>
 <li><a class="note-slip" href="../concept-notes/bbac-governance.html"><span class="note-slip-title">Boss-based access control</span><span class="note-slip-meta"><code>bbac-governance</code> · Authority</span></a></li>
 <li><a class="note-slip" href="../concept-notes/capability.html"><span class="note-slip-title">Capability</span><span class="note-slip-meta"><code>capability</code> · Authority</span></a></li>
-<li><a class="note-slip" href="../concept-notes/lean4-kernel.html"><span class="note-slip-title">Lean 4 kernel track</span><span class="note-slip-meta"><code>lean4-kernel</code> · Later paper</span></a></li>
+<li><a class="note-slip" href="../concept-notes/lean4-kernel.html"><span class="note-slip-title">Lean 4 kernel track</span><span class="note-slip-meta"><code>lean4-kernel</code> · Node isolation, networking, and formal track</span></a></li>
 <li><a class="note-slip" href="../concept-notes/scoped-close.html"><span class="note-slip-title">Scoped close</span><span class="note-slip-meta"><code>scoped-close</code> · Conceptual working names</span></a></li>
 </ul>
 </div>

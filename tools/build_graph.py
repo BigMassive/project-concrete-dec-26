@@ -34,7 +34,7 @@ LAYER_ORDER = {
     "authority": 4,
     "conceptual": 5,
     "scene": 6,
-    "later": 7,
+    "node-track": 7,
 }
 
 STABILITY_LEVELS = ("musing", "candidate", "core")
@@ -169,7 +169,7 @@ def build_graph() -> dict:
                 raise ValueError(f"{pred}: unknown layer {pred_layer!r}")
             if LAYER_ORDER[pred_layer] > LAYER_ORDER[layer]:
                 raise ValueError(
-                    f"{note['id']}: prerequisite {pred!r} is in later layer {pred_layer!r}"
+                    f"{note['id']}: prerequisite {pred!r} is in a layer listed after {layer!r}"
                 )
             if note["stability"] == "core" and notes[pred]["stability"] == "musing":
                 raise ValueError(

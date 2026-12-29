@@ -1,7 +1,7 @@
 ---
 id: spacetime-sync
 title: Spacetime synchronisation
-layer: later
+layer: node-track
 prerequisites: [space-time, node]
 conformance_tiers: [paper]
 lean4_modules: []
@@ -13,12 +13,12 @@ stability: candidate
 
 > **Concept Primer.** Clocks are part of the foundation. A timestamp without a drift bound is incomplete. Position and time mix. Disconnect is a normal open interval. Shared time lets nodes compare claims about the same piece of the world.
 
-The programme site: clocks orchestrate chips, stamp events, and matter for security; distributed fusion needs synchronised clocks; relativistic effects appear once clocks are accurate enough. September’s programme map: an accurate on-node clock is paper; clock sync is first-class and later. Briefing slides: do not forget the clocks. Later paper develops optical clocks, holdover, and position-time fusion in much more detail. This note takes the foundational idea and leaves the testbed, procurement, and device roadmap in that paper.
+The programme site: clocks orchestrate chips, stamp events, and matter for security; distributed fusion needs synchronised clocks; relativistic effects appear once clocks are accurate enough. September’s programme map: an accurate on-node clock is paper; clock sync is first-class. Briefing slides: do not forget the clocks. The consulted papers develop optical clocks, holdover, and position-time fusion in much more detail. This note takes the foundational idea and leaves the testbed, procurement, and device roadmap in that paper.
 
 September also keeps god-view distinct from node belief for position. A node’s estimate is not automatically the world’s fact.
 
-The sources do not settle the CONCRETE clock standard, the national time tie, or the lab stand-in. The first lab path remains ordinary machine time on TCP/IP, labelled as lab.
+The sources do not settle the CONCRETE clock standard, the national time tie, or the lab stand-in. The lab path uses ordinary machine time on TCP/IP, labelled as lab.
 
 ## Tie-in to Helen and Alice
 
-Helen’s genesis and Alice’s login are intervals on one laptop. The current beat does not yet show two nodes comparing timestamps. A later two-node circle will need a labelled clock story. Until then, a briefing must not treat laptop wall-clock time as the product synchronisation service.
+Helen’s genesis and Alice’s login are intervals on one laptop. The current beat does not yet show two nodes comparing timestamps. A two-node circle needs a labelled clock story. A briefing must not treat laptop wall-clock time as the product synchronisation service.

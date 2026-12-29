@@ -13,11 +13,11 @@ stability: candidate
 
 > **Concept Primer.** A mesh is a set of nodes that can cooperate. Product architecture does not require a privileged centre. Centralised overlays can sit on a distributed mesh. The reverse does not hold.
 
-September vocabulary: a mesh is a set of nodes that can cooperate, with no requirement for a privileged centre as product architecture. Briefing slides: the system is fundamentally distributed and decentralised; centralised approaches can be overlaid. Later paper: independent parties must combine measurements without months of prior alignment.
+September vocabulary: a mesh is a set of nodes that can cooperate, with no requirement for a privileged centre as product architecture. Briefing slides: the system is fundamentally distributed and decentralised; centralised approaches can be overlaid. The consulted papers: independent parties must combine measurements without months of prior alignment.
 
 A Circle of Trust is one authority domain on that mesh. Many circles are many instances. The lab harness may use a supervisor. That supervisor is labelled harness. It is not the product centre of the mesh.
 
-The sources do not settle how a mesh is named, how a node joins a mesh before it joins a circle, or how RINA layers sit on the mesh. RINA remains the programme networking path. The first lab path remains TCP/IP.
+The sources do not settle how a mesh is named, how a node joins a mesh before it joins a circle, or how RINA layers sit on the mesh. RINA is the programme networking path. The lab path is TCP/IP.
 
 ## Tie-in to Helen and Alice
 

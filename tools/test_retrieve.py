@@ -83,7 +83,7 @@ def check_scale(base) -> None:
         graph["concept_notes"][note_id] = {
             "id": note_id,
             "title": f"Stand-in {index:04d}",
-            "layer": "later",
+            "layer": "node-track",
             "prerequisites": ["concrete"],
             "conformance_tiers": ["paper"],
             "lean4_modules": [],
@@ -124,7 +124,7 @@ def check_auto_sync() -> None:
                 "---",
                 "id: zz-sync-test",
                 "title: Sync test",
-                "layer: later",
+                "layer: node-track",
                 "prerequisites: [concrete]",
                 "conformance_tiers: [paper]",
                 "lean4_modules: []",

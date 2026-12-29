@@ -27,6 +27,6 @@ Alice authors an information object: a DID, a first commit on IPFS, and a Conten
 
 ## What this scene is for
 
-A newcomer can follow Helen and Alice without the ADR set. An architect can see ground truth: Identity for the head, IPFS for bytes, OTP for the check, Godot as veneer. An implementer can see which facts September already built and which December is only documenting.
+A newcomer can follow Helen and Alice without the ADR set. An architect can see ground truth: Identity for the head, IPFS for bytes, OTP for the check, Godot as veneer. An implementer can see which facts September already built and which this prototype documents with the rest of the foundation.
 
 The default `example_scene` in ConceptNote frontmatter is `helen-alice`.

@@ -39,7 +39,7 @@
       "used_by": [],
       "path": "docs/concept-notes/documentation.md",
       "primer": "This repository documents CONCRETE as a graph of ConceptNotes. Static pages, the project generator, and a reader\u2019s own AI tools all read that same graph. Secret keys stay outside the repository.",
-      "token_count": 876
+      "token_count": 880
     },
     {
       "id": "ground-truth",
@@ -145,7 +145,7 @@
       "used_by": [],
       "path": "docs/concept-notes/lab-harness.md",
       "primer": "The lab harness is the disposable Docker Compose topology that gives a prototype private IPFS and a local IOTA network. It is not the product node architecture. If a briefing mentions the harness, it must say so.",
-      "token_count": 201
+      "token_count": 196
     },
     {
       "id": "maths",
@@ -175,7 +175,7 @@
       ],
       "path": "docs/concept-notes/principal.md",
       "primer": "A principal is the person acting on a node. The truth of that person is the index-0 ML-DSA-87 public key, encoded `mldsa87:\u2026`. A username is an alias. A PIN is a console secret, not the principal.",
-      "token_count": 184
+      "token_count": 183
     },
     {
       "id": "authority",
@@ -192,8 +192,8 @@
         "scoped-close"
       ],
       "path": "docs/concept-notes/authority.md",
-      "primer": "An authority is what one user gives to another user. It is held as data or information, granted for a specific action or resource, and later translated into capabilities. Access is checked against the authority. A GraphEdit lock flag is not the access control. Nothing on the critical path proceeds without a covering authority.",
-      "token_count": 264
+      "primer": "An authority is what one user gives to another user. It is held as data or information, granted for a specific action or resource, and translated into capabilities. Access is checked against the authority. A GraphEdit lock flag is not the access control. Nothing on the critical path proceeds without a covering authority.",
+      "token_count": 263
     },
     {
       "id": "bootstrap-authority",
@@ -208,7 +208,7 @@
       ],
       "path": "docs/concept-notes/bootstrap-authority.md",
       "primer": "The bootstrap authority is a special authority. In essence it comes from the CONCRETE design team. It is given to the first user on the first node of a fresh instance. It authorises anything anywhere. The storyboard name is **any**. The first holder is Helen, in the role of King.",
-      "token_count": 226
+      "token_count": 229
     },
     {
       "id": "bbac-governance",
@@ -223,7 +223,7 @@
       "used_by": [],
       "path": "docs/concept-notes/bbac-governance.md",
       "primer": "Boss-based access control is the socio-technical rule for raw data. The data is the King\u2019s. Nobody self-authorises. A boss and a user seek the dataset with the least potential information content that can still do the task. The boss gives the final authority. Guards monitor. The grant is logged.",
-      "token_count": 619
+      "token_count": 615
     },
     {
       "id": "capability",
@@ -236,13 +236,13 @@
         "cheri"
       ],
       "path": "docs/concept-notes/capability.md",
-      "primer": "A capability is the seL4 token: a unique unforgeable permission to access or use a specific resource in the system. Without a capability, nothing happens. An authority that a user gives to another user is later translated into capabilities.",
-      "token_count": 181
+      "primer": "A capability is the seL4 token: a unique unforgeable permission to access or use a specific resource in the system. Without a capability, nothing happens. An authority that a user gives to another user is translated into capabilities.",
+      "token_count": 179
     },
     {
       "id": "cheri",
       "title": "CHERI",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "capability"
       ],
@@ -250,8 +250,8 @@
         "sel4"
       ],
       "path": "docs/concept-notes/cheri.md",
-      "primer": "CHERI attaches bounds and permissions to pointers. In CONCRETE it is part of the product isolation story for a node. September\u2019s lab does not run CHERI. The ConceptNote is paper.",
-      "token_count": 105
+      "primer": "CHERI attaches bounds and permissions to pointers. In CONCRETE it is part of the product isolation story for a node. September\u2019s lab does not run CHERI. This prototype documents CHERI with the rest of the node story.",
+      "token_count": 111
     },
     {
       "id": "circle-of-trust",
@@ -272,7 +272,7 @@
     {
       "id": "lean4-kernel",
       "title": "Lean 4 kernel track",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "did",
         "authority",
@@ -286,26 +286,26 @@
     {
       "id": "rina",
       "title": "RINA",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "circle-of-trust"
       ],
       "used_by": [],
       "path": "docs/concept-notes/rina.md",
-      "primer": "RINA is the Recursive InterNetwork Architecture: communication as distributed IPC. In CONCRETE it is the programme networking path. The first lab path remains TCP/IP. A TCP harness must be labelled as a harness.",
-      "token_count": 106
+      "primer": "RINA is the Recursive InterNetwork Architecture: communication as distributed IPC. In CONCRETE it is the programme networking path. The lab path is TCP/IP. A TCP harness must be labelled as a harness.",
+      "token_count": 107
     },
     {
       "id": "sel4",
       "title": "seL4",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "cheri"
       ],
       "used_by": [],
       "path": "docs/concept-notes/sel4.md",
-      "primer": "seL4 is a formally verified microkernel. In CONCRETE it is the intended isolation boundary of a product node. September\u2019s vault is an Elixir process, labelled as a stand-in to be rewritten later.",
-      "token_count": 114
+      "primer": "seL4 is a formally verified microkernel. In CONCRETE it is the intended isolation boundary of a product node. September\u2019s vault is an Elixir process, labelled as a stand-in.",
+      "token_count": 108
     },
     {
       "id": "space-time",
@@ -347,7 +347,7 @@
       "used_by": [],
       "path": "docs/concept-notes/quantale.md",
       "primer": "A Quantale is an ordered algebra for combining evidence and authority. Fusion is associative, respects order, and does not depend on which party spoke first. **Quantale** is a working name for that combination rule.",
-      "token_count": 169
+      "token_count": 168
     },
     {
       "id": "scoped-close",
@@ -381,7 +381,7 @@
     {
       "id": "session",
       "title": "Session",
-      "layer": "later",
+      "layer": "node-track",
       "prerequisites": [
         "principal",
         "scoped-close"
@@ -435,33 +435,33 @@
     }
   ],
   "corpus_fingerprint": {
-    "authority": "10a9552e4f2cdf9872174eada91da15f5a2673a7386761357dbf658a2f6c4401",
-    "bbac-governance": "5780f8eb1798e5980b15376028d484a6ce4e3de5bed68f9d51e59bb3adeb329d",
-    "bootstrap-authority": "1f39454f84f5780aaf429af025b797e4bf9b795d78c320a5299b2d3ce781fab2",
-    "capability": "db4291e285bfc84657dcc74f2fc9134cce18d3c8368fd8c97ef7c6a665926922",
-    "cheri": "0364c66b25c27c3dc3d89118013560eee31a26894dcacf4fd6b3bed1e30b0497",
+    "authority": "13cd0d2252727ede9f33865e2fbf5b04d3f1d3d8bc977ae5aa95fa6559dce4f1",
+    "bbac-governance": "6c1f919546e6151949239ca8e4b056d0ee938211e8d1f49f4e09fd0920d58d81",
+    "bootstrap-authority": "6f18173764728b209b0028492c5a754e5bc028a0c2a39d02ae8b3b6139701730",
+    "capability": "7222be05f9760a2d44b52f1bb9dc9031a1aa244ce5a89bd5b2973a54e40621f5",
+    "cheri": "6a3a06fa230d6db42a317534eb07effffd5068770e035e76af5cdec306c7b447",
     "circle-of-trust": "f365e31ced23f0d993585e85ddd201d18b4e78e4656709dd4bc62ffc00d7e637",
     "computing-pre-history": "c05b91afff4f4f3b2aac0fac7e2d73b9baee9d2dcb22314f8f7ce8d0573cb319",
     "concrete": "76d2544af30cc5f4050589e729ce046d4792ca9a4900289ebc9e9bdb735fb7c6",
     "content-head": "333ff41166f6e7e4f57f5d034537f9c581b677ac9898bcf3727dbec7ed1ae5e1",
     "data-object": "09f32f065e9f0f84556a6be59430f658968762d2bc1dbfa094706f72e38e9274",
     "did": "712d1e7a6a12196677b171fd644ce34e6e52b310256716696eeab0a4aeabaead",
-    "documentation": "594523f579464ce2e732f3d871a14d8b446f7d329137d2396e75a0c49c40ac85",
+    "documentation": "af79882e6fe2900fb398ac7e6b9ab13d5f040a20fa1f12fb4019ff6e35070e72",
     "godot-veneer": "29482caf8c04688e1092d7e40305f83d4a77e05724b8d88bd9015a0d64589d86",
     "ground-truth": "8f74f39a6c0dd0eb5409a8c79993229ab086339d8a90c548f0762eaafc0351b2",
     "helen-alice": "6ac17c533642bb13420b00f5c8959b6bfa7783fe7cc24f6de1adf0f7c1e347ee",
     "info-object": "86e01eef6f324b005dbbde73e9612169a2be7d44aa0466c1e5cdac1a246ae29a",
-    "lab-harness": "857ce05e2a8722a95025cfad8d403a46d289f5b4cea51961d811305d04024b9e",
-    "lean4-kernel": "37f97a24f93a4c530556ce743aefbb9d1cc351ce0f7d2ff6d0e55c7987c5ab0e",
+    "lab-harness": "cabdbba343197fd597e0fe9fd637e3995fab9b31922fd70078e22ccaf3fd8e72",
+    "lean4-kernel": "fa62e5dc31d94c6becd2973a6936b51e34c9edb5a28b86a735035930c71408dd",
     "maths": "f75d47ab7c6f96929692173cc06d964ed64fe55da8264f533054770536296d48",
     "possibilia": "56812dc77aa26c5564f9e3989da7e9aff53f0906bea39aa96b8fc51f7ee91338",
-    "principal": "94ece1a5fb54b3b3c6d7b162f3741d835eff4f00eb5dcbc17ad0e096af807a1d",
-    "quantale": "10675b9ab2d632c257decb256993e1b81ebc88e2125eeb5ba5899a7bc8146f7c",
+    "principal": "91a1457a45483b85e6de7b3b41b2e212a60596104dc9b868c8da5f1c52174b36",
+    "quantale": "082f06c9e582bd41067765f3443cdb3ee95051b0b675a509db16a1b61809b97b",
     "recorded-conflict": "d275cb57c91d18a3921225c59cbb9f4428d1f5c4cd892551bc437a3b2de3cac6",
-    "rina": "5fbccdcb563a694c653e56a5e0eb8cc37080f54e14ef6f0aff89e3f9142968ee",
+    "rina": "af92bca6f04be3037c1557dd29be5862d43dbde71d18eed828a9258dd33519e6",
     "scoped-close": "be28d02c96fb939fc2069c7efb8431393fa45f7cc83d9a6f6dc3798987f1b5b6",
-    "sel4": "8bdedfd5de75dc70959e3c53482d2bba9ce724c07fad9dd745c0dcccf0fb62dc",
-    "session": "593653efcfc07488a77bd44442aa9db36be09634a546acad5639dfec1dc5e0ef",
+    "sel4": "7045f3865f155a769f1d803af4d174b43f4dcf604500b988a339f5dfa085ba7d",
+    "session": "4768f625e70c1e18553d9c3171002ae160a7d713aeb031d1f9eb69ab69a18139",
     "space-time": "9adb45a502c99eec8f2edfbd2b130209109e4d77d724380d97734a6a1f727498",
     "uncertainty": "ffbf7caea9601d05f8736e6e04b5363085d38b6d17da87e58803c1e4a7afdee1",
     "wendy-link": "60c551f939012665f45a0007cd292274d6b77e83f1d28375dd986e6cc6633ce7"

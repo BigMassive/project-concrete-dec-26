@@ -13,7 +13,7 @@ stability: candidate
 
 > **Concept Primer.** A party may share a wider, still truthful statement in place of a sharper local fact. The shared bound still contains the true value. The sharper fact stays local.
 
-Later paper uses this when a node must help a join without exposing classified resolution. The shared envelope is wider. Because the true fix remains inside that envelope, the shared statement stays true and can still combine with other parties’ views.
+The consulted papers use this when a node must help a join without exposing classified resolution. The shared envelope is wider. Because the true fix remains inside that envelope, the shared statement stays true and can still combine with other parties’ views.
 
 This is an authority question as well as a combination question. What a boss allows a user to see, and what a node is willing to publish, are related and not the same. Capability remains the seL4 token. Coarsening is not a capability.
 

@@ -14,7 +14,7 @@ example_scene: helen-alice
 
 CONCRETE separates the human name, the login alias, and the cryptographic person. Helen is a human name. King is a role. The principal that holds **any** is Helen’s public key. Alice’s username may appear on D3. The authority check still keys off the public key.
 
-The master seed is issued once, outside the system. HKDF derives keypairs by index. Index 0 is the main identity. In the product story the vault is volatile and later sits on seL4. In the September lab the vault is a simple Elixir process, labelled as a stand-in. Use-not-see is the product rule. Paper and genesis fields may show keys as a labelled exception.
+The master seed is issued once, outside the system. HKDF derives keypairs by index. Index 0 is the main identity. In the product story the vault is volatile and sits on seL4. In the September lab the vault is a simple Elixir process, labelled as a stand-in. Use-not-see is the product rule. Paper and genesis fields may show keys as a labelled exception.
 
 OTP still trusts `principal_id` on some September paths until signed HTTP lands. Briefings must say so. A pretty login screen is not ML-DSA session binding.
 
