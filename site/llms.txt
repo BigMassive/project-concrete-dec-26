@@ -45,6 +45,7 @@ Start with the charter, the running examples, and the documentation ConceptNote.
 - [Lean 4 kernel track](corpus/concept-notes/lean4-kernel.md): `lean4-kernel`
 - [RINA](corpus/concept-notes/rina.md): `rina`
 - [Running examples](corpus/concept-notes/running-examples.md): `running-examples`
+- [Manufacturing](corpus/concept-notes/manufacturing.md): `manufacturing`
 - [North Sea Drift](corpus/concept-notes/north-sea-drift.md): `north-sea-drift`
 - [seL4](corpus/concept-notes/sel4.md): `sel4`
 - [Socio-technical](corpus/concept-notes/socio-technical.md): `socio-technical`
@@ -53,6 +54,7 @@ Start with the charter, the running examples, and the documentation ConceptNote.
 - [Quantale](corpus/concept-notes/quantale.md): `quantale`
 - [Scoped close](corpus/concept-notes/scoped-close.md): `scoped-close`
 - [Recorded conflict](corpus/concept-notes/recorded-conflict.md): `recorded-conflict`
+- [SAT solving](corpus/concept-notes/sat-solving.md): `sat-solving`
 - [Session](corpus/concept-notes/session.md): `session`
 - [Uncertainty](corpus/concept-notes/uncertainty.md): `uncertainty`
 - [Wendy-link](corpus/concept-notes/wendy-link.md): `wendy-link`

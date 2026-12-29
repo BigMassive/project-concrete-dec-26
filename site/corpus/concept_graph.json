@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T12:33:03.439914+00:00",
-  "concept_note_count": 33,
+  "generated_at": "2026-12-29T17:47:56.079387+00:00",
+  "concept_note_count": 35,
   "order": [
     "computing-pre-history",
     "concrete",
@@ -23,6 +23,7 @@
     "lean4-kernel",
     "rina",
     "running-examples",
+    "manufacturing",
     "north-sea-drift",
     "sel4",
     "socio-technical",
@@ -31,6 +32,7 @@
     "quantale",
     "scoped-close",
     "recorded-conflict",
+    "sat-solving",
     "session",
     "uncertainty",
     "wendy-link",
@@ -331,6 +333,22 @@
       "stability": "candidate",
       "path": "docs/concept-notes/lean4-kernel.md"
     },
+    "manufacturing": {
+      "id": "manufacturing",
+      "title": "Manufacturing",
+      "layer": "scene",
+      "prerequisites": [
+        "running-examples",
+        "circle-of-trust"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/manufacturing.md"
+    },
     "maths": {
       "id": "maths",
       "title": "Maths",
@@ -456,6 +474,24 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/running-examples.md"
+    },
+    "sat-solving": {
+      "id": "sat-solving",
+      "title": "SAT solving",
+      "layer": "node-track",
+      "prerequisites": [
+        "maths",
+        "possibilia",
+        "scoped-close",
+        "lean4-kernel"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/sat-solving.md"
     },
     "scoped-close": {
       "id": "scoped-close",

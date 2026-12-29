@@ -11,15 +11,13 @@ stability: candidate
 
 # Running examples
 
-> **Concept Primer.** This repository uses running examples. A ConceptNote may link to one example, or to several, when those scenes show the concept. Helen and Alice is one running example. It is the default `example_scene` and the September lab beat.
+> **Concept Primer.** This is a organisational node to link running examples. 
 
-A running example is a scene a briefing can walk. It names parties, a starting condition, a beat, and a worked question. Further examples may be added when the corpus has a scene for them. This note does not invent those scenes.
-
-The examples sit in the documentation corpus. They are not a root file beside the charter.
+A running example is typically a scenario that CONCRETE could enable. They provide background context, reasoning, names parties etc. This note acts as a pointer to them.
 
 ## Helen and Alice
 
-Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering authority is refused.
+This is primarily to do with early genesis actions (how to start a CONCRETE system from scratch).  It names the first 2 notional protagonists. Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering authority is refused.
 
 The scene specification is [Helen and Alice](../examples/helen-alice.md). The ConceptNote is [Helen and Alice](helen-alice.html). Helen and Alice remains the September lab beat.
 
@@ -31,12 +29,24 @@ A ConceptNote may use this example for bounded measurements, incomplete sensors,
 
 The ConceptNote is [North Sea Drift](north-sea-drift.html).
 
-## Manufacturing and healthcare
+## Manufacturing
 
-The sources name manufacturing and healthcare as domains. Live [Socio-technical](socio-technical.html) already treats Manufacturing and Healthcare as running examples. That accepted wording stays until the author chooses to change it.
+Manufacturing is a named running example, or set of examples. It primarily explores collaborative working practices across CONCRETE-based organisations. 
 
-The drafts `docs/drafts/MANUFACTURING.md` and `docs/drafts/HEALTHCARE.md` say those files are domain backgrounds. The sources do not yet give parties, a worked question, and an outcome. This note does not invent those scenes.
+Manufacturing defines a sub-Project 'Ventilator' as one workflow. A CONCRETE-based government agency needs ventilators fast. Other CONCRETE-based organisations, each with its own Circle of Trust, cooperate to develop, manufacture, and distribute them. 
+
+Expect further examples here to develop ideas around timing and precision.
+
+The ConceptNote is [Manufacturing](manufacturing.html).
+
+## Healthcare
+
+Healthcare gives us a government departmental backdrop to explore ways of working and some of the ethical implications of CONCRETE.
+
+## United Kingdom adoption
+
+United Kingdom adoption is a named running example. It helps surface how a country could adopt CONCRETE as a national standard. The example is more to do with programmatics than with CONCRETE itself.  It does not generate a live coded example.
 
 ## Tie-in to running examples
 
-A ConceptNote links to the examples that show the concept. A note may use Helen and Alice for founding a circle, admission, login, authoring, or a refused grant. It may use North Sea Drift for bounded measurements or combining incomplete records. It may use both, or another accepted scene, when the concept needs them.
+This acts as a pointer to examples, it does not link to an example itself.

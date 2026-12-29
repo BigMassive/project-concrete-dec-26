@@ -1,5 +1,5 @@
 {
-  "concept_note_count": 33,
+  "concept_note_count": 35,
   "embedding_model": "gemini-embedding-001",
   "embedding_dimensions": 768,
   "notes": [
@@ -157,6 +157,7 @@
         "concrete"
       ],
       "used_by": [
+        "sat-solving",
         "uncertainty"
       ],
       "path": "docs/concept-notes/maths.md",
@@ -265,6 +266,7 @@
       ],
       "used_by": [
         "rina",
+        "manufacturing",
         "north-sea-drift",
         "helen-alice"
       ],
@@ -281,7 +283,9 @@
         "authority",
         "content-head"
       ],
-      "used_by": [],
+      "used_by": [
+        "sat-solving"
+      ],
       "path": "docs/concept-notes/lean4-kernel.md",
       "primer": "The Lean 4 kernel is the formal twin of the documentation graph. It starts with DID, ContentHead, Principal, Authority, and placeholders for space-time and recorded conflict. Documentation and code move together.",
       "token_count": 96
@@ -306,11 +310,25 @@
         "concrete"
       ],
       "used_by": [
+        "manufacturing",
         "north-sea-drift"
       ],
       "path": "docs/concept-notes/running-examples.md",
-      "primer": "This repository uses running examples. A ConceptNote may link to one example, or to several, when those scenes show the concept. Helen and Alice is one running example. It is the default `example_scene` and the September lab beat.",
-      "token_count": 261
+      "primer": "This is a organisational node to link running examples.",
+      "token_count": 240
+    },
+    {
+      "id": "manufacturing",
+      "title": "Manufacturing",
+      "layer": "scene",
+      "prerequisites": [
+        "running-examples",
+        "circle-of-trust"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/manufacturing.md",
+      "primer": "Manufacturing is a named running example (or set of examples). It primarily allows us to explore colloborative working practices in a CONCRETE context.",
+      "token_count": 379
     },
     {
       "id": "north-sea-drift",
@@ -373,7 +391,8 @@
       ],
       "used_by": [
         "quantale",
-        "recorded-conflict"
+        "recorded-conflict",
+        "sat-solving"
       ],
       "path": "docs/concept-notes/possibilia.md",
       "primer": "Possibilia are the histories still compatible with the evidence a party holds. New evidence shrinks that set. It does not invent a single official past. **Possibilia** is a working name.",
@@ -401,6 +420,7 @@
       ],
       "used_by": [
         "recorded-conflict",
+        "sat-solving",
         "session"
       ],
       "path": "docs/concept-notes/scoped-close.md",
@@ -419,6 +439,21 @@
       "path": "docs/concept-notes/recorded-conflict.md",
       "primer": "Disagreement is stored. One working notation is four-valued: true, false, neither, or both. \u201cNeither\u201d means the evidence does not yet decide. \u201cBoth\u201d means live evidence supports the claim and its denial. The notation may change. Recording the conflict stays.",
       "token_count": 151
+    },
+    {
+      "id": "sat-solving",
+      "title": "SAT solving",
+      "layer": "node-track",
+      "prerequisites": [
+        "maths",
+        "possibilia",
+        "scoped-close",
+        "lean4-kernel"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/sat-solving.md",
+      "primer": "SAT solving asks whether a set of constraints can still be satisfied. If they can, a remaining possibility still fits. If they cannot, the constraints conflict. **SAT solving** is the working name for that check. Z3 is one SMT solver named by the consulted papers. SMT extends SAT with theories such as numbers and intervals.",
+      "token_count": 700
     },
     {
       "id": "session",
@@ -495,6 +530,7 @@
     "info-object": "86e01eef6f324b005dbbde73e9612169a2be7d44aa0466c1e5cdac1a246ae29a",
     "lab-harness": "cabdbba343197fd597e0fe9fd637e3995fab9b31922fd70078e22ccaf3fd8e72",
     "lean4-kernel": "fa62e5dc31d94c6becd2973a6936b51e34c9edb5a28b86a735035930c71408dd",
+    "manufacturing": "5a9d795cdfeef21cf18a1b4b7cb3a6d52a0ca9c7fd59d91999bce1a17cd2c0a9",
     "maths": "f75d47ab7c6f96929692173cc06d964ed64fe55da8264f533054770536296d48",
     "north-sea-drift": "63524c9c05a3dc5306a34afd9719a33e94762b8de4ffdd29b7b6023706e06ac1",
     "possibilia": "56812dc77aa26c5564f9e3989da7e9aff53f0906bea39aa96b8fc51f7ee91338",
@@ -502,7 +538,8 @@
     "quantale": "082f06c9e582bd41067765f3443cdb3ee95051b0b675a509db16a1b61809b97b",
     "recorded-conflict": "d275cb57c91d18a3921225c59cbb9f4428d1f5c4cd892551bc437a3b2de3cac6",
     "rina": "af92bca6f04be3037c1557dd29be5862d43dbde71d18eed828a9258dd33519e6",
-    "running-examples": "8644917f9e254cf53b121768b515d38765296d62111fe1c8b41385505c5b7b1d",
+    "running-examples": "eb636f21fd8437e2a109f0ca1613e9bd7cfa6e2f517c4da396b4dcd5e12456b3",
+    "sat-solving": "d03dee2d3e80214a48b7726fc72fdfd5abedef2d8eaf9ea3a95f7fa45b385664",
     "scoped-close": "be28d02c96fb939fc2069c7efb8431393fa45f7cc83d9a6f6dc3798987f1b5b6",
     "sel4": "7045f3865f155a769f1d803af4d174b43f4dcf604500b988a339f5dfa085ba7d",
     "session": "4768f625e70c1e18553d9c3171002ae160a7d713aeb031d1f9eb69ab69a18139",

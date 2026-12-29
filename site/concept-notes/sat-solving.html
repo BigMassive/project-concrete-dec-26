@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SAT solving · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>sat-solving</code> · <strong>Layer:</strong> node-track</p>
+<h1>SAT solving</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> SAT solving asks whether a set of constraints can still be satisfied. If they can, a remaining possibility still fits. If they cannot, the constraints conflict. <strong>SAT solving</strong> is the working name for that check. Z3 is one SMT solver named by the consulted papers. SMT extends SAT with theories such as numbers and intervals.</p>
+</blockquote>
+<p>A circle often holds more than one remaining reading. <a href="possibilia.html">Possibilia</a> are the histories still compatible with the evidence a party holds. The programme site says a 4D ontology can represent anything actually or possibly real in space-time, including possible futures. A SAT or SMT check asks a narrower question: given the declared constraints, does any of those remaining candidates still fit?</p>
+<p><a href="scoped-close.html">Scoped close</a> already says a claim may be treated as settled only inside a declared scope. Two parties may compare claims only where their space-time pieces overlap. The check on that overlap is whether a candidate still exists. A failed check is information. It does not, by itself, rewrite either party’s picture.</p>
+<h2>SAT, SMT, and Z3</h2>
+<p>SAT is the Boolean satisfiability problem: can a set of true-or-false constraints all hold at once? SMT, satisfiability modulo theories, keeps that question and adds theories a Boolean formula cannot carry alone, such as arithmetic, intervals, and equalities.</p>
+<p>The consulted papers name automated SMT solvers, such as Z3 or cvc5, verified via Lean 4 proof reconstruction. They say those solvers search space-time variables to see whether valid candidate possibilia exist in an overlap (SAT), or to extract a minimal set of conflicting rules (UNSAT core). The same papers also mention FPGA or ASIC SAT engines for runtime overlap checks. Those hardware claims stay in the papers. This note does not adopt them as product architecture.</p>
+<p>December already has a placeholder, <code>prototypes/smt-overlap-sim/</code>. It is meant to check that an authority covers a mutate, that a ContentHead matches a cited commit, and that two space-time pieces overlap. No solver is wired yet. The Lean 4 kernel track is the formal twin of the documentation graph. The papers place Lean reconstruction beside an SMT answer. The sources do not yet settle how a Z3 result and a Lean proof share a check on a live node.</p>
+<p>September’s lab has no SAT or SMT solver. The programme site does not name SAT, SMT, or Z3.</p>
+<h2>Possible futures</h2>
+<p>Live <a href="possibilia.html">Possibilia</a> talks mainly about remaining readings of what a circle already did. The consulted papers use possibilia more widely: candidate 4D worlds, including future trajectories consistent with current observations. The programme site’s 4D page includes possible futures. The 4D and composable-plans drafts use that wider reading. Those drafts are not live. The live possibilia note wins until the author chooses to widen it.</p>
+<p>A possible future is still a candidate that must fit the evidence and the declared constraints. SAT solving is one way to ask whether that fit still exists. It does not choose which future a party will pursue. A scoped close, under an authority, is still the place a decision is made.</p>
+<h2>Category theory</h2>
+<p>The programme site has a long-lead activity on applied category theory. It treats the mathematical foundations of computing as sitting with applied physics and mathematics. The claimed benefits include software coherence, interoperability, composability, and support for plans within plans. End users need not follow that mathematics directly.</p>
+<p>The consulted papers use sheaves, toposes, and cohomology when local views join. Those names stay in the papers until the author chooses a CONCRETE spelling. The composable-plans draft claims category theory as the composition of possible futures into plans. That draft is not live.</p>
+<p>SAT solving is not that composition. Category theory, on the programme site, is about lawful combination: plans within plans, and coherent structure. SAT solving is a check on a candidate combination: do the constraints still admit a remaining possibility? The sources do not yet say that a SAT solver is the category-theoretic join, or that category theory replaces the solver.</p>
+<p><a href="maths.html">Maths</a> already says CONCRETE needs shared mathematical standards, and that a calculation must not depend on which node ran it. A SAT or SMT check is that kind of shared calculation. Two nodes that ask the same constraint question should not get two answers because they used two hidden solvers.</p>
+<h2>Open points</h2>
+<p>The sources do not settle Z3 against cvc5, or against another solver.</p>
+<p>They do not settle whether a node must reconstruct a Lean 4 proof from every SMT answer.</p>
+<p>They do not settle hardware SAT engines.</p>
+<p>They do not settle the encoding of a space-time overlap, a remaining possible future, or a design constraint as a solver formula.</p>
+<p>They do not settle the join between a SAT or SMT check, Quantale fusion, and category-theoretic composition.</p>
+<p>Live <a href="scoped-close.html">Scoped close</a> does not name a solver. The scoped-close draft says a solver may later check whether any remaining history still fits an overlap, and that the sources do not yet settle the solver. This note names the check. It does not change the live scoped-close note.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>Alice’s denied W1 run is a fail-closed authority check. It is not yet a SAT problem. A later check could ask whether any covering authority still exists for that principal, that verb, and that resource. The current lab beat does not run that solver. If Godot showed a local success, the veneer would have skipped the check, whatever a solver might later say.</p>
+<h2>Tie-in to North Sea Drift</h2>
+<p>The consulted papers use Operation North Sea Drift as the overlap scene: agreeing canister tracks may join (SAT), while a discrepancy on canister 12 is kept as a conflict (UNSAT core). Live <a href="north-sea-drift.html">North Sea Drift</a> already keeps that conflict on the overlap and lets the rest of the join stand. This note does not add a solver to that scene. It names the check the papers used there.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/maths.html"><span class="note-slip-title">Maths</span><span class="note-slip-meta"><code>maths</code> · Programme</span></a></li>
+<li><a class="note-slip" href="../concept-notes/possibilia.html"><span class="note-slip-title">Possibilia</span><span class="note-slip-meta"><code>possibilia</code> · Conceptual working names</span></a></li>
+<li><a class="note-slip" href="../concept-notes/scoped-close.html"><span class="note-slip-title">Scoped close</span><span class="note-slip-meta"><code>scoped-close</code> · Conceptual working names</span></a></li>
+<li><a class="note-slip" href="../concept-notes/lean4-kernel.html"><span class="note-slip-title">Lean 4 kernel track</span><span class="note-slip-meta"><code>lean4-kernel</code> · Node isolation, networking, and formal track</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">SAT solving</p>
+<p class="note-slip-meta"><code>sat-solving</code> · Node isolation, networking, and formal track</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>
