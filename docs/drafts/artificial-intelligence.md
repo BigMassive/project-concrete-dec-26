@@ -29,7 +29,7 @@ The programme site names AI among technologies whose specialist proponents can c
 
 [Uncertainty](uncertainty.html) already says no measurement nor model of the world is exact. An AI model is a model of that kind. Its output still needs the uncertainty the evidence carries.
 
-The socio-technical draft in this repository names the Alignment Problem as the difference between what people think a tool might do and what it actually does, and notes that the term is commonly used in discussions about Artificial Intelligence. That draft now points at this concept.
+The socio-technical ConceptNote names the Alignment Problem as the delta between what people think a tool might do and what it actually does, and notes that the term is commonly used in discussions about Artificial Intelligence. That note now points at this concept.
 
 ## Potential role in CONCRETE
 
@@ -102,7 +102,7 @@ They do not settle how an AI output is stored: as data, as information, or as so
 
 They do not settle how provenance records that a named commit was used to train or to prompt a model.
 
-They do not settle the Alignment Problem beyond the socio-technical draft’s sentence that the term is used in AI discussions.
+They do not settle the Alignment Problem beyond the socio-technical ConceptNote’s sentence that the term is used in AI discussions.
 
 They do not say how “keep AI algorithms in check” is done, beyond the maths note’s call for proven capabilities.
 

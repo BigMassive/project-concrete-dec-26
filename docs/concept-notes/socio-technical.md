@@ -48,5 +48,3 @@ In North Sea Drift we see dynamic risk and resource management between groups.
 In Manufacturing we explore colloborative work.
 
 In Healthcare we consider government departmental ways of working and some of the ethical implications of CONCRETE.
-
-

@@ -39,7 +39,7 @@ The author’s present wording for this draft is that CONCRETE is searching for 
 
 [Computing pre-history](computing-pre-history.html) records that today’s landscape is a history of choices. Some decisions stay and later feel like the nature of computing. A designed thing can be kept, or it can be changed. Specialised hardware, photonics, and quantum computing already sit beside the everyday stored-program picture. Finite machines already force a decision about approximation.
 
-The site says understanding of the world changes over time, and that people need to revisit earlier assumptions. User needs, classifications, and risk–reward balances also change. The socio-technical draft in this repository says CONCRETE is a search for something better, offered as an option beside what people have today.
+The site says understanding of the world changes over time, and that people need to revisit earlier assumptions. User needs, classifications, and risk–reward balances also change. The socio-technical ConceptNote says CONCRETE is a search for something better, offered as an option beside what people have today.
 
 If technology, science, and the understanding of user needs move on, a foundation that ossifies becomes another inheritance. The development path already warns against that: start V2 straight away, and do not ossify again. A small team prepares the next major iteration while the main effort continues. A red team starts again. The desired end state is not a finished thing. Briefing slides say CONCRETE will have no end, and that it is a continuous process.
 

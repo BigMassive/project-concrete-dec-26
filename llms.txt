@@ -44,6 +44,7 @@ Start with the charter, the running example, and the documentation ConceptNote.
 - [Lean 4 kernel track](docs/concept-notes/lean4-kernel.md): `lean4-kernel`
 - [RINA](docs/concept-notes/rina.md): `rina`
 - [seL4](docs/concept-notes/sel4.md): `sel4`
+- [Socio-technical](docs/concept-notes/socio-technical.md): `socio-technical`
 - [Space-time piece](docs/concept-notes/space-time.md): `space-time`
 - [Possibilia](docs/concept-notes/possibilia.md): `possibilia`
 - [Quantale](docs/concept-notes/quantale.md): `quantale`

@@ -23,7 +23,7 @@ The programme site says it is impossible to get the most out of a tool that a pe
 
 The humans-and-risk page repeats that need. Understandability, predictability, and dynamic risk management sit together. Users are continuously trying to take actions that represent the best risk–reward trade-off they can make. CONCRETE cannot solve risk. It can recognise risk and support the tools and processes around it. Even with a small set of understandable principles, the result will still be a complex system of systems.
 
-The socio-technical draft in this repository says the Alignment Problem is the gap between what people think a tool might do and what it actually does. That draft treats the gap as a reason for CONCRETE to rest on principles that are simple to understand, and it points to this note for the fuller account.
+The socio-technical ConceptNote says the Alignment Problem is the gap between what people think a tool might do and what it actually does. That note treats the gap as a reason for CONCRETE to rest on principles that are simple to understand, and it points to this note for the fuller account.
 
 Briefing slides name CONCRETE’s single most important design principle as user-centric. The work is socio-technical. It fits the users and supports the teams. The same slides say CONCRETE is an addition to today’s digital landscape, offered when people need tools with useful properties, primarily security, collaboration and interoperability, and dynamic risk–reward management.
 
@@ -52,7 +52,7 @@ Understandability here is a property of the foundation and of the tools people u
 
 ## Socio-technical principles and technical principles
 
-The briefing slides speak of simple basic socio- and technical principles. The socio-technical draft already says tools are made for people, and that the socio- part asks what people need. The technical part is a means to that end.
+The briefing slides speak of simple basic socio- and technical principles. The socio-technical ConceptNote already says tools are made for people, and that the socio- part asks what people need. The technical part is a means to that end.
 
 The sources name several principles without yet gathering them into one official list:
 

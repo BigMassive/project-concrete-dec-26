@@ -1,5 +1,5 @@
 {
-  "concept_note_count": 30,
+  "concept_note_count": 31,
   "embedding_model": "gemini-embedding-001",
   "embedding_dimensions": 768,
   "notes": [
@@ -23,6 +23,7 @@
         "ground-truth",
         "maths",
         "principal",
+        "socio-technical",
         "space-time"
       ],
       "path": "docs/concept-notes/concrete.md",
@@ -308,6 +309,18 @@
       "token_count": 108
     },
     {
+      "id": "socio-technical",
+      "title": "Socio-technical",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/socio-technical.md",
+      "primer": "Ulitimately, all tools are made for people.  The concept of being explicitly socio-technical simply recognises this.  Digital devices, including CONCRETE ones, are tools used by people,families, organisations, groups, and societies. The 'socio-' part of socio-technical is probably the most fundamental aspect that CONCRETE seeks to address (what do people need).  The '-technical' part is just a means to that ends.",
+      "token_count": 661
+    },
+    {
       "id": "space-time",
       "title": "Space-time piece",
       "layer": "conceptual",
@@ -462,6 +475,7 @@
     "scoped-close": "be28d02c96fb939fc2069c7efb8431393fa45f7cc83d9a6f6dc3798987f1b5b6",
     "sel4": "7045f3865f155a769f1d803af4d174b43f4dcf604500b988a339f5dfa085ba7d",
     "session": "4768f625e70c1e18553d9c3171002ae160a7d713aeb031d1f9eb69ab69a18139",
+    "socio-technical": "0e9b19d67ae31ae6c5cac349850e03be43935128c6564d0d6d6b2e88bd696322",
     "space-time": "9adb45a502c99eec8f2edfbd2b130209109e4d77d724380d97734a6a1f727498",
     "uncertainty": "ffbf7caea9601d05f8736e6e04b5363085d38b6d17da87e58803c1e4a7afdee1",
     "wendy-link": "60c551f939012665f45a0007cd292274d6b77e83f1d28375dd986e6cc6633ce7"

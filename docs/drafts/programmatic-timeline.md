@@ -33,7 +33,7 @@ The author’s stages, drawn as a path. The sources say the stages overlap, and 
 
 The backstory says the work started by asking what users need, and only after that understanding began to explore technologies and processes. The overview splits the site into what the foundation is, how it is made and maintained, and why it matters.
 
-[Computing pre-history](computing-pre-history.html) records that today’s landscape is a history of choices. Change is possible. The socio-technical draft in this repository says one reason for a CONCRETE prototype is to give people, developers included, a clearer view of what that different might look and feel like. It is hard to imagine.
+[Computing pre-history](computing-pre-history.html) records that today’s landscape is a history of choices. Change is possible. The socio-technical ConceptNote says one reason for a CONCRETE prototype is to give people, developers included, a clearer view of what that different might look and feel like. It is hard to imagine.
 
 The site’s Phase 0, Forming, is a short forming stage: tidy the material, work out organisation, keep the conversation cross-departmental. The same development-path page says this strawman is not the only way to develop Project CONCRETE.
 
@@ -75,7 +75,7 @@ The development path says the outputs are not to be mandated on a population. Th
 
 [CONCRETE](concrete.html) already says the prototype does not mandate CONCRETE on any population. The national and international standards draft argues that the foundation has to be a shared standard, and cannot be a bought product. Wider adoption, on those sources, is take-up of a common good. It is not a product launch.
 
-The socio-technical draft says adoption may require modifications to legal systems, and that CONCRETE does not bake in one national legal framework at this early stage.
+The socio-technical ConceptNote says adoption may require modifications to legal systems, and that CONCRETE does not bake in one national legal framework at this early stage.
 
 ## What September and December already are
 

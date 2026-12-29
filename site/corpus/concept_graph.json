@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T07:25:24.593008+00:00",
-  "concept_note_count": 30,
+  "generated_at": "2026-12-29T09:58:09.293999+00:00",
+  "concept_note_count": 31,
   "order": [
     "computing-pre-history",
     "concrete",
@@ -23,6 +23,7 @@
     "lean4-kernel",
     "rina",
     "sel4",
+    "socio-technical",
     "space-time",
     "possibilia",
     "quantale",
@@ -469,6 +470,21 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/session.md"
+    },
+    "socio-technical": {
+      "id": "socio-technical",
+      "title": "Socio-technical",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/socio-technical.md"
     },
     "space-time": {
       "id": "space-time",
