@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 CONCEPT_NOTES_DIR = ROOT / "docs" / "concept-notes"
 OVERVIEWS_DIR = ROOT / "docs" / "overviews"
+EXAMPLES_DIR = ROOT / "docs" / "examples"
 IMAGES_DIR = ROOT / "docs" / "images"
 GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
 CORPUS = SITE / "corpus"
@@ -91,8 +92,9 @@ def rewrite_href(href: str) -> str:
         return href
     if href.endswith(".md"):
         name = Path(href).name
-        if name == "RUNNING_EXAMPLE.md":
-            return "../corpus/RUNNING_EXAMPLE.md" if href.startswith("../") else "corpus/RUNNING_EXAMPLE.md"
+        if "/examples/" in href or href.startswith("../examples/") or href.startswith("docs/examples/"):
+            prefix = "../corpus/examples/" if href.startswith("../") else "corpus/examples/"
+            return f"{prefix}{name}"
         if (
             "/concept-notes/" in href
             or href.startswith("../concept-notes/")
@@ -340,7 +342,6 @@ def copy_corpus() -> None:
         shutil.rmtree(CORPUS)
     CORPUS.mkdir(parents=True)
     shutil.copy2(ROOT / "ARCHITECTURE_CHARTER.md", CORPUS / "ARCHITECTURE_CHARTER.md")
-    shutil.copy2(ROOT / "RUNNING_EXAMPLE.md", CORPUS / "RUNNING_EXAMPLE.md")
     shutil.copy2(GRAPH_PATH, CORPUS / "concept_graph.json")
     index_path = ROOT / "docs" / "concept_index.json"
     if index_path.is_file():
@@ -353,6 +354,11 @@ def copy_corpus() -> None:
     overviews_out.mkdir()
     for path in sorted(OVERVIEWS_DIR.glob("*.md")):
         shutil.copy2(path, overviews_out / path.name)
+    examples_out = CORPUS / "examples"
+    examples_out.mkdir()
+    if EXAMPLES_DIR.is_dir():
+        for path in sorted(EXAMPLES_DIR.glob("*.md")):
+            shutil.copy2(path, examples_out / path.name)
     site_images = SITE / "images"
     if site_images.exists():
         shutil.rmtree(site_images)
@@ -368,12 +374,13 @@ def build_llms(graph: dict) -> str:
         "",
         "> Documentation test for CONCRETE. ConceptNotes are the authority. Working names may change. Secret keys are not in this repository.",
         "",
-        "Start with the charter, the running example, and the documentation ConceptNote.",
+        "Start with the charter, the running examples, and the documentation ConceptNote.",
         "",
         "## Core",
         "",
         "- [Architecture charter](corpus/ARCHITECTURE_CHARTER.md): Canonical words and layers",
-        "- [Running example](corpus/RUNNING_EXAMPLE.md): Helen and Alice",
+        "- [Running examples](corpus/concept-notes/running-examples.md): Root concept for the running examples",
+        "- [Helen and Alice](corpus/examples/helen-alice.md): One running example",
         "- [Documentation](corpus/concept-notes/documentation.md): How this corpus works, including reminders and secret keys",
         "- [Concept graph](corpus/concept_graph.json): ConceptNote ids, layers, and prerequisites",
         "- [Concept index](corpus/concept_index.json): Retrieval index for ConceptNote titles, layers, and neighbourhoods",
@@ -474,12 +481,13 @@ def main() -> int:
         "",
         "> Documentation test for CONCRETE. ConceptNotes are the authority. Working names may change. Secret keys are not in this repository.",
         "",
-        "Start with the charter, the running example, and the documentation ConceptNote.",
+        "Start with the charter, the running examples, and the documentation ConceptNote.",
         "",
         "## Core",
         "",
         "- [Architecture charter](ARCHITECTURE_CHARTER.md): Canonical words and layers",
-        "- [Running example](RUNNING_EXAMPLE.md): Helen and Alice",
+        "- [Running examples](docs/concept-notes/running-examples.md): Root concept for the running examples",
+        "- [Helen and Alice](docs/examples/helen-alice.md): One running example",
         "- [Documentation](docs/concept-notes/documentation.md): How this corpus works, including reminders and secret keys",
         "- [Concept graph](docs/concept_graph.json): ConceptNote ids, layers, and prerequisites",
         "- [Concept index](docs/concept_index.json): Retrieval index for ConceptNote titles, layers, and neighbourhoods",

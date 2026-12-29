@@ -55,7 +55,7 @@ Do not brand this layer as FQ2S.
 3. **Objects** — info object, data, ContentHead, Wendy-link.
 4. **Authority** — authority, capability, and bootstrap authority.
 5. **Conceptual** — space-time, possibilia, Quantale, scoped close, recorded conflict.
-6. **Veneer and scene** — Godot, Helen and Alice, North Sea Drift.
+6. **Veneer and scene** — Godot, running examples, Helen and Alice, North Sea Drift.
 7. **Node isolation, networking, and formal track** — CHERI, seL4, RINA, session, and the Lean kernel track.
 
 A ConceptNote may depend only on ConceptNotes in the same layer or a layer listed before it. `tools/build_graph.py` rejects a missing prerequisite, a cycle, an unknown layer, and a prerequisite from a layer listed after it. `tools/build_index.py` writes the retrieval index from the same notes.
@@ -67,6 +67,7 @@ When a ConceptNote is drafted, added, or revised, run the coherence pass in `doc
 ## Documentation corpus
 
 - `docs/concept-notes/` holds one concept per file. Each file is a graph node. ConceptNotes do not carry reader personas.
+- `docs/examples/` holds running-example specifications. The root concept is `docs/concept-notes/running-examples.md`.
 - `docs/overviews/` holds short static overviews.
 - `docs/concept-notes/documentation.md` documents the documentation, including reminders and secret keys.
 - `docs/concept_graph.json` is generated. The synthesis engine walks it.
@@ -90,9 +91,9 @@ The public site is static HTML, CSS, and vanilla JavaScript, suitable for GitHub
 
 ## Running examples
 
-This repository uses more than one running example. A ConceptNote ties back to the example that best shows the concept. Further examples may be added when the corpus has a scene for them. This charter does not invent those scenes.
+This repository uses more than one running example. A ConceptNote may link to one example, or to several, when those scenes show the concept. Further examples may be added when the corpus has a scene for them. This charter does not invent those scenes. The root concept is [Running examples](docs/concept-notes/running-examples.md).
 
-**Helen and Alice** is specified in [RUNNING_EXAMPLE.md](RUNNING_EXAMPLE.md). Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering authority is refused. The default `example_scene` in ConceptNote frontmatter remains `helen-alice`.
+**Helen and Alice** is specified in [docs/examples/helen-alice.md](docs/examples/helen-alice.md). Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering authority is refused. The default `example_scene` in ConceptNote frontmatter remains `helen-alice`.
 
 **North Sea Drift** is the offshore measurements scene. Four parties fuse incomplete radar, buoy, weather, and positioning records after canisters fall overboard. The consulted papers call that scene Operation North Sea Drift. December uses **North Sea Drift**. A ConceptNote may use this example when the question is about bounded measurements, incomplete sensors, clock bounds, or combining records from parties that do not share one editor. The scene background currently sits in `docs/drafts/NORTH_SEA_DRIFT.md` until that background is accepted.
 

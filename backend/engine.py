@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GRAPH_PATH = ROOT / "docs" / "concept_graph.json"
 CONCEPT_NOTES_DIR = ROOT / "docs" / "concept-notes"
 CHARTER_PATH = ROOT / "ARCHITECTURE_CHARTER.md"
-EXAMPLE_PATH = ROOT / "RUNNING_EXAMPLE.md"
+EXAMPLES_DIR = ROOT / "docs" / "examples"
+RUNNING_EXAMPLES_PATH = CONCEPT_NOTES_DIR / "running-examples.md"
 DOCUMENTATION_PATH = CONCEPT_NOTES_DIR / "documentation.md"
 DEFAULT_SECRETS_FILE = Path.home() / ".config" / "concrete-dec-26" / "secrets.env"
 
@@ -117,6 +118,16 @@ def cache_key(payload: dict[str, Any]) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
+def load_running_examples() -> str:
+    parts: list[str] = []
+    if RUNNING_EXAMPLES_PATH.is_file():
+        parts.append(load_note_body("running-examples"))
+    if EXAMPLES_DIR.is_dir():
+        for path in sorted(EXAMPLES_DIR.glob("*.md")):
+            parts.append(path.read_text(encoding="utf-8").strip())
+    return "\n\n".join(part for part in parts if part)
+
+
 def load_note_body(note_id: str) -> str:
     path = CONCEPT_NOTES_DIR / f"{note_id}.md"
     text = path.read_text(encoding="utf-8")
@@ -204,7 +215,7 @@ def documentation_prompt(
         note = graph["concept_notes"][note_id]
         packets.append(f"## {note['title']} (`{note_id}`)\n\n{load_note_body(note_id)}")
     charter = CHARTER_PATH.read_text(encoding="utf-8") if CHARTER_PATH.is_file() else ""
-    example = EXAMPLE_PATH.read_text(encoding="utf-8") if EXAMPLE_PATH.is_file() else ""
+    example = load_running_examples()
     depth_rule = {
         "brief": "Write a short documentation piece: answer first, then only the ideas the reader needs.",
         "deep": "Write a full documentation piece with explanation, scene, and implications.",
@@ -215,12 +226,12 @@ def documentation_prompt(
             "You are the documentation generator for Project CONCRETE (December 26 Prototype).",
             "The programme is CONCRETE. This is not a separate standard and not FQ2S.",
             "You generate documentation for any prompt: explain, compare, draft a section, write an operator note, answer a design question, or produce a short spec.",
-            "Ground every claim in the supplied charter, running example, and ConceptNotes.",
+            "Ground every claim in the supplied charter, running examples, and ConceptNotes.",
             "If the prompt asks for something the corpus does not contain, say so plainly and do not invent architecture.",
             "If the prompt names an audience or manner of explanation, adapt the writing to that request. The ConceptNotes themselves stay the authority.",
             "Keep September spellings: DID, ContentHead, principal, Wendy-link, Circle of Trust, G, Helen, Alice. Use authority for the grant one user gives another, capability for the seL4 token, and bootstrap authority for the special first grant.",
             "Conceptual working names may be used as in the ConceptNotes: space-time piece, possibilia, Quantale, scoped close, recorded conflict. Say when a spelling is provisional.",
-            "Tie operational claims to Helen and Alice when that helps.",
+            "Tie operational claims to the running examples that show the concept. A note may use more than one example. Helen and Alice is one of those examples.",
             "The prompt may use ordinary wording rather than ConceptNote titles. Map it onto the supplied notes.",
             "Bring related ConceptNotes together when the answer depends on them, including co-dependencies the prompt did not name.",
             depth_rule,
@@ -231,7 +242,7 @@ def documentation_prompt(
             request["prompt"] or "(empty prompt — write a short orientation to this corpus)",
             "Charter:",
             charter,
-            "Running example:",
+            "Running examples:",
             example,
             "Candidate ConceptNotes from hybrid retrieval:",
             catalogue_text or catalogue(graph),

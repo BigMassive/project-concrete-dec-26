@@ -2,12 +2,13 @@
 
 > Documentation test for CONCRETE. ConceptNotes are the authority. Working names may change. Secret keys are not in this repository.
 
-Start with the charter, the running example, and the documentation ConceptNote.
+Start with the charter, the running examples, and the documentation ConceptNote.
 
 ## Core
 
 - [Architecture charter](ARCHITECTURE_CHARTER.md): Canonical words and layers
-- [Running example](RUNNING_EXAMPLE.md): Helen and Alice
+- [Running examples](docs/concept-notes/running-examples.md): Root concept for the running examples
+- [Helen and Alice](docs/examples/helen-alice.md): One running example
 - [Documentation](docs/concept-notes/documentation.md): How this corpus works, including reminders and secret keys
 - [Concept graph](docs/concept_graph.json): ConceptNote ids, layers, and prerequisites
 - [Concept index](docs/concept_index.json): Retrieval index for ConceptNote titles, layers, and neighbourhoods
@@ -43,6 +44,7 @@ Start with the charter, the running example, and the documentation ConceptNote.
 - [Circle of Trust](docs/concept-notes/circle-of-trust.md): `circle-of-trust`
 - [Lean 4 kernel track](docs/concept-notes/lean4-kernel.md): `lean4-kernel`
 - [RINA](docs/concept-notes/rina.md): `rina`
+- [Running examples](docs/concept-notes/running-examples.md): `running-examples`
 - [seL4](docs/concept-notes/sel4.md): `sel4`
 - [Socio-technical](docs/concept-notes/socio-technical.md): `socio-technical`
 - [Space-time piece](docs/concept-notes/space-time.md): `space-time`

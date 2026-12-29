@@ -679,7 +679,7 @@ def retrieve(
         "embedding_model": corpus.embedding_model if query_vector else "",
         "read_first": [
             "ARCHITECTURE_CHARTER.md",
-            "RUNNING_EXAMPLE.md",
+            "docs/concept-notes/running-examples.md",
             "docs/concept-notes/documentation.md",
             "docs/concept_graph.json",
         ],

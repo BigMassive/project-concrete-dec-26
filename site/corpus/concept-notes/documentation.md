@@ -12,7 +12,7 @@ example_scene: helen-alice
 
 > **Concept Primer.** This repository documents CONCRETE as a graph of ConceptNotes. Static pages, the project generator, and a reader’s own AI tools all read that same graph. Secret keys stay outside the repository.
 
-December tests a stronger documentation shape. **ConceptNote** is the December working name for one concept node. Each ConceptNote has a stable id, a layer, and prerequisites. The generated graph is `docs/concept_graph.json`. The Helen and Alice scene is the worked example.
+December tests a stronger documentation shape. **ConceptNote** is the December working name for one concept node. Each ConceptNote has a stable id, a layer, and prerequisites. The generated graph is `docs/concept_graph.json`. Running examples give those notes scenes to point at. Helen and Alice is one of those examples.
 
 The public site is a hybrid. Static pages give overviews and the linked ConceptNotes. Each ConceptNote page is a bordered note. Beside the list, the page also shows a one-hop neighbourhood: the notes it depends on, and the notes that use it. The project generator answers a free-text question about this corpus. A copyable prompt lets a reader take a wider question to their own AI tool.
 
@@ -45,7 +45,7 @@ Working names such as Quantale may change. The concept stays. The id changes onl
 
 Add or revise one ConceptNote at a time. Show the sources. Write the file after the author accepts the draft.
 
-Each ConceptNote keeps one concept, a filename stem that matches the id, the required frontmatter, the spellings fixed by the charter, a Concept Primer, and a Helen and Alice tie-in. A note may depend only on notes in the same layer or a layer listed before it. ConceptNotes do not carry reader personas.
+Each ConceptNote keeps one concept, a filename stem that matches the id, the required frontmatter, the spellings fixed by the charter, and a Concept Primer. By default it also includes a running example. That default can be overridden. A note may link to one example, or to several, when those scenes show the concept. Helen and Alice is one running example. It remains the default `example_scene` and the September lab beat. A note may depend only on notes in the same layer or a layer listed before it. ConceptNotes do not carry reader personas.
 
 The optional frontmatter field `stability` is `musing`, `candidate`, or `core`. An omitted value is treated as `candidate`, with a warning. A `core` note must not depend on a `musing` note.
 
@@ -72,7 +72,7 @@ Keep image files in `docs/images/`. Place an image on its own line as an exclama
 
 When you return to this project and need to remember how it works:
 
-1. Read this ConceptNote, then `ARCHITECTURE_CHARTER.md` and `RUNNING_EXAMPLE.md`.
+1. Read this ConceptNote, then `ARCHITECTURE_CHARTER.md` and the [Running examples](running-examples.html) ConceptNote.
 2. Open the ConceptNote index. Follow the neighbourhood on a note: depends-on and used-by, one hop away.
 3. Ask the generator a question about this corpus, run `python3 tools/retrieve.py` with the question, or copy the outside-AI prompt and add your question.
 4. If a generated answer and a ConceptNote disagree, the ConceptNote wins. Update the ConceptNote. Run the coherence pass. The next retrieve or generator run refreshes the graph, retrieval index, embeddings, and site. Embedding rebuilds reuse unchanged ConceptNotes. A first full embedding pass may take a long time when the corpus is large.
@@ -94,6 +94,6 @@ Secret keys stay out of the repository altogether. `.gitignore` is a safety net,
 
 The website has no logins. Readers never paste a key. Rotate a leaked key in Google AI Studio, replace the outside file or Modal secret, and treat the old key as dead.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
-The scene stays in the ConceptNotes. A reminder can start from Helen founding the circle and Alice authoring an object, then walk to ContentHead, authority, and the documentation ConceptNote if the question is about the corpus itself.
+By default a ConceptNote includes a running example. A reminder can start from Helen founding the circle and Alice authoring an object, then walk to ContentHead and authority. A measurements question can start from North Sea Drift. The documentation ConceptNote is the place to ask how the corpus itself works.

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T09:58:09.293999+00:00",
-  "concept_note_count": 31,
+  "generated_at": "2026-12-29T11:10:01.636651+00:00",
+  "concept_note_count": 32,
   "order": [
     "computing-pre-history",
     "concrete",
@@ -22,6 +22,7 @@
     "circle-of-trust",
     "lean4-kernel",
     "rina",
+    "running-examples",
     "sel4",
     "socio-technical",
     "space-time",
@@ -423,6 +424,21 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/rina.md"
+    },
+    "running-examples": {
+      "id": "running-examples",
+      "title": "Running examples",
+      "layer": "scene",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/running-examples.md"
     },
     "scoped-close": {
       "id": "scoped-close",

@@ -12,7 +12,7 @@ example_scene: helen-alice
 
 > **Concept Primer.** Helen and Alice are the running scene. Helen founds a Circle of Trust as King. Alice is admitted, logs in, discovers names, and authors an information object. A principal without a covering authority is refused.
 
-The scene is specified in `RUNNING_EXAMPLE.md`. This ConceptNote gathers the prerequisites a briefing needs: bootstrap authority, one circle, Wendy-links from G, and a veneer that does not store the head.
+The scene is specified in `docs/examples/helen-alice.md`. This ConceptNote gathers the prerequisites a briefing needs: bootstrap authority, one circle, Wendy-links from G, and a veneer that does not store the head.
 
 The worked questions are stable. May Helen found the circle on a fresh node? May Alice log in after admission? May Alice advance an object she was not granted? After OTP restart, does the plaque still match Identity and IPFS?
 

@@ -1,5 +1,5 @@
 {
-  "concept_note_count": 31,
+  "concept_note_count": 32,
   "embedding_model": "gemini-embedding-001",
   "embedding_dimensions": 768,
   "notes": [
@@ -23,6 +23,7 @@
         "ground-truth",
         "maths",
         "principal",
+        "running-examples",
         "socio-technical",
         "space-time"
       ],
@@ -40,7 +41,7 @@
       "used_by": [],
       "path": "docs/concept-notes/documentation.md",
       "primer": "This repository documents CONCRETE as a graph of ConceptNotes. Static pages, the project generator, and a reader\u2019s own AI tools all read that same graph. Secret keys stay outside the repository.",
-      "token_count": 880
+      "token_count": 924
     },
     {
       "id": "ground-truth",
@@ -297,6 +298,18 @@
       "token_count": 107
     },
     {
+      "id": "running-examples",
+      "title": "Running examples",
+      "layer": "scene",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/running-examples.md",
+      "primer": "This repository uses running examples. A ConceptNote may link to one example, or to several, when those scenes show the concept. Helen and Alice is one running example. It is the default `example_scene` and the September lab beat.",
+      "token_count": 272
+    },
+    {
       "id": "sel4",
       "title": "seL4",
       "layer": "node-track",
@@ -444,7 +457,7 @@
       "used_by": [],
       "path": "docs/concept-notes/helen-alice.md",
       "primer": "Helen and Alice are the running scene. Helen founds a Circle of Trust as King. Alice is admitted, logs in, discovers names, and authors an information object. A principal without a covering authority is refused.",
-      "token_count": 163
+      "token_count": 164
     }
   ],
   "corpus_fingerprint": {
@@ -459,10 +472,10 @@
     "content-head": "333ff41166f6e7e4f57f5d034537f9c581b677ac9898bcf3727dbec7ed1ae5e1",
     "data-object": "09f32f065e9f0f84556a6be59430f658968762d2bc1dbfa094706f72e38e9274",
     "did": "712d1e7a6a12196677b171fd644ce34e6e52b310256716696eeab0a4aeabaead",
-    "documentation": "af79882e6fe2900fb398ac7e6b9ab13d5f040a20fa1f12fb4019ff6e35070e72",
+    "documentation": "c567b242bee3dcea27b7ab3f3546a1466a746b0b4719f7e00eb9cd2aa1c140d7",
     "godot-veneer": "29482caf8c04688e1092d7e40305f83d4a77e05724b8d88bd9015a0d64589d86",
     "ground-truth": "8f74f39a6c0dd0eb5409a8c79993229ab086339d8a90c548f0762eaafc0351b2",
-    "helen-alice": "6ac17c533642bb13420b00f5c8959b6bfa7783fe7cc24f6de1adf0f7c1e347ee",
+    "helen-alice": "8319ad029cb609c049b233a442bfc45a5d3a5895559ba450e918d970a585a119",
     "info-object": "86e01eef6f324b005dbbde73e9612169a2be7d44aa0466c1e5cdac1a246ae29a",
     "lab-harness": "cabdbba343197fd597e0fe9fd637e3995fab9b31922fd70078e22ccaf3fd8e72",
     "lean4-kernel": "fa62e5dc31d94c6becd2973a6936b51e34c9edb5a28b86a735035930c71408dd",
@@ -472,6 +485,7 @@
     "quantale": "082f06c9e582bd41067765f3443cdb3ee95051b0b675a509db16a1b61809b97b",
     "recorded-conflict": "d275cb57c91d18a3921225c59cbb9f4428d1f5c4cd892551bc437a3b2de3cac6",
     "rina": "af92bca6f04be3037c1557dd29be5862d43dbde71d18eed828a9258dd33519e6",
+    "running-examples": "c8fdd3d1556cae6d91084d83a7f02a2d72edce17a7b6230d5e7f08ff34145b37",
     "scoped-close": "be28d02c96fb939fc2069c7efb8431393fa45f7cc83d9a6f6dc3798987f1b5b6",
     "sel4": "7045f3865f155a769f1d803af4d174b43f4dcf604500b988a339f5dfa085ba7d",
     "session": "4768f625e70c1e18553d9c3171002ae160a7d713aeb031d1f9eb69ab69a18139",

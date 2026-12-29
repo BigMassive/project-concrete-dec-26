@@ -17,7 +17,7 @@ During genesis, the only data that the identity system has are public keys and p
 
 If the identity system has already identified Alice, for instance with a camera, and the certainty of that already meets the necessary criteria to use an authority, then there is no reason for Alice to conduct a separate login task. Login remains one identity source. It is one way to raise the estimate. It is not a required extra step once the estimate already covers the grant.
 
-This draft is parked for later review. Live `principal` still says a PIN is a console secret, not the principal. Live `session` and `RUNNING_EXAMPLE.md` still have Alice log in on the current beat. A draft `distributed-identity` note already covers many later sources. Those neighbours stay unchanged until the author reviews this note.
+This draft is parked for later review. Live `principal` still says a PIN is a console secret, not the principal. Live `session` and `docs/examples/helen-alice.md` still have Alice log in on the current beat. A draft `distributed-identity` note already covers many later sources. Those neighbours stay unchanged until the author reviews this note.
 
 ## Tie-in to Helen and Alice
 

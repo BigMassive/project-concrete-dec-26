@@ -5,7 +5,7 @@ This repository is a documentation test for CONCRETE. September remains in `sep_
 ## Read first
 
 1. `ARCHITECTURE_CHARTER.md`
-2. `RUNNING_EXAMPLE.md`
+2. `docs/concept-notes/running-examples.md`
 3. `docs/concept-notes/documentation.md`
 4. `docs/concept_graph.json`
 

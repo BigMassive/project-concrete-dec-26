@@ -130,11 +130,6 @@ else:
             remote_path="/opt/concrete/ARCHITECTURE_CHARTER.md",
             copy=True,
         )
-        .add_local_file(
-            str(LOCAL_ROOT / "RUNNING_EXAMPLE.md"),
-            remote_path="/opt/concrete/RUNNING_EXAMPLE.md",
-            copy=True,
-        )
     )
     app = modal.App("project-concrete-dec-26")
     secrets = []
