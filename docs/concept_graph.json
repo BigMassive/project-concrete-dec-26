@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T11:10:01.636651+00:00",
-  "concept_note_count": 32,
+  "generated_at": "2026-12-29T12:33:03.439914+00:00",
+  "concept_note_count": 33,
   "order": [
     "computing-pre-history",
     "concrete",
@@ -23,6 +23,7 @@
     "lean4-kernel",
     "rina",
     "running-examples",
+    "north-sea-drift",
     "sel4",
     "socio-technical",
     "space-time",
@@ -344,6 +345,22 @@
       "example_scene": "helen-alice",
       "stability": "core",
       "path": "docs/concept-notes/maths.md"
+    },
+    "north-sea-drift": {
+      "id": "north-sea-drift",
+      "title": "North Sea Drift",
+      "layer": "scene",
+      "prerequisites": [
+        "running-examples",
+        "circle-of-trust"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/north-sea-drift.md"
     },
     "possibilia": {
       "id": "possibilia",

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>North Sea Drift · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>north-sea-drift</code> · <strong>Layer:</strong> scene</p>
+<h1>North Sea Drift</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> North Sea Drift is a named running example.  Four parties fuse incomplete radar, buoy, weather, and positioning records after canisters fall overboard. It helps to highlight how multiple disparate organisations can use CONCRETE to deal with a dynamic situation that would otherwise not be feasible.</p>
+</blockquote>
+<p>North Sea Drift allows us to explore many parts of CONCRETE including: dynamically combining measurement uncertainties, the combined use of 4D and quantum ontologies, and sharing data without sharing secrets.  It provides us with a backdrop to explore how disparate organisations might cooperate in the future.</p>
+<h2>Example background</h2>
+<p>Four different organisations have never integrated their systems. They must cooperate in an emergency. Each organisation has its own CONCRETE system (four parties, four Circles of Trust).</p>
+<ul>
+<li><strong>Node Alpha.</strong> A commercial cargo fleet vessel, MV Borealis.</li>
+<li><strong>Node Beta.</strong> A shore oceanographic centre. It operates coastal radar, drifting buoys, and ocean models.</li>
+<li><strong>Node Gamma.</strong> A research vessel, RV Heisenberg. It carries a chip-scale atomic clock and classified sensor resolution.</li>
+<li><strong>Node Delta.</strong> A search-and-rescue drone swarm coordinator.</li>
+</ul>
+<p>At 09:40 UTC in a North Sea gale, a sealed container of 12 hazardous canisters breaks loose aboard Borealis and falls overboard. Between 09:45 and 11:30 UTC the four nodes must fuse incomplete radar sweeps, drifting buoy telemetry, probabilistic weather ensembles, and positioning fixes to locate the canisters.</p>
+<h3>Original demonstration concepts</h3>
+<p>(This example can be used for many things, but here are some of the original uses)</p>
+<p>This was used to highlight how clock drift can be managed, how to deal with and benefit from sensor contradictions, the need for CONCRETE to deal with feedback loops (when system A feeds B feeds C, but C feeds A - this has to be dealt with), and Gamma’s need to help without exposing classified sensor resolution.</p>
+<p>A drifting buoy stamps wave telemetry with its local time and a ±50 ms drift bound. Gamma’s clock is given as ±2 ns. A fused position without those bounds would invent a sharpness the hardware does not have.</p>
+<p>Agreeing canister tracks may join. A discrepancy on one canister, numbered 12, is kept as a conflict on that overlap. The rest of the join can still stand.</p>
+<p>To hide classified sensor sharpness, Gamma may share a wider position bound that still keeps the true fix inside it. That coarsening is a local ±0.05 m accuracy widened to a shared ±25.0 m envelope. Live <a href="uncertainty.html">Uncertainty</a> already uses the wider-bound reading, without those two figures.</p>
+<p>#### Worked questions</p>
+<p>May a fused track drop the buoy’s ±50 ms bound, or Gamma’s ±2 ns clock bound?</p>
+<p>May Gamma share a wider envelope that still contains the true fix, without exposing classified resolution?</p>
+<p>If the records disagree on canister 12, may the agreeing tracks still join, with that conflict kept?</p>
+<h2>Tie-in to running examples</h2>
+<p>North Sea Drift is itself a running example.  Other concepts notes can point to it to highlight an implementation opportunity and/or provide a user with a practical example and/or point the user to a (downstream) live example of that concept in a running system.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/running-examples.html"><span class="note-slip-title">Running examples</span><span class="note-slip-meta"><code>running-examples</code> · Veneer and scene</span></a></li>
+<li><a class="note-slip" href="../concept-notes/circle-of-trust.html"><span class="note-slip-title">Circle of Trust</span><span class="note-slip-meta"><code>circle-of-trust</code> · Names and people</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">North Sea Drift</p>
+<p class="note-slip-meta"><code>north-sea-drift</code> · Veneer and scene</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

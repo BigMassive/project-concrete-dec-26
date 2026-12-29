@@ -1,5 +1,5 @@
 {
-  "concept_note_count": 32,
+  "concept_note_count": 33,
   "embedding_model": "gemini-embedding-001",
   "embedding_dimensions": 768,
   "notes": [
@@ -29,7 +29,7 @@
       ],
       "path": "docs/concept-notes/concrete.md",
       "primer": "CONCRETE is a programme for minimal digital foundations that people and organisations can co-adopt: security, data, information, computation, and resource management. Self-determination and teamwork are both first-class. This December repository is a documentation test of that programme, not a new programme.",
-      "token_count": 252
+      "token_count": 258
     },
     {
       "id": "documentation",
@@ -265,6 +265,7 @@
       ],
       "used_by": [
         "rina",
+        "north-sea-drift",
         "helen-alice"
       ],
       "path": "docs/concept-notes/circle-of-trust.md",
@@ -304,10 +305,25 @@
       "prerequisites": [
         "concrete"
       ],
-      "used_by": [],
+      "used_by": [
+        "north-sea-drift"
+      ],
       "path": "docs/concept-notes/running-examples.md",
       "primer": "This repository uses running examples. A ConceptNote may link to one example, or to several, when those scenes show the concept. Helen and Alice is one running example. It is the default `example_scene` and the September lab beat.",
-      "token_count": 272
+      "token_count": 261
+    },
+    {
+      "id": "north-sea-drift",
+      "title": "North Sea Drift",
+      "layer": "scene",
+      "prerequisites": [
+        "running-examples",
+        "circle-of-trust"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/north-sea-drift.md",
+      "primer": "North Sea Drift is a named running example.  Four parties fuse incomplete radar, buoy, weather, and positioning records after canisters fall overboard. It helps to highlight how multiple disparate organisations can use CONCRETE to deal with a dynamic situation that would otherwise not be feasible.",
+      "token_count": 368
     },
     {
       "id": "sel4",
@@ -456,8 +472,8 @@
       ],
       "used_by": [],
       "path": "docs/concept-notes/helen-alice.md",
-      "primer": "Helen and Alice are the running scene. Helen founds a Circle of Trust as King. Alice is admitted, logs in, discovers names, and authors an information object. A principal without a covering authority is refused.",
-      "token_count": 164
+      "primer": "Helen and Alice are a running scene. Helen founds a Circle of Trust as King. Alice is admitted, logs in, discovers names, and authors an information object. A principal without a covering authority is refused.",
+      "token_count": 151
     }
   ],
   "corpus_fingerprint": {
@@ -468,24 +484,25 @@
     "cheri": "6a3a06fa230d6db42a317534eb07effffd5068770e035e76af5cdec306c7b447",
     "circle-of-trust": "f365e31ced23f0d993585e85ddd201d18b4e78e4656709dd4bc62ffc00d7e637",
     "computing-pre-history": "c05b91afff4f4f3b2aac0fac7e2d73b9baee9d2dcb22314f8f7ce8d0573cb319",
-    "concrete": "76d2544af30cc5f4050589e729ce046d4792ca9a4900289ebc9e9bdb735fb7c6",
+    "concrete": "11dcb1e23a1783a9ea4eeb24e8702872214b49fd76b3a6f869b621e183d67807",
     "content-head": "333ff41166f6e7e4f57f5d034537f9c581b677ac9898bcf3727dbec7ed1ae5e1",
     "data-object": "09f32f065e9f0f84556a6be59430f658968762d2bc1dbfa094706f72e38e9274",
     "did": "712d1e7a6a12196677b171fd644ce34e6e52b310256716696eeab0a4aeabaead",
     "documentation": "c567b242bee3dcea27b7ab3f3546a1466a746b0b4719f7e00eb9cd2aa1c140d7",
     "godot-veneer": "29482caf8c04688e1092d7e40305f83d4a77e05724b8d88bd9015a0d64589d86",
     "ground-truth": "8f74f39a6c0dd0eb5409a8c79993229ab086339d8a90c548f0762eaafc0351b2",
-    "helen-alice": "8319ad029cb609c049b233a442bfc45a5d3a5895559ba450e918d970a585a119",
+    "helen-alice": "476843f3cc69794e4af14bb827bb7e1f2f2ad1b3df826ee11f877c62395eef90",
     "info-object": "86e01eef6f324b005dbbde73e9612169a2be7d44aa0466c1e5cdac1a246ae29a",
     "lab-harness": "cabdbba343197fd597e0fe9fd637e3995fab9b31922fd70078e22ccaf3fd8e72",
     "lean4-kernel": "fa62e5dc31d94c6becd2973a6936b51e34c9edb5a28b86a735035930c71408dd",
     "maths": "f75d47ab7c6f96929692173cc06d964ed64fe55da8264f533054770536296d48",
+    "north-sea-drift": "63524c9c05a3dc5306a34afd9719a33e94762b8de4ffdd29b7b6023706e06ac1",
     "possibilia": "56812dc77aa26c5564f9e3989da7e9aff53f0906bea39aa96b8fc51f7ee91338",
     "principal": "91a1457a45483b85e6de7b3b41b2e212a60596104dc9b868c8da5f1c52174b36",
     "quantale": "082f06c9e582bd41067765f3443cdb3ee95051b0b675a509db16a1b61809b97b",
     "recorded-conflict": "d275cb57c91d18a3921225c59cbb9f4428d1f5c4cd892551bc437a3b2de3cac6",
     "rina": "af92bca6f04be3037c1557dd29be5862d43dbde71d18eed828a9258dd33519e6",
-    "running-examples": "c8fdd3d1556cae6d91084d83a7f02a2d72edce17a7b6230d5e7f08ff34145b37",
+    "running-examples": "8644917f9e254cf53b121768b515d38765296d62111fe1c8b41385505c5b7b1d",
     "scoped-close": "be28d02c96fb939fc2069c7efb8431393fa45f7cc83d9a6f6dc3798987f1b5b6",
     "sel4": "7045f3865f155a769f1d803af4d174b43f4dcf604500b988a339f5dfa085ba7d",
     "session": "4768f625e70c1e18553d9c3171002ae160a7d713aeb031d1f9eb69ab69a18139",

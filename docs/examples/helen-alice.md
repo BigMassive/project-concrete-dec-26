@@ -30,3 +30,7 @@ Alice authors an information object: a DID, a first commit on IPFS, and a Conten
 A newcomer can follow Helen and Alice without the ADR set. An architect can see ground truth: Identity for the head, IPFS for bytes, OTP for the check, Godot as veneer. An implementer can see which facts September already built and which this prototype documents with the rest of the foundation.
 
 Helen and Alice remains the default `example_scene` in ConceptNote frontmatter, and the September lab beat.
+
+## Tie-in to running examples
+
+Helen and Alice is itself a running example.  Other concepts notes can point to it to highlight an implementation opportunity and/or provide a user with a practical example and/or point the user to a (downstream) live example of that concept in a running system.

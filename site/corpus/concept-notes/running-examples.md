@@ -29,7 +29,7 @@ North Sea Drift is the offshore measurements scene. Four parties fuse incomplete
 
 A ConceptNote may use this example for bounded measurements, incomplete sensors, clock bounds, or combining records from parties that do not share one editor.
 
-The scene background currently sits in `docs/drafts/NORTH_SEA_DRIFT.md` until that background is accepted. The draft ConceptNote is `docs/drafts/north-sea-drift.md`.
+The ConceptNote is [North Sea Drift](north-sea-drift.html).
 
 ## Manufacturing and healthcare
 

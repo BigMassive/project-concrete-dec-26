@@ -18,7 +18,7 @@ The stronger shape is a graph of ConceptNotes. Each ConceptNote has a stable id,
 
 CONCRETE is inclusive on purpose. Foundations are useful only if more than one party can adopt them. A Circle of Trust is one such party-set. Many circles are many instances. The prototype does not mandate CONCRETE on any population. It tries to make the foundations implementable enough to throw away what does not pay rent.
 
-The Helen and Alice scene is the first worked example. Programme vision and repository decision density stay apart. September’s tree remains the working mock that December does not edit.
+Helen and Alice is about the early genesis stages of getting CONCRETE running. It was historically first, but we can discount this here. Programme vision and repository decision density stay apart. September’s tree remains the working mock that December does not edit.
 
 ## The name
 

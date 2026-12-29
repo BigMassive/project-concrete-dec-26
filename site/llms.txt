@@ -45,6 +45,7 @@ Start with the charter, the running examples, and the documentation ConceptNote.
 - [Lean 4 kernel track](corpus/concept-notes/lean4-kernel.md): `lean4-kernel`
 - [RINA](corpus/concept-notes/rina.md): `rina`
 - [Running examples](corpus/concept-notes/running-examples.md): `running-examples`
+- [North Sea Drift](corpus/concept-notes/north-sea-drift.md): `north-sea-drift`
 - [seL4](corpus/concept-notes/sel4.md): `sel4`
 - [Socio-technical](corpus/concept-notes/socio-technical.md): `socio-technical`
 - [Space-time piece](corpus/concept-notes/space-time.md): `space-time`
