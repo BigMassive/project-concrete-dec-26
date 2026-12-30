@@ -23,7 +23,7 @@ Ordinary network time and satellite time are not the whole answer. A distributed
 
 Time can also be used to change another party’s capability. Automation and consent matter. A coherent layered security model has to cover that use.
 
-Fibre for time and fibre for data need not be the same path. Physical networking end points may themselves be timed.
+Fibre for time and fibre for data need not be the same path. Physical networking end points may themselves be timed. The fibre underlay will change. Dense wavelength-division multiplexing is one candidate plant.
 
 The CONCRETE clock standard, the national time tie, and the lab stand-in are still open. The lab uses ordinary machine time on TCP/IP, labelled as lab.
 

@@ -17,7 +17,7 @@ The charter and September vocabulary agree on that split. Briefing slides say ev
 
 A node holds what is the box rather than the circle: vault, power, boot stage, endorsement key, and who is logged in. Circle facts live on Identity and IPFS. Godot draws the node. It does not become the node.
 
-The sources do not yet give a full product definition of node identity beyond the endorsement-key story, or a rule for constrained devices that are not full computers. The programme site itself marks that as unfinished.
+The sources do not yet give a full product definition of node identity beyond the endorsement-key story, or a rule for constrained devices that are not full computers. The programme site itself marks that as unfinished. Node hardware will change. CONCRETE needs to look at both the present machine and the near-future machine.
 
 ## Tie-in to Helen and Alice
 

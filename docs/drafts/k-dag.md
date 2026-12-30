@@ -19,7 +19,7 @@ The lock is not the [authority](authority.html). Authority says who may ask. K_D
 
 ## One name, one lock
 
-Each named object can have its own K_DAG. A document and a tighter sentence inside that document should not share one key if the two have different readers. Nested readerships need that split: a tighter reader may see more, and a wider reader must not recover the tighter key from the wider one.
+Each named object can have its own K_DAG. A document and a tighter sentence inside that document should not share one key if the two have different readers. [Nested information](nested-information.html) needs that split: a tighter reader may see more, and a wider reader must not recover the tighter key from the wider one.
 
 The key lives in the reader’s [vault](vault.html) while it is in use. The user still does not see the raw key. Unlocking is a node act, after identity and authority have been checked.
 

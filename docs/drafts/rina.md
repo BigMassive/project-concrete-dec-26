@@ -40,6 +40,8 @@ Financial-style management of networking resources is still open.
 
 Packet switching is not the only way to move data. [Physical data movement](physical-data-movement.html) and one-way paths exist. Those paths do not remove the need for a programme networking architecture.
 
+[DWDM](dwdm.html) is a candidate physical underlay for RINA: many light channels on one fibre. [Technology](technology.html) records that the underlay will change.
+
 ## Tie-in to examples
 
 [Helen-Alice](helen-alice.html), on one laptop, does not need RINA to found a circle or to log in. A second node needs a labelled network path. The beat runs on the lab harness over TCP/IP.

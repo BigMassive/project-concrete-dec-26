@@ -11,7 +11,7 @@
       "used_by": [],
       "path": "docs/concept-notes/computing-pre-history.md",
       "primer": "Computing rests on maths, physics, and a long run of engineering decisions. Some of those decisions have been baked in over time. Computing is socio-technical. If there are things we do not like, we can change them.",
-      "token_count": 326
+      "token_count": 337
     },
     {
       "id": "concrete",
@@ -263,7 +263,7 @@
       ],
       "path": "docs/concept-notes/node.md",
       "primer": "A node is one computing participant. CONCRETE defines what it means to be a node. The September lab runtime is Elixir/OTP. The product isolation story remains CHERI, seL4, and a PQC TPM, documented with the rest of the node story.",
-      "token_count": 157
+      "token_count": 168
     },
     {
       "id": "physical-data-movement",
@@ -398,7 +398,7 @@
       ],
       "path": "docs/concept-notes/cheri.md",
       "primer": "CHERI attaches bounds and permissions to pointers. In CONCRETE it is part of the product isolation story for a node. September\u2019s lab does not run CHERI. This prototype documents CHERI with the rest of the node story.",
-      "token_count": 111
+      "token_count": 118
     },
     {
       "id": "circle-of-trust",
@@ -472,7 +472,7 @@
       ],
       "path": "docs/concept-notes/rina.md",
       "primer": "RINA is the Recursive InterNetwork Architecture: communication as distributed IPC. In CONCRETE it is the programme networking path. The lab path is TCP/IP. A TCP harness must be labelled as a harness.",
-      "token_count": 324
+      "token_count": 339
     },
     {
       "id": "running-examples",
@@ -705,7 +705,7 @@
       ],
       "path": "docs/concept-notes/spacetime-sync.md",
       "primer": "Clocks are part of the foundation. A timestamp without a drift bound is incomplete. Position and time mix. Disconnect is a normal open interval. Shared time lets nodes compare claims about the same piece of the world.",
-      "token_count": 180
+      "token_count": 192
     },
     {
       "id": "spacetime-security",
@@ -718,7 +718,7 @@
       "used_by": [],
       "path": "docs/concept-notes/spacetime-security.md",
       "primer": "Clocks and positions are part of security. Greater accuracy brings greater capability. The reverse is also true: interference with clocks or positions can interfere with people. Spacetime itself needs to be protected.",
-      "token_count": 228
+      "token_count": 238
     },
     {
       "id": "trust-boundary-gateway",
@@ -744,7 +744,7 @@
       ],
       "path": "docs/concept-notes/trusted-hardware.md",
       "primer": "Hardware can never be fully trusted. Trust is not a binary trusted or untrusted fact. It is a risk. A node needs a working account of whether the hardware is what it claims to be, whether it has been tampered with, and whether it does what is expected.",
-      "token_count": 281
+      "token_count": 285
     },
     {
       "id": "hardware-identity",
@@ -757,7 +757,7 @@
       "used_by": [],
       "path": "docs/concept-notes/hardware-identity.md",
       "primer": "A node\u2019s hardware needs a durable identity. Access control, networking, and trust all need to name the machine, not only the person. Hardware identity is that name, and the account of whether this box is the box it claims to be.",
-      "token_count": 177
+      "token_count": 184
     },
     {
       "id": "uncertainty",
@@ -854,9 +854,9 @@
     "bootstrap-authority": "1c78264a2a1172030ee3cd20ea5cec00bb6e164bb747f4f4f205fdd51f743f84",
     "capability": "e5c65d67de9967a8479176e76704e247888701285f3ceb59d3a2713d069c1f35",
     "chaos-engineering": "97aa90a560e503ecab8a260e872479539acb91334214cffa33438bd21fdb0326",
-    "cheri": "f9fd6364756a2540dd6783a904915f688714bacca7a723698744b175100fa1b5",
+    "cheri": "e47a1767f4653368512ab5839908fab6eb8424a9cd3a0ef1695b8f471b1c1397",
     "circle-of-trust": "0a4a3e3fa65ad35a911b80d15102336c76cf52c3df39a0ce84a9dddbdc9b2d55",
-    "computing-pre-history": "c05b91afff4f4f3b2aac0fac7e2d73b9baee9d2dcb22314f8f7ce8d0573cb319",
+    "computing-pre-history": "85ed979384ea5313911a150cbde9579c2b53c0a2b3d49aa3b5efc3914d286f1a",
     "concrete": "c75d3905a230733e86467c93a07a8bd089e24bfcad1684f0b8b6d382ac5bb5d0",
     "content-head": "bce59067d75ae5933e1c6ed3bfd15c795f968167a2edcb138db81f68f5764353",
     "data-obfuscation-and-synthetic-data": "0a6b0189c5abef7dea94ccba0be2b5693ecf97ea15c6ea4632d7c79e0385e8e8",
@@ -870,7 +870,7 @@
     "dynamic-risk-management": "e58f6168e8021182d0fde685e6b8d6ad5fad3d7f7263015b7eac2c8e3eca0939",
     "godot-veneer": "315d84babd2ab067ae94188d5a7587d3a8f2011b8b85543dc9137793932c8342",
     "ground-truth": "145585c24218c9489b876e2a3dfbe2fddcb49669e6553d343a230b6d0843ebc1",
-    "hardware-identity": "40df55ad62ec77559139a1288c34a6b67e5f25ade221579de89673a681222a06",
+    "hardware-identity": "ee9be288bb8b573671b1e4591b41a617d6db12adb33f2a87098a61c6c4c3058a",
     "helen-alice": "476843f3cc69794e4af14bb827bb7e1f2f2ad1b3df826ee11f877c62395eef90",
     "info-object": "1f59de8aa3b31935fe4942a5c034d4c74a2841a21702a6bfd16d52e7fb2fbdf2",
     "iota-sel4-translation": "990bc1df819ad2d74feb5e3b6d25ad4f9515d17f7c18326161d85ef4da0d3dae",
@@ -881,7 +881,7 @@
     "lean4-kernel": "f353d392dc180cfb88ffa1be7f3c2af9be2f009be16b46e7bab98a872bc5cb6f",
     "manufacturing": "5a9d795cdfeef21cf18a1b4b7cb3a6d52a0ca9c7fd59d91999bce1a17cd2c0a9",
     "maths": "f75d47ab7c6f96929692173cc06d964ed64fe55da8264f533054770536296d48",
-    "node": "7e6b395f85f70164fdc4d9a5d48cf3f37d20203e9899cfa98fba30ccf0af7ebb",
+    "node": "6100666a71225c9d33c6c54262dc343a4c6f68e9ad1f895f609dadabe358bf62",
     "north-sea-drift": "63524c9c05a3dc5306a34afd9719a33e94762b8de4ffdd29b7b6023706e06ac1",
     "physical-data-movement": "a2ab18601ab4831c1b8e8a23c1abb97a4f6f068e8a58eecfbdcd4d0adb986a76",
     "possibilia": "4bfc67283994320ce8d048df160306a767e37aa3358c6eeddd378667f21621dc",
@@ -891,7 +891,7 @@
     "programming-techniques": "944bd1d8fb1f73743ff42130edbba70ef8e685ea0df96bb8fafa501f30d1bb61",
     "quantale": "ebe0fda65aa99eec844f6edd4d82ba4cc33c974dd03dd2c690c5437be29a0342",
     "recorded-conflict": "4e045363fc8fe449852751ebb717a3431d6476e3ca74e3d140b211c011567f11",
-    "rina": "712467ae475e7d892bdd538c5f0713e147fa41a4c8ad1aabfedf073a14a270d0",
+    "rina": "2e97c2eed4bf36ea1d27b4d89803691f6a3770c80c319921d126cc3ee824f996",
     "risk": "23a32eb35b8bff77887c9c5a8f6f315b399751e6542159cea538e458a7f294a5",
     "running-examples": "eb636f21fd8437e2a109f0ca1613e9bd7cfa6e2f517c4da396b4dcd5e12456b3",
     "sat-solving": "e605650f743bfe233ebb16558221146670ab8575f845bb839e51a2a335564f1b",
@@ -900,10 +900,10 @@
     "session": "00ecd8b907b4a6cfed5e7bc56787497764dabb6c267780db1bd2002341a19e2d",
     "socio-technical": "0e9b19d67ae31ae6c5cac349850e03be43935128c6564d0d6d6b2e88bd696322",
     "space-time": "9c89c89b23951a02a745d2bfce7e2f070be193e3f3b4677feff2b13b4c84ab32",
-    "spacetime-security": "a293ecae1df152cbc7164ea65368153360290d4280b64cb0afd9d5e89b9a6c98",
-    "spacetime-sync": "de3f0e9ef882748b4e947b2775941c5ce421acb6b6b60e3d90a4687136e2ef3f",
+    "spacetime-security": "d3309211b06f82639e5c395daf7ce2884a1d06038e4f9ef078bb3865518fb7dc",
+    "spacetime-sync": "e89934ea63f53390e6c5b3312633f5fb16e5f97fdbaa144fca764a52952ba270",
     "trust-boundary-gateway": "26e11a88511eda806fee983e8a75c136e3cb828cee259d1039d9487826ca9522",
-    "trusted-hardware": "22099bbc23f9c040eedee47c978b81d9ebb983f0e92d15b45217884f180d4592",
+    "trusted-hardware": "428e4ab3cf29e8f84a82f8de4a12b83bbe1eccdf13aae5ba91548e5157100922",
     "uncertainty": "ffbf7caea9601d05f8736e6e04b5363085d38b6d17da87e58803c1e4a7afdee1",
     "wendy-link": "cb7cd3e693c752235161b860d3ff862b4d179b938c9ed078eda2c1fde85dba61"
   }

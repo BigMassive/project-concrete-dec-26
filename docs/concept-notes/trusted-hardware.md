@@ -37,7 +37,7 @@ Hand-me-down hardware follows from risk management. If a processor’s provenanc
 
 ## What this note does not settle
 
-The detailed FPGA story is still open. The exact TPM enrolment path, the supply-chain checks, and the hand-me-down thresholds are still open. This note does not invent them.
+The detailed FPGA story is still open. Hardware technology will change. The exact TPM enrolment path, the supply-chain checks, and the hand-me-down thresholds are still open. This note does not invent them.
 
 September’s lab does not run CHERI, seL4, or a PQC TPM. The lab vault is a labelled stand-in.
 

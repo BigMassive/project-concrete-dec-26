@@ -19,7 +19,7 @@ September’s info object carries a read tree and a write tree. That is the lab 
 
 Need-to-know is not the data rule. Raw data access is a boss grant. An information read tree is not a substitute for that grant, and a data marker is not a substitute for a reader list.
 
-The sources do not settle how location limits, nested readerships, or Wendy-link need-to-know lists join the September trees. Those remain open.
+Location limits, and Wendy-link need-to-know lists, are still open. [Nested information](nested-information.html) is the draft account of tighter and looser wordings of one subject.
 
 ## Tie-in to Helen and Alice
 

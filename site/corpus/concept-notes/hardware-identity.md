@@ -21,7 +21,7 @@ A raw processor is rarely useful without peripherals. Those peripherals also nee
 
 Supply chain, tamper evidence, and hand-me-down use all depend on knowing which hardware this is. If identity is lost or forged, later risk judgements have nothing firm to stand on.
 
-The product encoding of hardware identity, beyond the endorsement-key story, is still open. This note does not invent it.
+The product encoding of hardware identity, beyond the endorsement-key story, is still open. This note does not invent it. The hardware that must be named will change over time.
 
 ## Tie-in to examples
 

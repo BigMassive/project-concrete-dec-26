@@ -33,6 +33,8 @@ A voucher can expire. A voucher can be limited to a task, a store, or a span of 
 
 [IOTA](iota.html) can mint unforgeable tokens: notes, vouchers with expiry, tickets. Those tokens can underpin this principle. A ledger token is not automatically an authority, and not automatically a seL4 capability.
 
+[Shared task object](shared-task-object.html) is one implementation approach for this principle in a distributed and decentralised setting: escrow on the ledger, a local node journal of work, and a settler that pays or stops the work.
+
 ## Dual gate
 
 The financial mechanism is a second, separate form of access control. A person needs the covering grant, and also a financial token, to achieve something. That pairing is the [dual gate](dual-gate.html). Each gate has its own primary purpose. Together they also act as complementary security measures: a stolen grant without funds, or stolen funds without a grant, should not be enough.

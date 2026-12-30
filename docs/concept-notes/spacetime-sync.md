@@ -17,7 +17,7 @@ The programme site: clocks orchestrate chips, stamp events, and matter for secur
 
 September also keeps god-view distinct from node belief for position. A node’s estimate is not automatically the world’s fact.
 
-The sources do not settle the CONCRETE clock standard, the national time tie, or the lab stand-in. The lab path uses ordinary machine time on TCP/IP, labelled as lab.
+The sources do not settle the CONCRETE clock standard, the national time tie, or the lab stand-in. The lab path uses ordinary machine time on TCP/IP, labelled as lab. Clock hardware and the fibre underlay will change. A candidate plant is dense wavelength-division multiplexing on fibre.
 
 ## Tie-in to Helen and Alice
 

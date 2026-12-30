@@ -17,7 +17,7 @@ The programme site: clocks orchestrate chips, stamp events, and matter for secur
 
 September also keeps god-view distinct from node belief for position. A node’s estimate is not automatically the world’s fact.
 
-The sources do not settle the CONCRETE clock standard, the national time tie, or the lab stand-in. The lab path uses ordinary machine time on TCP/IP, labelled as lab.
+The CONCRETE clock standard, the national time tie, and the lab stand-in are still open. The lab path uses ordinary machine time on TCP/IP, labelled as lab. [DWDM](dwdm.html) is a candidate physical underlay for clock sync, including a path shared with RINA. [Technology](technology.html) records that clocks and fibres will change.
 
 ## Tie-in to Helen and Alice
 
