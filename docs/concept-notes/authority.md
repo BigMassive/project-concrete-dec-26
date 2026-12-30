@@ -22,6 +22,6 @@ Most user authorities in the Helen and Alice beat point at a workspace CID. Runn
 
 The useful questions are which principal holds which verb on which resource. The picture and the authority record stay apart. The check sits on the mutate path, not in the veneer.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Alice may run a workspace she has been granted. She may not run W1. The denial is the missing covering authority, not a special lock on W1. Helen can run W1 because she holds the bootstrap authority **any**. Godot must show OTP’s refusal, not a local success.

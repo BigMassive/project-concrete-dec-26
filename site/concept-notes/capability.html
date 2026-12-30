@@ -34,7 +34,7 @@
 <p>The programme site states the seL4 sense. A capability bestows fine-grained access to sub-components, processes, networking, memory, disks, and other resources of the node. CONCRETE’s access-control story is based on that kernel model. The golden thread runs from the authoriser to the hardware.</p>
 <p>December therefore keeps two words apart. An <strong>authority</strong> is the grant one user gives another. A <strong>capability</strong> is the seL4 token that the machine actually honours. September’s lab checked holder, verb, and resource, and called that record a capability. That is a September lab fact. The translation from authority into seL4 capabilities belongs with the rest of the access story. This note does not invent that mechanism.</p>
 <p>CHERI capabilities are hardware pointer bounds. They rhyme with seL4 capabilities and must not be collapsed into a user grant. An IOTA ControllerCap signs an Identity update. It is not a seL4 capability, and it is not a user’s authority.</p>
-<h2>Tie-in to Helen and Alice</h2>
+<h2>Tie-in to running examples</h2>
 <p>When Alice is refused W1, the lab shows a missing grant. In the product story that refusal is also a missing capability: the node has nothing unforgeable that lets her run W1. Helen’s bootstrap authority is the special grant that can cover such a capability. The beat itself still runs on the lab node.</p>
 </article>
 <section class="neighbourhood" aria-labelledby="neighbourhood-heading">
@@ -56,6 +56,7 @@
 <h3>Used by</h3>
 <ul class="note-slip-list">
 <li><a class="note-slip" href="../concept-notes/cheri.html"><span class="note-slip-title">CHERI</span><span class="note-slip-meta"><code>cheri</code> · Node isolation, networking, and formal track</span></a></li>
+<li><a class="note-slip" href="../concept-notes/iota-sel4-translation.html"><span class="note-slip-title">IOTA to seL4 translation</span><span class="note-slip-meta"><code>iota-sel4-translation</code> · Node isolation, networking, and formal track</span></a></li>
 </ul>
 </div>
 </div>

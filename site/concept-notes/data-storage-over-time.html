@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Data storage over time · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>data-storage-over-time</code> · <strong>Layer:</strong> programme</p>
+<h1>Data storage over time</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> Live networks are not the only store. Organisations need to keep large amounts of data for a long time. Storage over time has to keep names, commits, and provenance usable after the original node has moved on.</p>
+</blockquote>
+<p><a href="ipfs.html">IPFS</a> holds content-addressed blocks. A <a href="did.html">DID</a> and a <a href="content-head.html">ContentHead</a> keep a lasting name while the bytes change. Long-term storage has to keep that pair readable: the name, the commit that was current, and the bytes that commit named.</p>
+<p>Copies may sit on many nodes. A car node may overwrite local sensor data. A replica elsewhere can keep the block for later use. Pay-to-store choices, garbage collection, and “no data swamps” belong with resource management.</p>
+<h2>Compression and Quantale</h2>
+<p>Long stores grow. Compression is one way to keep them usable. A lawful combination rule matters if compressed or summarised records are later fused with fuller ones. Live <a href="quantale.html">Quantale</a> is the working name for an ordered combination of evidence and authority. Whether Quantale is the compression rule for storage over time is not settled. This note does not invent that mechanism. A compressed record must not silently become sharper, or more authoritative, than the evidence that remains.</p>
+<p><a href="physical-data-movement.html">Physical data movement</a> is one way a long store travels when the network is the slower or dearer path.</p>
+<p>The media set, the retention rules, and the compression operators are still open.</p>
+<h2>Tie-in to examples</h2>
+<p>Alice’s information object in <a href="helen-alice.html">Helen-Alice</a> already has a DID and a moving head. A later reader of an old commit needs the bytes that commit named, even if the live head has moved on.</p>
+<p><a href="north-sea-drift.html">North Sea Drift</a> produces radar, buoy, weather, and positioning records that parties may need after the gale, not only during it.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/ipfs.html"><span class="note-slip-title">IPFS</span><span class="note-slip-meta"><code>ipfs</code> · Programme</span></a></li>
+<li><a class="note-slip" href="../concept-notes/ground-truth.html"><span class="note-slip-title">Ground truth</span><span class="note-slip-meta"><code>ground-truth</code> · Programme</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Data storage over time</p>
+<p class="note-slip-meta"><code>data-storage-over-time</code> · Programme</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/physical-data-movement.html"><span class="note-slip-title">Physical data movement</span><span class="note-slip-meta"><code>physical-data-movement</code> · Programme</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

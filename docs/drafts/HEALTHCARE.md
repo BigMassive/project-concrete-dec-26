@@ -1,6 +1,6 @@
 # Running example draft: healthcare
 
-This is a draft background for a healthcare running example. It is not yet a scene. Helen and Alice remain the scene every December ConceptNote must be able to explain. North Sea Drift remains the measurements illustration.
+This is a draft background for a healthcare running example. It is not yet a scene. Helen and Alice and North Sea Drift are other running examples in this repository.
 
 The charter says further running examples may be added when the corpus has a scene for them, and that the charter does not invent those scenes. The sources name healthcare as a domain. They do not yet give a healthcare beat with parties, a worked question, and an outcome.
 
@@ -18,7 +18,7 @@ The charter says further running examples may be added when the corpus has a sce
 
 ## What a running example would still need
 
-A healthcare scene would need the same kind of specification Helen and Alice already have:
+A healthcare scene would need the same kind of specification a running example already needs:
 
 - named parties, such as a care team, a patient, and any other circle that must cooperate
 - a starting condition
@@ -30,8 +30,8 @@ The sources do not settle those points. This draft does not invent a patient, a 
 
 ## What this example would be for
 
-If a scene is later accepted, a ConceptNote could use it when the question is about need-to-know, sharing across circles such as health and social care, or combining records from parties that do not share one editor. Until that scene exists, a briefing should keep using Helen and Alice, and North Sea Drift where the question is about bounded measurements.
+If a scene is later accepted, a ConceptNote could use it when the question is about need-to-know, sharing across circles such as health and social care, or combining records from parties that do not share one editor. Until that scene exists, a briefing can use another accepted running example when that scene shows the question. This draft does not invent the healthcare scene.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
-Helen founding a circle, Alice authoring an information object, and a refused mutate remain the acceptance beats. A later healthcare example would have to show those same kinds of facts in a care setting, without replacing the lab scene this repository is testing.
+Healthcare is itself a running example.  Other concepts notes can point to it to highlight an implementation opportunity and/or provide a user with a practical example and/or point the user to a (downstream) live example of that concept in a running system.

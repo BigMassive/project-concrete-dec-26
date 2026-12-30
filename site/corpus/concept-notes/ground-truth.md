@@ -20,6 +20,6 @@ When Identity is not configured, September kept a lab DID path so a test could r
 
 After a mutate, the plaque is refreshed from the backend. Godot does not remember a head across a restart. Caches are labelled as caches.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 When Alice authors an information object, the DID document’s ContentHead moves. If Godot still shows the old plaque after a refresh, the veneer has invented state. The Helen and Alice scene is the daily test of ground truth: create, advance, deny, refresh, and still match Identity and IPFS.

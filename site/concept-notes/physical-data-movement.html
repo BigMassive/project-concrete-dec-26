@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Physical data movement · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>physical-data-movement</code> · <strong>Layer:</strong> programme</p>
+<h1>Physical data movement</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> Packet networks are not the only way to move data. Storage media can be carried. For large volumes, that path can be quicker and cheaper than a fibre transfer. Physical data movement is part of the foundation’s data story.</p>
+</blockquote>
+<p><a href="rina.html">RINA</a> is the programme networking path. It does not retire carried media. <a href="data-storage-over-time.html">Data storage over time</a> often produces volumes that a contested or thin link cannot move in useful time.</p>
+<p>A carried store still needs durable names, commits, and a covering grant. Moving a disk does not mint an authority. It does not make the bytes public. Provenance has to survive the journey: where the media came from, which commits it holds, and who was allowed to receive it.</p>
+<p>One-way paths exist beside carried media. Those paths have their own risks. They are not a substitute for naming and grants.</p>
+<p>The media types, the chain of custody, and the join to a Circle of Trust after the media arrives are still open. This note does not invent them.</p>
+<h2>Tie-in to examples</h2>
+<p><a href="north-sea-drift.html">North Sea Drift</a> may need a bulk radar or weather store moved to a party whose link is down. The names and bounds still have to travel with the bytes.</p>
+<p><a href="manufacturing.html">Manufacturing</a> already has geographically dispersed organisations. A large design or stock dataset may move by carried media when the network cannot.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/data-storage-over-time.html"><span class="note-slip-title">Data storage over time</span><span class="note-slip-meta"><code>data-storage-over-time</code> · Programme</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Physical data movement</p>
+<p class="note-slip-meta"><code>physical-data-movement</code> · Programme</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

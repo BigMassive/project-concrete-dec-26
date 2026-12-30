@@ -91,10 +91,5 @@ The public site is static HTML, CSS, and vanilla JavaScript, suitable for GitHub
 
 ## Running examples
 
-This repository uses more than one running example. A ConceptNote may link to one example, or to several, when those scenes show the concept. Further examples may be added when the corpus has a scene for them. This charter does not invent those scenes. The root concept is [Running examples](docs/concept-notes/running-examples.md).
+This repository uses more than one running example. A ConceptNote may link to one example, or to several, when those examples demonstrate the concept. The root concept for examples is [Running examples](docs/concept-notes/running-examples.md).
 
-**Helen and Alice** is specified in [docs/examples/helen-alice.md](docs/examples/helen-alice.md). Helen founds a Circle of Trust. Alice is admitted, logs in, and authors an information object. A principal without a covering authority is refused. The default `example_scene` in ConceptNote frontmatter remains `helen-alice`.
-
-**North Sea Drift** is the offshore measurements scene. Four parties fuse incomplete radar, buoy, weather, and positioning records after canisters fall overboard. The consulted papers call that scene Operation North Sea Drift. December uses **North Sea Drift**. A ConceptNote may use this example when the question is about bounded measurements, incomplete sensors, clock bounds, or combining records from parties that do not share one editor. The ConceptNote is [North Sea Drift](docs/concept-notes/north-sea-drift.md).
-
-Helen and Alice remains the September lab beat. North Sea Drift is the measurements beat. A briefing may use either, or both, when the concept needs them.

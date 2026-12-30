@@ -16,6 +16,6 @@ Operations need decisions. Helen must be able to found the circle. Alice must be
 
 September already scopes authority: an authority covers a verb and a resource; **any** is the exception that covers everything on a fresh instance. September’s lab called that grant a capability. This ConceptNote names the same instinct for claims that are not only mutates. A login session settles “Alice is seated” for this node and this interval. It does not settle Alice’s rights on another node.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Alice logged in is a scoped fact of this console session. Exit session ends that scope. Helen’s vault use must not linger. An authority denial is a scoped refusal: this principal, this mutate, this moment. Godot showing a local success would be an unscoped lie.

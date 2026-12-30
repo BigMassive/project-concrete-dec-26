@@ -26,6 +26,8 @@ Start with the charter, the running examples, and the documentation ConceptNote.
 
 - [Computing pre-history](docs/concept-notes/computing-pre-history.md): `computing-pre-history`
 - [CONCRETE](docs/concept-notes/concrete.md): `concrete`
+- [Distributed and decentralised](docs/concept-notes/distributed-and-decentralised.md): `distributed-and-decentralised`
+- [Distributed security](docs/concept-notes/distributed-security.md): `distributed-security`
 - [Documentation](docs/concept-notes/documentation.md): `documentation`
 - [Ground truth](docs/concept-notes/ground-truth.md): `ground-truth`
 - [DID](docs/concept-notes/did.md): `did`
@@ -33,8 +35,15 @@ Start with the charter, the running examples, and the documentation ConceptNote.
 - [Godot veneer](docs/concept-notes/godot-veneer.md): `godot-veneer`
 - [Info object](docs/concept-notes/info-object.md): `info-object`
 - [ContentHead](docs/concept-notes/content-head.md): `content-head`
+- [IOTA](docs/concept-notes/iota.md): `iota`
+- [IPFS](docs/concept-notes/ipfs.md): `ipfs`
+- [Data storage over time](docs/concept-notes/data-storage-over-time.md): `data-storage-over-time`
 - [Lab harness](docs/concept-notes/lab-harness.md): `lab-harness`
 - [Maths](docs/concept-notes/maths.md): `maths`
+- [Node](docs/concept-notes/node.md): `node`
+- [Physical data movement](docs/concept-notes/physical-data-movement.md): `physical-data-movement`
+- [Potential information content](docs/concept-notes/potential-information-content.md): `potential-information-content`
+- [Data obfuscation and synthetic data](docs/concept-notes/data-obfuscation-and-synthetic-data.md): `data-obfuscation-and-synthetic-data`
 - [Principal](docs/concept-notes/principal.md): `principal`
 - [Authority](docs/concept-notes/authority.md): `authority`
 - [Bootstrap authority](docs/concept-notes/bootstrap-authority.md): `bootstrap-authority`
@@ -42,13 +51,18 @@ Start with the charter, the running examples, and the documentation ConceptNote.
 - [Capability](docs/concept-notes/capability.md): `capability`
 - [CHERI](docs/concept-notes/cheri.md): `cheri`
 - [Circle of Trust](docs/concept-notes/circle-of-trust.md): `circle-of-trust`
+- [Distributed identity](docs/concept-notes/distributed-identity.md): `distributed-identity`
 - [Lean 4 kernel track](docs/concept-notes/lean4-kernel.md): `lean4-kernel`
+- [Programming techniques](docs/concept-notes/programming-techniques.md): `programming-techniques`
 - [RINA](docs/concept-notes/rina.md): `rina`
 - [Running examples](docs/concept-notes/running-examples.md): `running-examples`
 - [Manufacturing](docs/concept-notes/manufacturing.md): `manufacturing`
 - [North Sea Drift](docs/concept-notes/north-sea-drift.md): `north-sea-drift`
 - [seL4](docs/concept-notes/sel4.md): `sel4`
+- [IOTA to seL4 translation](docs/concept-notes/iota-sel4-translation.md): `iota-sel4-translation`
 - [Socio-technical](docs/concept-notes/socio-technical.md): `socio-technical`
+- [Principles](docs/concept-notes/principles.md): `principles`
+- [It's the King's data not yours](docs/concept-notes/kings-data.md): `kings-data`
 - [Space-time piece](docs/concept-notes/space-time.md): `space-time`
 - [Possibilia](docs/concept-notes/possibilia.md): `possibilia`
 - [Quantale](docs/concept-notes/quantale.md): `quantale`
@@ -56,6 +70,14 @@ Start with the charter, the running examples, and the documentation ConceptNote.
 - [Recorded conflict](docs/concept-notes/recorded-conflict.md): `recorded-conflict`
 - [SAT solving](docs/concept-notes/sat-solving.md): `sat-solving`
 - [Session](docs/concept-notes/session.md): `session`
+- [Spacetime synchronisation](docs/concept-notes/spacetime-sync.md): `spacetime-sync`
+- [Spacetime security](docs/concept-notes/spacetime-security.md): `spacetime-security`
+- [Trust-boundary gateway](docs/concept-notes/trust-boundary-gateway.md): `trust-boundary-gateway`
+- [Trusted hardware](docs/concept-notes/trusted-hardware.md): `trusted-hardware`
+- [Hardware identity](docs/concept-notes/hardware-identity.md): `hardware-identity`
 - [Uncertainty](docs/concept-notes/uncertainty.md): `uncertainty`
+- [Risk](docs/concept-notes/risk.md): `risk`
+- [Dynamic risk management](docs/concept-notes/dynamic-risk-management.md): `dynamic-risk-management`
+- [Chaos engineering](docs/concept-notes/chaos-engineering.md): `chaos-engineering`
 - [Wendy-link](docs/concept-notes/wendy-link.md): `wendy-link`
 - [Helen and Alice](docs/concept-notes/helen-alice.md): `helen-alice`

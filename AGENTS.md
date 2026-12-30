@@ -23,7 +23,9 @@ A CONCRETE question may use ordinary wording rather than ConceptNote titles. Run
 
 ## Authoring
 
-Add or revise one ConceptNote at a time. Show the sources. Write the file after the author accepts the draft. The full pass is in `docs/concept-notes/documentation.md`.
+Add or revise one ConceptNote at a time. Show the sources in the chat coherence pass. Write the file after the author accepts the draft. The full pass is in `docs/concept-notes/documentation.md`.
+
+ConceptNotes and drafts stand alone. Do not cite or re-reference source material in the note itself. Describe the concept. Link other ConceptNotes. Keep source labels in the chat, not in the file.
 
 When a ConceptNote is drafted, added, or revised, check it against:
 

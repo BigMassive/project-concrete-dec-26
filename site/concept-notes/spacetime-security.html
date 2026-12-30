@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Spacetime security · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>spacetime-security</code> · <strong>Layer:</strong> node-track</p>
+<h1>Spacetime security</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> Clocks and positions are part of security. Greater accuracy brings greater capability. The reverse is also true: interference with clocks or positions can interfere with people. Spacetime itself needs to be protected.</p>
+</blockquote>
+<p><a href="spacetime-sync.html">Spacetime synchronisation</a> is the service that lets nodes share time. This note is the security account of that service, and of the <a href="space-time.html">space-time pieces</a> that claims are about.</p>
+<p>A clock stamps events, orders security records, and feeds navigation. A synchronisation jump can change what a machine does next. A vehicle whose navigation solution jumps may move. Users do not want unknown ghosts in the machine.</p>
+<p>A 4D ontology treats timing as part of meaning. Changing the time of an event can change the picture of the world. That timing needs protection, not only measurement.</p>
+<p>Ordinary network time and satellite time are not the whole answer. A distributed circle needs a robust synchronisation path that can survive loss of those external references. A ledger can act as a crude clock. It is not a substitute for a proper spacetime service.</p>
+<p>Time can also be used to change another party’s capability. Automation and consent matter. A coherent layered security model has to cover that use.</p>
+<p>Fibre for time and fibre for data need not be the same path. Physical networking end points may themselves be timed.</p>
+<p>The CONCRETE clock standard, the national time tie, and the lab stand-in are still open. The lab uses ordinary machine time on TCP/IP, labelled as lab.</p>
+<h2>Tie-in to examples</h2>
+<p><a href="helen-alice.html">Helen-Alice</a> runs on one laptop. The beat does not yet show a clock jump, or a refused act because a timestamp could not be trusted.</p>
+<p><a href="north-sea-drift.html">North Sea Drift</a> already carries clock bounds. A fused track that dropped those bounds, or that accepted a silent clock jump, would invent a sharpness or a cause the parties cannot see.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/space-time.html"><span class="note-slip-title">Space-time piece</span><span class="note-slip-meta"><code>space-time</code> · Conceptual working names</span></a></li>
+<li><a class="note-slip" href="../concept-notes/spacetime-sync.html"><span class="note-slip-title">Spacetime synchronisation</span><span class="note-slip-meta"><code>spacetime-sync</code> · Node isolation, networking, and formal track</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Spacetime security</p>
+<p class="note-slip-meta"><code>spacetime-security</code> · Node isolation, networking, and formal track</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

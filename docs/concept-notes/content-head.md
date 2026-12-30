@@ -20,6 +20,6 @@ A failed head move must fail closed. If a Wendy-link cannot be written on both e
 
 ContentHead can be modelled as the mutable field of a named object in `Concrete.Core`. The Identity update goes through a typed path, not by scraping a CLI. A stale plaque is a refresh bug until the backend head is checked.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Alice’s first authoring writes a commit and moves ContentHead. If she edits the object, the DID is unchanged and the head advances. Helen can still resolve the same name. A denied mutate leaves the head where it was. Godot, after refresh, must show that unmoved head.

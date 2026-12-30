@@ -14,6 +14,6 @@ example_scene: helen-alice
 
 A capability in CONCRETE is the seL4 token for a system resource. CHERI is a hardware capability for memory. An authority is the grant one user gives another. These stories rhyme and must not be collapsed. A node that claims it can enforce a scoped close on the machine needs pointer bounds. OTP checks and a labelled lab vault are the September working path.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Alice’s login must not let a console bug use Helen’s key. On the September lab that is a vault and session rule on the BEAM. CHERI is the machine story for the same separation.

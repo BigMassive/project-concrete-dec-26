@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>IOTA to seL4 translation · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>iota-sel4-translation</code> · <strong>Layer:</strong> node-track</p>
+<h1>IOTA to seL4 translation</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> Access in CONCRETE has two machine facts that must stay joined. An <a href="iota.html">IOTA</a> token can carry a grant across a distributed circle. A <a href="sel4.html">seL4</a> <a href="capability.html">capability</a> is what the node actually honours. Translation turns the first into the second. Without a capability, nothing happens.</p>
+</blockquote>
+<p>December keeps three words apart. An <strong>authority</strong> is the grant one user gives another. An IOTA token is one way that grant can be minted, moved, and revoked on a ledger. A <strong>capability</strong> is the seL4 token for a resource on a node.</p>
+<p>The golden thread runs from the authoriser to the hardware. Translation is the join on that thread. A tool close to seL4 takes the ledger token and produces the kernel capabilities the act needs. A user-facing tool lets people construct and manage the ledger tokens. Nothing on the critical path proceeds without a covering grant, and nothing on the node proceeds without the matching capability.</p>
+<p>An IOTA ControllerCap that signs an Identity update is not a seL4 capability, and it is not a user’s authority. <a href="cheri.html">CHERI</a> pointer bounds are a third hardware story. These must not be collapsed.</p>
+<p>Live <a href="capability.html">Capability</a> already says the translation belongs with the access story, and that the live note does not invent the mechanism. This note names the duty. The exact translation rules, the lifetime of a derived capability, and the revoke path are still open. This note does not invent them.</p>
+<h2>Tie-in to examples</h2>
+<p>When Alice is refused W1 in <a href="helen-alice.html">Helen-Alice</a>, the lab shows a missing grant. In the product story that refusal is also a missing capability. The beat still runs on the lab node. The translation itself is not yet a lab path.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/capability.html"><span class="note-slip-title">Capability</span><span class="note-slip-meta"><code>capability</code> · Authority</span></a></li>
+<li><a class="note-slip" href="../concept-notes/sel4.html"><span class="note-slip-title">seL4</span><span class="note-slip-meta"><code>sel4</code> · Node isolation, networking, and formal track</span></a></li>
+<li><a class="note-slip" href="../concept-notes/iota.html"><span class="note-slip-title">IOTA</span><span class="note-slip-meta"><code>iota</code> · Programme</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">IOTA to seL4 translation</p>
+<p class="note-slip-meta"><code>iota-sel4-translation</code> · Node isolation, networking, and formal track</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

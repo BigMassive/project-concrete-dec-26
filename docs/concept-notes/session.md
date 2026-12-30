@@ -14,6 +14,6 @@ example_scene: helen-alice
 
 Esc stands the person up and may leave the session logged in. Exit session is logout. Power off kills volatile vaults. Zeroise kills this box. Those layers are already in the Helen and Alice storyboard. This ConceptNote puts them on the December graph so a briefing can talk about login without inventing a website account. The documentation site itself has no logins.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Helen runs W0 and W1 in her session. Exit session. Alice logs in with the PIN W1 printed. While Alice sits, the node must not use Helen’s key. That is the session rule the scene exists to show.

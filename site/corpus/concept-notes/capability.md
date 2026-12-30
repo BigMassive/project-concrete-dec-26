@@ -18,6 +18,6 @@ December therefore keeps two words apart. An **authority** is the grant one user
 
 CHERI capabilities are hardware pointer bounds. They rhyme with seL4 capabilities and must not be collapsed into a user grant. An IOTA ControllerCap signs an Identity update. It is not a seL4 capability, and it is not a user’s authority.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 When Alice is refused W1, the lab shows a missing grant. In the product story that refusal is also a missing capability: the node has nothing unforgeable that lets her run W1. Helen’s bootstrap authority is the special grant that can cover such a capability. The beat itself still runs on the lab node.

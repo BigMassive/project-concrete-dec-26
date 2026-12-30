@@ -20,6 +20,6 @@ Phase 1 September used `did:concrete:lab:…` while Identity was unconfigured. T
 
 The DID is the stable identifier in `Concrete.Core`. A second durable name is not minted for the same object “for the UI”. Discovery finds DIDs. Editing a plaque does not rename them.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 G is a DID. Alice’s new information object is a DID. D3 names people with DIDs. When Alice discovers names after login, she is walking durable names, not a local Godot list. If a Wendy-link cites Alice’s object, it cites that DID and the commit CID current when the link was written.

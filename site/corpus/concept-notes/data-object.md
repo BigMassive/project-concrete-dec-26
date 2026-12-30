@@ -20,6 +20,6 @@ September’s temporary debugging grant put `everyone` on the read tree of Wendy
 
 D3 does not gain a read tree “for convenience”. A data GET does not return the payload the way an information GET does. A leaked workspace CID is an authority question, not a public document.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 When Helen admits Alice, D1 and D3 change. Those writes are data mutates. Alice’s later discovery uses D5. None of those objects is Alice’s authored information. Mixing the two kinds is how a briefing starts promising payload reads the authority check never granted.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Programming techniques · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>programming-techniques</code> · <strong>Layer:</strong> programme</p>
+<h1>Programming techniques</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> Software for a distributed and decentralised foundation is not the same job as software for one machine and one owner. CONCRETE needs programming techniques and best practices that keep names, grants, uncertainty, and provenance intact.</p>
+</blockquote>
+<p>Developers work on the foundation and on tools that sit on it. Users feel the result: whether a calculation matches on another node, whether a refusal is visible, whether a citation still names the commit that was current.</p>
+<p>Useful habits include: treat durable names as durable; do not invent a second head in the UI; fail closed; carry uncertainty with the value; keep authority and capability apart; write for many circles, not one process.</p>
+<p>Formal methods belong with these techniques. Live <a href="maths.html">Maths</a> already says best-effort engineering is no longer good enough for risk-to-life work. The Lean 4 kernel track is one place those proofs start. It is not the whole programming practice.</p>
+<p>The detailed style guide, the language set, and the review rules are still open. This note does not invent them.</p>
+<h2>Tie-in to examples</h2>
+<p>A programmer walking <a href="helen-alice.html">Helen-Alice</a> has to keep the DID, the ContentHead, the principal key, and the covering authority apart. Mixing those facts is how a tool starts promising a mutate the node will refuse.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/concrete.html"><span class="note-slip-title">CONCRETE</span><span class="note-slip-meta"><code>concrete</code> · Programme</span></a></li>
+<li><a class="note-slip" href="../concept-notes/maths.html"><span class="note-slip-title">Maths</span><span class="note-slip-meta"><code>maths</code> · Programme</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Programming techniques</p>
+<p class="note-slip-meta"><code>programming-techniques</code> · Programme</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

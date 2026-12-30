@@ -36,7 +36,7 @@
 <p>September’s OTP record still carries holder pubkey, verb, resource, and optional workspace pointer on some paths. The object account treats the authority as an object the walk can reach. Either way, the check is on the node, fail closed. A workspace layout that looks unlocked does not mint verbs. Editing a graph in a way that would widen an authority is denied server-side.</p>
 <p>Most user authorities in the Helen and Alice beat point at a workspace CID. Running that workspace is covered by the authority. Discovery is gated in the same spirit. An authority is not an IOTA ControllerCap. The lab wallet that signs Identity updates is not the user’s authority.</p>
 <p>The useful questions are which principal holds which verb on which resource. The picture and the authority record stay apart. The check sits on the mutate path, not in the veneer.</p>
-<h2>Tie-in to Helen and Alice</h2>
+<h2>Tie-in to running examples</h2>
 <p>Alice may run a workspace she has been granted. She may not run W1. The denial is the missing covering authority, not a special lock on W1. Helen can run W1 because she holds the bootstrap authority <strong>any</strong>. Godot must show OTP’s refusal, not a local success.</p>
 </article>
 <section class="neighbourhood" aria-labelledby="neighbourhood-heading">

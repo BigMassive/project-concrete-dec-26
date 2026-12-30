@@ -18,6 +18,6 @@ September already has pieces of this instinct: authority coverage, citation of a
 
 A fusion function that depends on arrival order is a defect. The algebra can sit in Lean. The primer sentence is enough for a first pass; the working name Quantale can come after that.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Helen’s **any** authority and Alice’s narrower grant must combine without depending on who logged in last. A restart that reloads authority objects must reach the same coverage as the live node. If Godot’s local plaque and OTP’s check disagree, the combination rule has been skipped.

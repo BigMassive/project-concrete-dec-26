@@ -1,9 +1,11 @@
 {
-  "generated_at": "2026-12-29T17:47:56.079387+00:00",
-  "concept_note_count": 35,
+  "generated_at": "2026-12-30T17:41:32.612472+00:00",
+  "concept_note_count": 57,
   "order": [
     "computing-pre-history",
     "concrete",
+    "distributed-and-decentralised",
+    "distributed-security",
     "documentation",
     "ground-truth",
     "did",
@@ -11,8 +13,15 @@
     "godot-veneer",
     "info-object",
     "content-head",
+    "iota",
+    "ipfs",
+    "data-storage-over-time",
     "lab-harness",
     "maths",
+    "node",
+    "physical-data-movement",
+    "potential-information-content",
+    "data-obfuscation-and-synthetic-data",
     "principal",
     "authority",
     "bootstrap-authority",
@@ -20,13 +29,18 @@
     "capability",
     "cheri",
     "circle-of-trust",
+    "distributed-identity",
     "lean4-kernel",
+    "programming-techniques",
     "rina",
     "running-examples",
     "manufacturing",
     "north-sea-drift",
     "sel4",
+    "iota-sel4-translation",
     "socio-technical",
+    "principles",
+    "kings-data",
     "space-time",
     "possibilia",
     "quantale",
@@ -34,7 +48,15 @@
     "recorded-conflict",
     "sat-solving",
     "session",
+    "spacetime-sync",
+    "spacetime-security",
+    "trust-boundary-gateway",
+    "trusted-hardware",
+    "hardware-identity",
     "uncertainty",
+    "risk",
+    "dynamic-risk-management",
+    "chaos-engineering",
     "wendy-link",
     "helen-alice"
   ],
@@ -105,6 +127,22 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/capability.md"
+    },
+    "chaos-engineering": {
+      "id": "chaos-engineering",
+      "title": "Chaos engineering",
+      "layer": "programme",
+      "prerequisites": [
+        "risk",
+        "dynamic-risk-management"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/chaos-engineering.md"
     },
     "cheri": {
       "id": "cheri",
@@ -181,6 +219,22 @@
       "stability": "candidate",
       "path": "docs/concept-notes/content-head.md"
     },
+    "data-obfuscation-and-synthetic-data": {
+      "id": "data-obfuscation-and-synthetic-data",
+      "title": "Data obfuscation and synthetic data",
+      "layer": "objects",
+      "prerequisites": [
+        "data-object",
+        "potential-information-content"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/data-obfuscation-and-synthetic-data.md"
+    },
     "data-object": {
       "id": "data-object",
       "title": "Data",
@@ -197,6 +251,22 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/data-object.md"
+    },
+    "data-storage-over-time": {
+      "id": "data-storage-over-time",
+      "title": "Data storage over time",
+      "layer": "programme",
+      "prerequisites": [
+        "ipfs",
+        "ground-truth"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/data-storage-over-time.md"
     },
     "did": {
       "id": "did",
@@ -215,6 +285,52 @@
       "stability": "candidate",
       "path": "docs/concept-notes/did.md"
     },
+    "distributed-and-decentralised": {
+      "id": "distributed-and-decentralised",
+      "title": "Distributed and decentralised",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/distributed-and-decentralised.md"
+    },
+    "distributed-identity": {
+      "id": "distributed-identity",
+      "title": "Distributed identity",
+      "layer": "names",
+      "prerequisites": [
+        "principal"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/distributed-identity.md"
+    },
+    "distributed-security": {
+      "id": "distributed-security",
+      "title": "Distributed security",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete",
+        "distributed-and-decentralised"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/distributed-security.md"
+    },
     "documentation": {
       "id": "documentation",
       "title": "Documentation",
@@ -229,6 +345,22 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/documentation.md"
+    },
+    "dynamic-risk-management": {
+      "id": "dynamic-risk-management",
+      "title": "Dynamic risk management",
+      "layer": "programme",
+      "prerequisites": [
+        "risk",
+        "principles"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/dynamic-risk-management.md"
     },
     "godot-veneer": {
       "id": "godot-veneer",
@@ -261,6 +393,22 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/ground-truth.md"
+    },
+    "hardware-identity": {
+      "id": "hardware-identity",
+      "title": "Hardware identity",
+      "layer": "node-track",
+      "prerequisites": [
+        "trusted-hardware",
+        "rina"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/hardware-identity.md"
     },
     "helen-alice": {
       "id": "helen-alice",
@@ -298,6 +446,71 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/info-object.md"
+    },
+    "iota-sel4-translation": {
+      "id": "iota-sel4-translation",
+      "title": "IOTA to seL4 translation",
+      "layer": "node-track",
+      "prerequisites": [
+        "capability",
+        "sel4",
+        "iota"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/iota-sel4-translation.md"
+    },
+    "iota": {
+      "id": "iota",
+      "title": "IOTA",
+      "layer": "programme",
+      "prerequisites": [
+        "distributed-and-decentralised"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/iota.md"
+    },
+    "ipfs": {
+      "id": "ipfs",
+      "title": "IPFS",
+      "layer": "programme",
+      "prerequisites": [
+        "distributed-and-decentralised",
+        "ground-truth"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/ipfs.md"
+    },
+    "kings-data": {
+      "id": "kings-data",
+      "title": "It's the King's data not yours",
+      "layer": "authority",
+      "prerequisites": [
+        "principles",
+        "data-object",
+        "bootstrap-authority"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/kings-data.md"
     },
     "lab-harness": {
       "id": "lab-harness",
@@ -364,6 +577,21 @@
       "stability": "core",
       "path": "docs/concept-notes/maths.md"
     },
+    "node": {
+      "id": "node",
+      "title": "Node",
+      "layer": "names",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/node.md"
+    },
     "north-sea-drift": {
       "id": "north-sea-drift",
       "title": "North Sea Drift",
@@ -380,6 +608,21 @@
       "stability": "candidate",
       "path": "docs/concept-notes/north-sea-drift.md"
     },
+    "physical-data-movement": {
+      "id": "physical-data-movement",
+      "title": "Physical data movement",
+      "layer": "programme",
+      "prerequisites": [
+        "data-storage-over-time"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/physical-data-movement.md"
+    },
     "possibilia": {
       "id": "possibilia",
       "title": "Possibilia",
@@ -394,6 +637,22 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/possibilia.md"
+    },
+    "potential-information-content": {
+      "id": "potential-information-content",
+      "title": "Potential information content",
+      "layer": "objects",
+      "prerequisites": [
+        "data-object",
+        "info-object"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/potential-information-content.md"
     },
     "principal": {
       "id": "principal",
@@ -411,6 +670,38 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/principal.md"
+    },
+    "principles": {
+      "id": "principles",
+      "title": "Principles",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete",
+        "socio-technical"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/principles.md"
+    },
+    "programming-techniques": {
+      "id": "programming-techniques",
+      "title": "Programming techniques",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete",
+        "maths"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/programming-techniques.md"
     },
     "quantale": {
       "id": "quantale",
@@ -450,7 +741,8 @@
       "title": "RINA",
       "layer": "node-track",
       "prerequisites": [
-        "circle-of-trust"
+        "circle-of-trust",
+        "distributed-and-decentralised"
       ],
       "conformance_tiers": [
         "paper"
@@ -459,6 +751,22 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/rina.md"
+    },
+    "risk": {
+      "id": "risk",
+      "title": "Risk",
+      "layer": "programme",
+      "prerequisites": [
+        "principles",
+        "uncertainty"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/risk.md"
     },
     "running-examples": {
       "id": "running-examples",
@@ -571,6 +879,68 @@
       "example_scene": "helen-alice",
       "stability": "candidate",
       "path": "docs/concept-notes/space-time.md"
+    },
+    "spacetime-security": {
+      "id": "spacetime-security",
+      "title": "Spacetime security",
+      "layer": "node-track",
+      "prerequisites": [
+        "space-time",
+        "spacetime-sync"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/spacetime-security.md"
+    },
+    "spacetime-sync": {
+      "id": "spacetime-sync",
+      "title": "Spacetime synchronisation",
+      "layer": "node-track",
+      "prerequisites": [
+        "space-time",
+        "node"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/spacetime-sync.md"
+    },
+    "trust-boundary-gateway": {
+      "id": "trust-boundary-gateway",
+      "title": "Trust-boundary gateway",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/trust-boundary-gateway.md"
+    },
+    "trusted-hardware": {
+      "id": "trusted-hardware",
+      "title": "Trusted hardware",
+      "layer": "node-track",
+      "prerequisites": [
+        "sel4"
+      ],
+      "conformance_tiers": [
+        "paper"
+      ],
+      "lean4_modules": [],
+      "example_scene": "helen-alice",
+      "stability": "candidate",
+      "path": "docs/concept-notes/trusted-hardware.md"
     },
     "uncertainty": {
       "id": "uncertainty",

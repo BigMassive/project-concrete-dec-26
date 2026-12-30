@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hardware identity · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>hardware-identity</code> · <strong>Layer:</strong> node-track</p>
+<h1>Hardware identity</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> A node’s hardware needs a durable identity. Access control, networking, and trust all need to name the machine, not only the person. Hardware identity is that name, and the account of whether this box is the box it claims to be.</p>
+</blockquote>
+<p><a href="trusted-hardware.html">Trusted hardware</a> asks whether the machine is what it claims, whether it has been tampered with, and whether it does what is expected. Hardware identity is the naming side of that question.</p>
+<p><a href="rina.html">RINA</a> needs named endpoints. A process, and the hardware it runs on, should be identifiable so that a grant can follow a golden thread to the machine. D2 already holds node endorsement keys for a <a href="circle-of-trust.html">Circle of Trust</a>. That is a circle admission fact. Hardware identity is the wider duty: this processor, this TPM, this peripheral, this provenance.</p>
+<p>A raw processor is rarely useful without peripherals. Those peripherals also need a place in the identity story. Constrained devices that are not full computers are still open.</p>
+<p>Supply chain, tamper evidence, and hand-me-down use all depend on knowing which hardware this is. If identity is lost or forged, later risk judgements have nothing firm to stand on.</p>
+<p>The product encoding of hardware identity, beyond the endorsement-key story, is still open. This note does not invent it.</p>
+<h2>Tie-in to examples</h2>
+<p>In <a href="helen-alice.html">Helen-Alice</a>, node-1 is the laptop. Genesis writes that node’s endorsement key into D2. The beat does not yet show a second box proving it is the hardware it claims to be before it joins.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/trusted-hardware.html"><span class="note-slip-title">Trusted hardware</span><span class="note-slip-meta"><code>trusted-hardware</code> · Node isolation, networking, and formal track</span></a></li>
+<li><a class="note-slip" href="../concept-notes/rina.html"><span class="note-slip-title">RINA</span><span class="note-slip-meta"><code>rina</code> · Node isolation, networking, and formal track</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Hardware identity</p>
+<p class="note-slip-meta"><code>hardware-identity</code> · Node isolation, networking, and formal track</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

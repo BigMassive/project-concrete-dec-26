@@ -2,7 +2,7 @@
 id: rina
 title: RINA
 layer: node-track
-prerequisites: [circle-of-trust, mesh]
+prerequisites: [circle-of-trust, distributed-and-decentralised]
 conformance_tiers: [paper]
 lean4_modules: []
 example_scene: helen-alice
@@ -13,12 +13,35 @@ stability: candidate
 
 > **Concept Primer.** RINA is the Recursive InterNetwork Architecture: communication as distributed IPC. In CONCRETE it is the programme networking path. The lab path is TCP/IP. A TCP harness must be labelled as a harness.
 
-September ADR 0002 put IPFS and IOTA on TCP/IP for the lab path. RINA is the programme networking path. September’s programme map says RINA, not the other networking name used on some briefing slides and on the programme site. December keeps RINA. A Circle of Trust is not a RINA layer. D2 admission of a node endorsement key is a circle fact. Enrolment on a network layer would be a different fact.
+RINA sits on a [distributed and decentralised](distributed-and-decentralised.html) base. Communication is treated as distributed inter-process communication, not as a pile of addresses that happen to reach a machine.
 
-The consulted papers treat recursive network layers as policy-governed communication neighbourhoods, and as a carrier for timing and quality bounds. Those details stay in the consulted papers. This note keeps the CONCRETE choice: RINA is the path; TCP/IP is the labelled lab underlay.
+TCP/IP became the ordinary path for linking machines. Early design decisions still shape today’s networks. Those standards open a large attack surface. They also limit capability that a CONCRETE network needs.
 
-The existing ConceptNote `rina` is the current graph node. This draft keeps RINA and adds the mesh neighbour.
+## What the programme path has to carry
 
-## Tie-in to Helen and Alice
+RINA is the place for networking that TCP/IP currently handles poorly:
 
-Helen and Alice, on one laptop, do not need RINA to found a circle or to log in. A second node needs a labelled network path. The beat runs on the lab harness over TCP/IP.
+- **Security reasoning.** A smaller attack surface, and a clearer account of who can talk to whom.
+- **Quality of service.** Network-wide guarantees still meet factors outside any one developer’s control. The model still gives more room to manage performance.
+- **Multi-homing.** A device can sit on more than one network at once, and use those paths together. Resilience and redundancy follow.
+- **Mobile and disrupted connections.** Nodes that join, leave, or lose a link are ordinary, not a special overlay.
+- **Probabilities in user space.** Networking is never perfect. Users need to see the implications of those probabilities.
+- **User influence over routes.** People need a way to describe or influence routing, including the security and risk of the links and nodes a path would use.
+
+Naming matters. A process, and the hardware it runs on, need identities that access control can name. That is the golden thread across a distributed landscape. [Hardware identity](hardware-identity.html) and [trusted hardware](trusted-hardware.html) sit with that naming. The join between those names and seL4 IPC is still open.
+
+This prototype will not specialise beyond **RINA** for now. RINA is the programme networking path.
+
+A [Circle of Trust](circle-of-trust.html) is not a RINA layer. D2 admission of a node endorsement key is a circle fact. Enrolment on a network layer would be a different fact.
+
+The lab harness may use TCP/IP. That is a harness fact. [IPFS](ipfs.html) and [IOTA](iota.html) in the lab currently ride that harness path.
+
+Financial-style management of networking resources is still open.
+
+Packet switching is not the only way to move data. [Physical data movement](physical-data-movement.html) and one-way paths exist. Those paths do not remove the need for a programme networking architecture.
+
+## Tie-in to examples
+
+[Helen-Alice](helen-alice.html), on one laptop, does not need RINA to found a circle or to log in. A second node needs a labelled network path. The beat runs on the lab harness over TCP/IP.
+
+[North Sea Drift](north-sea-drift.html) already has four parties that must cooperate when links are incomplete. That is a networking problem as well as a measurements problem.

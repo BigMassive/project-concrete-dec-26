@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Node · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>node</code> · <strong>Layer:</strong> names</p>
+<h1>Node</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> A node is one computing participant. CONCRETE defines what it means to be a node. The September lab runtime is Elixir/OTP. The product isolation story remains CHERI, seL4, and a PQC TPM, documented with the rest of the node story.</p>
+</blockquote>
+<p>The charter and September vocabulary agree on that split. Briefing slides say everything digital is a node in a decentralised mesh, and that CONCRETE defines the essence of being a node, including policies and services. The consulted papers start from the same physical fact: a mathematical rule is only as trustworthy as the machine that runs it.</p>
+<p>A node holds what is the box rather than the circle: vault, power, boot stage, endorsement key, and who is logged in. Circle facts live on Identity and IPFS. Godot draws the node. It does not become the node.</p>
+<p>The sources do not yet give a full product definition of node identity beyond the endorsement-key story, or a rule for constrained devices that are not full computers. The programme site itself marks that as unfinished.</p>
+<h2>Tie-in to Helen and Alice</h2>
+<p>One laptop is node-1. Helen founds the circle on that node. Alice later logs in on the same node. A second laptop would be another node of the same circle, not a second root.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/concrete.html"><span class="note-slip-title">CONCRETE</span><span class="note-slip-meta"><code>concrete</code> · Programme</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Node</p>
+<p class="note-slip-meta"><code>node</code> · Names and people</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/spacetime-sync.html"><span class="note-slip-title">Spacetime synchronisation</span><span class="note-slip-meta"><code>spacetime-sync</code> · Node isolation, networking, and formal track</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

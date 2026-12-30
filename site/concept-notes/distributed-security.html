@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Distributed security · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>distributed-security</code> · <strong>Layer:</strong> programme</p>
+<h1>Distributed security</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> CONCRETE’s security model is distributed. There is no single central control that can be the one point of failure. Many mechanisms work together. Each may be compromised. Together they still contribute to the security whole.</p>
+</blockquote>
+<p>This is security in depth on a <a href="distributed-and-decentralised.html">distributed and decentralised</a> base. Cryptographic keys do much of the work. They are not the whole model. Physical measures, identity evidence, network isolation, and local grants sit beside them.</p>
+<h2>Mechanisms that work together</h2>
+<p>Biometrics and tracking are examples of mechanisms that can work together in this distributed security system. A face, a gait, a fingerprint, a dongle, a carried token, a vehicle, or a location trace can each add evidence. None of them, alone, is the <a href="principal.html">principal</a>. The principal remains the public key. These mechanisms grade confidence that the seated person controls that key, and they can also constrain what may be shown or done in a place.</p>
+<p>Other mechanisms sit in the same depth: <a href="trusted-hardware.html">trusted hardware</a>, <a href="sel4.html">seL4</a> isolation, <a href="authority.html">authority</a> and <a href="capability.html">capability</a>, information need-to-know, boss grants for data, guards, and physical security of rooms and buildings.</p>
+<p>Different teams may run different sensors. Each can publish an output that others use. Who guards those sensors is still open.</p>
+<h2>What this note does not settle</h2>
+<p>The required sensor set, the combination of scores, and the rule that joins a biometric or a track to a grant are still open. This note does not invent them.</p>
+<h2>Tie-in to examples</h2>
+<p>In <a href="helen-alice.html">Helen-Alice</a>, Alice logs in with a console secret. That is one mechanism. A later circle may also use a camera or a track. If those sources already meet the authority’s criteria, a separate login task may be unnecessary. The current beat does not yet show that combination.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/concrete.html"><span class="note-slip-title">CONCRETE</span><span class="note-slip-meta"><code>concrete</code> · Programme</span></a></li>
+<li><a class="note-slip" href="../concept-notes/distributed-and-decentralised.html"><span class="note-slip-title">Distributed and decentralised</span><span class="note-slip-meta"><code>distributed-and-decentralised</code> · Programme</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Distributed security</p>
+<p class="note-slip-meta"><code>distributed-security</code> · Programme</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<p class="muted">None.</p>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

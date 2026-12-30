@@ -24,6 +24,6 @@ Zeroise clears this box and may offer King-making again. When Identity is config
 
 The previous December id was `bootstrap-capability`.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Helen’s key paper and W0 found the circle. W1 is Helen’s bootstrap work. Alice, after login, can do the work her grants cover. If a second user tries Helen’s mutate and succeeds, the bootstrap rule has been broken, whatever the console shows.

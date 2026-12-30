@@ -20,6 +20,6 @@ OTP still trusts `principal_id` on some September paths until signed HTTP lands.
 
 D1 membership is not a substitute for the key. The username does not belong in the authority record as the holder. The public key is encoded the same way everywhere.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Helen’s paper carries her key. Alice’s public slip is given to seated Helen so Alice can be admitted. After Exit session, Alice logs in as herself. The node must not keep using Helen’s key while Alice sits. That is a principal rule, not a costume change in Godot.

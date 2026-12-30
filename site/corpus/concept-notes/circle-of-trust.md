@@ -20,6 +20,6 @@ At genesis, node-1 writes its own endorsement key into D2. A later box joining a
 
 “One instance, one circle” is a hard sentence. A second laptop is not a second G on the same chain. D2 is node admission, distinct from D1 person admission.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Helen founds the circle on node-1. Alice is admitted as a person on D1, not as a second root. When Alice discovers names, the walk starts from G. If genesis is replayed after G exists, it fails. That failure is the circle protecting its single root.

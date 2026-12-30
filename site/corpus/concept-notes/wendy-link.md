@@ -20,6 +20,6 @@ Fail closed: write the IPFS commits, then move the IOTA ContentHeads. If either 
 
 A Wendy-link can be read as “a named citation with a version”. It is not replaced by a URL field on the object. The two-phase write stays.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Alice authors an information object and may attach a Wendy-link. Helen’s circle is discoverable because G is linked to the directories and titles. If Alice’s public key or person DID is stored and never linked from G, a restart walk will not load her, and login will not find the key. That is a Wendy-link duty, not a Godot duty.

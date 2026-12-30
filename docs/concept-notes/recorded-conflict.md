@@ -16,6 +16,6 @@ Classical dashboards want a bit. When a restart walk and D1 disagree about Alice
 
 The Lean starter holds a four-constructor `ConflictValue` as a placeholder. September’s fail-closed check is a different tool: it refuses a mutate. Recorded conflict is for readings that remain after the refusal.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Helen’s D1 lists Alice. The restarted node does not find Alice’s key. Login fails. The honest circle reading is conflict, not “Alice was never admitted” and not “login succeeded”. Investigators need both the admission fact and the failed walk.

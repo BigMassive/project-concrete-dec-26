@@ -20,6 +20,6 @@ Required tools stay open source. Godot runs on the host. Stock IPFS and stock IO
 
 December’s documentation site is not the lab harness. It briefs readers. It does not publish Identity packages or wipe `lab/data/`. September remains the tree that runs the lab.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Helen’s genesis needs a fresh instance: new chain id, new Identity package, empty circle. That freshness is a harness duty. Alice’s later login continues the same circle only if the harness was not wiped. A briefing that confuses those two starts will send an operator to the wrong command.

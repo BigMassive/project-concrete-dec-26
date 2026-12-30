@@ -1,5 +1,5 @@
 {
-  "concept_note_count": 35,
+  "concept_note_count": 57,
   "embedding_model": "gemini-embedding-001",
   "embedding_dimensions": 768,
   "notes": [
@@ -19,17 +19,53 @@
       "layer": "programme",
       "prerequisites": [],
       "used_by": [
+        "distributed-and-decentralised",
+        "distributed-security",
         "documentation",
         "ground-truth",
         "maths",
+        "node",
         "principal",
+        "programming-techniques",
         "running-examples",
         "socio-technical",
-        "space-time"
+        "principles",
+        "space-time",
+        "trust-boundary-gateway"
       ],
       "path": "docs/concept-notes/concrete.md",
       "primer": "CONCRETE is a programme for minimal digital foundations that people and organisations can co-adopt: security, data, information, computation, and resource management. Self-determination and teamwork are both first-class. This December repository is a documentation test of that programme, not a new programme.",
       "token_count": 258
+    },
+    {
+      "id": "distributed-and-decentralised",
+      "title": "Distributed and decentralised",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [
+        "distributed-security",
+        "iota",
+        "ipfs",
+        "rina"
+      ],
+      "path": "docs/concept-notes/distributed-and-decentralised.md",
+      "primer": "CONCRETE starts from a distributed and decentralised base. Centralised approaches pre-bake risk into a system. Centralisation itself can still be useful. A centralised overlay can sit on a distributed and decentralised base. The reverse is not true.",
+      "token_count": 272
+    },
+    {
+      "id": "distributed-security",
+      "title": "Distributed security",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete",
+        "distributed-and-decentralised"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/distributed-security.md",
+      "primer": "CONCRETE\u2019s security model is distributed. There is no single central control that can be the one point of failure. Many mechanisms work together. Each may be compromised. Together they still contribute to the security whole.",
+      "token_count": 225
     },
     {
       "id": "documentation",
@@ -53,6 +89,8 @@
       "used_by": [
         "did",
         "godot-veneer",
+        "ipfs",
+        "data-storage-over-time",
         "lab-harness"
       ],
       "path": "docs/concept-notes/ground-truth.md",
@@ -85,7 +123,10 @@
       ],
       "used_by": [
         "content-head",
+        "potential-information-content",
+        "data-obfuscation-and-synthetic-data",
         "bbac-governance",
+        "kings-data",
         "wendy-link"
       ],
       "path": "docs/concept-notes/data-object.md",
@@ -115,6 +156,7 @@
       ],
       "used_by": [
         "content-head",
+        "potential-information-content",
         "bbac-governance",
         "wendy-link"
       ],
@@ -138,6 +180,50 @@
       "token_count": 189
     },
     {
+      "id": "iota",
+      "title": "IOTA",
+      "layer": "programme",
+      "prerequisites": [
+        "distributed-and-decentralised"
+      ],
+      "used_by": [
+        "iota-sel4-translation"
+      ],
+      "path": "docs/concept-notes/iota.md",
+      "primer": "IOTA is a distributed and decentralised ledger. Nodes that run it keep a shared record. A legitimate update is eventually recognised across the network. Consensus is kept despite failures and hostile actors.",
+      "token_count": 298
+    },
+    {
+      "id": "ipfs",
+      "title": "IPFS",
+      "layer": "programme",
+      "prerequisites": [
+        "distributed-and-decentralised",
+        "ground-truth"
+      ],
+      "used_by": [
+        "data-storage-over-time"
+      ],
+      "path": "docs/concept-notes/ipfs.md",
+      "primer": "IPFS is content-addressed distributed storage. The name of a block is calculated from its content. The block is immutable. It can be stored and replicated on any node. As long as one connected node has it, it can be recovered.",
+      "token_count": 294
+    },
+    {
+      "id": "data-storage-over-time",
+      "title": "Data storage over time",
+      "layer": "programme",
+      "prerequisites": [
+        "ipfs",
+        "ground-truth"
+      ],
+      "used_by": [
+        "physical-data-movement"
+      ],
+      "path": "docs/concept-notes/data-storage-over-time.md",
+      "primer": "Live networks are not the only store. Organisations need to keep large amounts of data for a long time. Storage over time has to keep names, commits, and provenance usable after the original node has moved on.",
+      "token_count": 241
+    },
+    {
       "id": "lab-harness",
       "title": "Lab harness",
       "layer": "programme",
@@ -157,12 +243,67 @@
         "concrete"
       ],
       "used_by": [
+        "programming-techniques",
         "sat-solving",
         "uncertainty"
       ],
       "path": "docs/concept-notes/maths.md",
       "primer": "CONCRETE needs the strongest possible foundation.  Maths is probably the most foundational element of CONCRETE.  We need to be able to prove properties of systems, and to be completely clear in our calculations. CONCRETE needs shared mathematical standards so a calculation, a comparison, and a recorded uncertainty do not depend on which node ran them. Finite machines cannot hold every real number. The standard is the agreed way to be precise, and the agreed way to be approximate.",
       "token_count": 229
+    },
+    {
+      "id": "node",
+      "title": "Node",
+      "layer": "names",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [
+        "spacetime-sync"
+      ],
+      "path": "docs/concept-notes/node.md",
+      "primer": "A node is one computing participant. CONCRETE defines what it means to be a node. The September lab runtime is Elixir/OTP. The product isolation story remains CHERI, seL4, and a PQC TPM, documented with the rest of the node story.",
+      "token_count": 157
+    },
+    {
+      "id": "physical-data-movement",
+      "title": "Physical data movement",
+      "layer": "programme",
+      "prerequisites": [
+        "data-storage-over-time"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/physical-data-movement.md",
+      "primer": "Packet networks are not the only way to move data. Storage media can be carried. For large volumes, that path can be quicker and cheaper than a fibre transfer. Physical data movement is part of the foundation\u2019s data story.",
+      "token_count": 186
+    },
+    {
+      "id": "potential-information-content",
+      "title": "Potential information content",
+      "layer": "objects",
+      "prerequisites": [
+        "data-object",
+        "info-object"
+      ],
+      "used_by": [
+        "data-obfuscation-and-synthetic-data"
+      ],
+      "path": "docs/concept-notes/potential-information-content.md",
+      "primer": "Data has potential information content. It can be turned into information. Information is something a person can know and act on. Two datasets can be about the same subject and still differ sharply in how much they would reveal.",
+      "token_count": 160
+    },
+    {
+      "id": "data-obfuscation-and-synthetic-data",
+      "title": "Data obfuscation and synthetic data",
+      "layer": "objects",
+      "prerequisites": [
+        "data-object",
+        "potential-information-content"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/data-obfuscation-and-synthetic-data.md",
+      "primer": "Boss-based access asks for the dataset with the least potential information content that can still do the task. Users need algorithms that can strip or obfuscate sensitive data, and algorithms that can produce statistically relevant synthetic data.",
+      "token_count": 190
     },
     {
       "id": "principal",
@@ -174,6 +315,7 @@
       "used_by": [
         "authority",
         "circle-of-trust",
+        "distributed-identity",
         "session"
       ],
       "path": "docs/concept-notes/principal.md",
@@ -207,6 +349,7 @@
       ],
       "used_by": [
         "bbac-governance",
+        "kings-data",
         "helen-alice"
       ],
       "path": "docs/concept-notes/bootstrap-authority.md",
@@ -236,7 +379,8 @@
         "authority"
       ],
       "used_by": [
-        "cheri"
+        "cheri",
+        "iota-sel4-translation"
       ],
       "path": "docs/concept-notes/capability.md",
       "primer": "A capability is the seL4 token: a unique unforgeable permission to access or use a specific resource in the system. Without a capability, nothing happens. An authority that a user gives to another user is translated into capabilities.",
@@ -275,6 +419,18 @@
       "token_count": 206
     },
     {
+      "id": "distributed-identity",
+      "title": "Distributed identity",
+      "layer": "names",
+      "prerequisites": [
+        "principal"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/distributed-identity.md",
+      "primer": "Identity can be supported by many independent sources. Software may form a confidence that the person acting is who they claim to be. An [authority](authority.html) may wait until that confidence is high enough. Login is one source. It is not the only one. When the confidence already meets the authority\u2019s criteria, a separate login task is unnecessary.",
+      "token_count": 265
+    },
+    {
       "id": "lean4-kernel",
       "title": "Lean 4 kernel track",
       "layer": "node-track",
@@ -291,16 +447,32 @@
       "token_count": 96
     },
     {
+      "id": "programming-techniques",
+      "title": "Programming techniques",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete",
+        "maths"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/programming-techniques.md",
+      "primer": "Software for a distributed and decentralised foundation is not the same job as software for one machine and one owner. CONCRETE needs programming techniques and best practices that keep names, grants, uncertainty, and provenance intact.",
+      "token_count": 171
+    },
+    {
       "id": "rina",
       "title": "RINA",
       "layer": "node-track",
       "prerequisites": [
-        "circle-of-trust"
+        "circle-of-trust",
+        "distributed-and-decentralised"
       ],
-      "used_by": [],
+      "used_by": [
+        "hardware-identity"
+      ],
       "path": "docs/concept-notes/rina.md",
       "primer": "RINA is the Recursive InterNetwork Architecture: communication as distributed IPC. In CONCRETE it is the programme networking path. The lab path is TCP/IP. A TCP harness must be labelled as a harness.",
-      "token_count": 107
+      "token_count": 324
     },
     {
       "id": "running-examples",
@@ -350,10 +522,27 @@
       "prerequisites": [
         "cheri"
       ],
-      "used_by": [],
+      "used_by": [
+        "iota-sel4-translation",
+        "trusted-hardware"
+      ],
       "path": "docs/concept-notes/sel4.md",
       "primer": "seL4 is a formally verified microkernel. In CONCRETE it is the intended isolation boundary of a product node. September\u2019s vault is an Elixir process, labelled as a stand-in.",
-      "token_count": 108
+      "token_count": 204
+    },
+    {
+      "id": "iota-sel4-translation",
+      "title": "IOTA to seL4 translation",
+      "layer": "node-track",
+      "prerequisites": [
+        "capability",
+        "sel4",
+        "iota"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/iota-sel4-translation.md",
+      "primer": "Access in CONCRETE has two machine facts that must stay joined. An [IOTA](iota.html) token can carry a grant across a distributed circle. A [seL4](sel4.html) [capability](capability.html) is what the node actually honours. Translation turns the first into the second. Without a capability, nothing happens.",
+      "token_count": 228
     },
     {
       "id": "socio-technical",
@@ -362,10 +551,43 @@
       "prerequisites": [
         "concrete"
       ],
-      "used_by": [],
+      "used_by": [
+        "principles"
+      ],
       "path": "docs/concept-notes/socio-technical.md",
       "primer": "Ulitimately, all tools are made for people.  The concept of being explicitly socio-technical simply recognises this.  Digital devices, including CONCRETE ones, are tools used by people,families, organisations, groups, and societies. The 'socio-' part of socio-technical is probably the most fundamental aspect that CONCRETE seeks to address (what do people need).  The '-technical' part is just a means to that ends.",
       "token_count": 661
+    },
+    {
+      "id": "principles",
+      "title": "Principles",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete",
+        "socio-technical"
+      ],
+      "used_by": [
+        "kings-data",
+        "risk",
+        "dynamic-risk-management"
+      ],
+      "path": "docs/concept-notes/principles.md",
+      "primer": "To be useful in society (as a whole, not just for the techno-joy few - and frankly even for them too) the [socio-technical](socio-technical.html) standards developed by [CONCRETE](concrete.html) have to lower barriers for people, not raise them.  CONCRETE recognises a key guiding principle: the need for **understandability and predicatability**.  This in turn means that CONCRETE needs to develop, and itself be based upon, a small number of easy to apply principles.  In many ways, CONCRETE development is about finding a minimum set of useful principles to maximise human performance (as individuals and groups).",
+      "token_count": 281
+    },
+    {
+      "id": "kings-data",
+      "title": "It's the King's data not yours",
+      "layer": "authority",
+      "prerequisites": [
+        "principles",
+        "data-object",
+        "bootstrap-authority"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/kings-data.md",
+      "primer": "Raw data in a Circle of Trust is the King\u2019s data. It is not the user\u2019s data. People can hold responsibility for data without owning it. King is the bootstrap role. In the running scene the first holder is Helen.",
+      "token_count": 327
     },
     {
       "id": "space-time",
@@ -376,7 +598,9 @@
       ],
       "used_by": [
         "possibilia",
-        "scoped-close"
+        "scoped-close",
+        "spacetime-sync",
+        "spacetime-security"
       ],
       "path": "docs/concept-notes/space-time.md",
       "primer": "HQDM already says a thing is a piece of space-time. A claim names the region and the interval it is about. There is no free-floating current value that applies everywhere and for all time. The working name **space-time piece** may change. The idea stays.",
@@ -469,16 +693,129 @@
       "token_count": 123
     },
     {
+      "id": "spacetime-sync",
+      "title": "Spacetime synchronisation",
+      "layer": "node-track",
+      "prerequisites": [
+        "space-time",
+        "node"
+      ],
+      "used_by": [
+        "spacetime-security"
+      ],
+      "path": "docs/concept-notes/spacetime-sync.md",
+      "primer": "Clocks are part of the foundation. A timestamp without a drift bound is incomplete. Position and time mix. Disconnect is a normal open interval. Shared time lets nodes compare claims about the same piece of the world.",
+      "token_count": 180
+    },
+    {
+      "id": "spacetime-security",
+      "title": "Spacetime security",
+      "layer": "node-track",
+      "prerequisites": [
+        "space-time",
+        "spacetime-sync"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/spacetime-security.md",
+      "primer": "Clocks and positions are part of security. Greater accuracy brings greater capability. The reverse is also true: interference with clocks or positions can interfere with people. Spacetime itself needs to be protected.",
+      "token_count": 228
+    },
+    {
+      "id": "trust-boundary-gateway",
+      "title": "Trust-boundary gateway",
+      "layer": "programme",
+      "prerequisites": [
+        "concrete"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/trust-boundary-gateway.md",
+      "primer": "A Circle of Trust has a boundary. Trust, shared values, and sometimes law set that limit. People still need to share data, information, and other capabilities across it. A gateway is the managed crossing. It is a necessary evil. The aim is to keep the crossing small, visible, and governed.",
+      "token_count": 219
+    },
+    {
+      "id": "trusted-hardware",
+      "title": "Trusted hardware",
+      "layer": "node-track",
+      "prerequisites": [
+        "sel4"
+      ],
+      "used_by": [
+        "hardware-identity"
+      ],
+      "path": "docs/concept-notes/trusted-hardware.md",
+      "primer": "Hardware can never be fully trusted. Trust is not a binary trusted or untrusted fact. It is a risk. A node needs a working account of whether the hardware is what it claims to be, whether it has been tampered with, and whether it does what is expected.",
+      "token_count": 281
+    },
+    {
+      "id": "hardware-identity",
+      "title": "Hardware identity",
+      "layer": "node-track",
+      "prerequisites": [
+        "trusted-hardware",
+        "rina"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/hardware-identity.md",
+      "primer": "A node\u2019s hardware needs a durable identity. Access control, networking, and trust all need to name the machine, not only the person. Hardware identity is that name, and the account of whether this box is the box it claims to be.",
+      "token_count": 177
+    },
+    {
       "id": "uncertainty",
       "title": "Uncertainty",
       "layer": "programme",
       "prerequisites": [
         "maths"
       ],
-      "used_by": [],
+      "used_by": [
+        "risk"
+      ],
       "path": "docs/concept-notes/uncertainty.md",
       "primer": "No measurement nor model of the world is exact.  To suggest otherwise is foolish.  Uncertainty is everywhere, yet current computer systems often give the illusion of exactness.  Uncertainty needs to become a first class citizen.",
       "token_count": 283
+    },
+    {
+      "id": "risk",
+      "title": "Risk",
+      "layer": "programme",
+      "prerequisites": [
+        "principles",
+        "uncertainty"
+      ],
+      "used_by": [
+        "dynamic-risk-management",
+        "chaos-engineering"
+      ],
+      "path": "docs/concept-notes/risk.md",
+      "primer": "Risk is the chance that an action, or a failure to act, leads to harm or to lost reward. People live with risk. CONCRETE cannot solve risk. It can recognise risk, and it can support the tools and processes around it.",
+      "token_count": 346
+    },
+    {
+      "id": "dynamic-risk-management",
+      "title": "Dynamic risk management",
+      "layer": "programme",
+      "prerequisites": [
+        "risk",
+        "principles"
+      ],
+      "used_by": [
+        "chaos-engineering"
+      ],
+      "path": "docs/concept-notes/dynamic-risk-management.md",
+      "primer": "Risk\u2013reward balances change in a dynamic world. Something that is appropriate at one moment may be inappropriate the next. Dynamic risk management is the practice of letting local people make those choices as the world changes, within an established intent.",
+      "token_count": 482
+    },
+    {
+      "id": "chaos-engineering",
+      "title": "Chaos engineering",
+      "layer": "programme",
+      "prerequisites": [
+        "risk",
+        "dynamic-risk-management"
+      ],
+      "used_by": [],
+      "path": "docs/concept-notes/chaos-engineering.md",
+      "primer": "It is not enough that a circle could react. People need to do the right thing on the night. Chaos engineering purposefully injects faults into a CONCRETE system so that users and organisations practise failure, recovery, and risk as part of ordinary work.",
+      "token_count": 188
     },
     {
       "id": "wendy-link",
@@ -512,40 +849,62 @@
     }
   ],
   "corpus_fingerprint": {
-    "authority": "13cd0d2252727ede9f33865e2fbf5b04d3f1d3d8bc977ae5aa95fa6559dce4f1",
-    "bbac-governance": "6c1f919546e6151949239ca8e4b056d0ee938211e8d1f49f4e09fd0920d58d81",
-    "bootstrap-authority": "6f18173764728b209b0028492c5a754e5bc028a0c2a39d02ae8b3b6139701730",
-    "capability": "7222be05f9760a2d44b52f1bb9dc9031a1aa244ce5a89bd5b2973a54e40621f5",
-    "cheri": "6a3a06fa230d6db42a317534eb07effffd5068770e035e76af5cdec306c7b447",
-    "circle-of-trust": "f365e31ced23f0d993585e85ddd201d18b4e78e4656709dd4bc62ffc00d7e637",
+    "authority": "e3c0d67049ff6205714b17d08e8bcd7cf714d5d7536798c6ad585453901c0644",
+    "bbac-governance": "b5f36dcb316997347580c6b5d58e5fcca13a2cf0f274c7f5b1fce45f90a76a01",
+    "bootstrap-authority": "1c78264a2a1172030ee3cd20ea5cec00bb6e164bb747f4f4f205fdd51f743f84",
+    "capability": "e5c65d67de9967a8479176e76704e247888701285f3ceb59d3a2713d069c1f35",
+    "chaos-engineering": "97aa90a560e503ecab8a260e872479539acb91334214cffa33438bd21fdb0326",
+    "cheri": "f9fd6364756a2540dd6783a904915f688714bacca7a723698744b175100fa1b5",
+    "circle-of-trust": "0a4a3e3fa65ad35a911b80d15102336c76cf52c3df39a0ce84a9dddbdc9b2d55",
     "computing-pre-history": "c05b91afff4f4f3b2aac0fac7e2d73b9baee9d2dcb22314f8f7ce8d0573cb319",
-    "concrete": "11dcb1e23a1783a9ea4eeb24e8702872214b49fd76b3a6f869b621e183d67807",
-    "content-head": "333ff41166f6e7e4f57f5d034537f9c581b677ac9898bcf3727dbec7ed1ae5e1",
-    "data-object": "09f32f065e9f0f84556a6be59430f658968762d2bc1dbfa094706f72e38e9274",
-    "did": "712d1e7a6a12196677b171fd644ce34e6e52b310256716696eeab0a4aeabaead",
+    "concrete": "c75d3905a230733e86467c93a07a8bd089e24bfcad1684f0b8b6d382ac5bb5d0",
+    "content-head": "bce59067d75ae5933e1c6ed3bfd15c795f968167a2edcb138db81f68f5764353",
+    "data-obfuscation-and-synthetic-data": "0a6b0189c5abef7dea94ccba0be2b5693ecf97ea15c6ea4632d7c79e0385e8e8",
+    "data-object": "b51bc2dcd05203b685ba579109006f004840f9b809ecd043f1911b4cf3f60965",
+    "data-storage-over-time": "0d74ab93715f432d7767193515d1fe9234b997eee93403d145f8cc299027e279",
+    "did": "522666b886f6b04a954f017885fdfa3c55f411039269e0c77f31e0f2abb7e0ce",
+    "distributed-and-decentralised": "7aafd70fe408a4f810ff87a4b0314d0d115b788c701bf801c413590613af8861",
+    "distributed-identity": "dd97f8a1c94d5b241488aa295795cf1c4cc38dfd282b8586326bdfc6662d2c30",
+    "distributed-security": "5d0206c084148e6aa0ab293e86157b898aaf992920ce9c1d70b3e72930141ef1",
     "documentation": "c567b242bee3dcea27b7ab3f3546a1466a746b0b4719f7e00eb9cd2aa1c140d7",
-    "godot-veneer": "29482caf8c04688e1092d7e40305f83d4a77e05724b8d88bd9015a0d64589d86",
-    "ground-truth": "8f74f39a6c0dd0eb5409a8c79993229ab086339d8a90c548f0762eaafc0351b2",
+    "dynamic-risk-management": "e58f6168e8021182d0fde685e6b8d6ad5fad3d7f7263015b7eac2c8e3eca0939",
+    "godot-veneer": "315d84babd2ab067ae94188d5a7587d3a8f2011b8b85543dc9137793932c8342",
+    "ground-truth": "145585c24218c9489b876e2a3dfbe2fddcb49669e6553d343a230b6d0843ebc1",
+    "hardware-identity": "40df55ad62ec77559139a1288c34a6b67e5f25ade221579de89673a681222a06",
     "helen-alice": "476843f3cc69794e4af14bb827bb7e1f2f2ad1b3df826ee11f877c62395eef90",
-    "info-object": "86e01eef6f324b005dbbde73e9612169a2be7d44aa0466c1e5cdac1a246ae29a",
-    "lab-harness": "cabdbba343197fd597e0fe9fd637e3995fab9b31922fd70078e22ccaf3fd8e72",
-    "lean4-kernel": "fa62e5dc31d94c6becd2973a6936b51e34c9edb5a28b86a735035930c71408dd",
+    "info-object": "1f59de8aa3b31935fe4942a5c034d4c74a2841a21702a6bfd16d52e7fb2fbdf2",
+    "iota-sel4-translation": "990bc1df819ad2d74feb5e3b6d25ad4f9515d17f7c18326161d85ef4da0d3dae",
+    "iota": "0577989387e29da4280883c1661b6621752072962e828faced45881a0a2b8717",
+    "ipfs": "ac5690e2e28462a5791d769e4bceb8fbb40aa9ffc84675b6219f66c6d7653dbb",
+    "kings-data": "6e099e8474be53143231e1c845b53348879d37bc950154809d8724afeaacf3b6",
+    "lab-harness": "e56f6ec4b49e8dd5b6f404d1310216a7f72159d764bae89d0ebca1cb9c0e3162",
+    "lean4-kernel": "f353d392dc180cfb88ffa1be7f3c2af9be2f009be16b46e7bab98a872bc5cb6f",
     "manufacturing": "5a9d795cdfeef21cf18a1b4b7cb3a6d52a0ca9c7fd59d91999bce1a17cd2c0a9",
     "maths": "f75d47ab7c6f96929692173cc06d964ed64fe55da8264f533054770536296d48",
+    "node": "7e6b395f85f70164fdc4d9a5d48cf3f37d20203e9899cfa98fba30ccf0af7ebb",
     "north-sea-drift": "63524c9c05a3dc5306a34afd9719a33e94762b8de4ffdd29b7b6023706e06ac1",
-    "possibilia": "56812dc77aa26c5564f9e3989da7e9aff53f0906bea39aa96b8fc51f7ee91338",
-    "principal": "91a1457a45483b85e6de7b3b41b2e212a60596104dc9b868c8da5f1c52174b36",
-    "quantale": "082f06c9e582bd41067765f3443cdb3ee95051b0b675a509db16a1b61809b97b",
-    "recorded-conflict": "d275cb57c91d18a3921225c59cbb9f4428d1f5c4cd892551bc437a3b2de3cac6",
-    "rina": "af92bca6f04be3037c1557dd29be5862d43dbde71d18eed828a9258dd33519e6",
+    "physical-data-movement": "a2ab18601ab4831c1b8e8a23c1abb97a4f6f068e8a58eecfbdcd4d0adb986a76",
+    "possibilia": "4bfc67283994320ce8d048df160306a767e37aa3358c6eeddd378667f21621dc",
+    "potential-information-content": "bd5a53d92329792d954ad8c7cc5ed112983ecb065337f59eaa3701d20827d669",
+    "principal": "a1674d76294d40f02405ddac1e5aefdb4a71ac5b55cb57ef0dea063b402a023a",
+    "principles": "4e02492b9577a8a4870bb5abcc44edf3ac8a0f7a2c222abe7129a436c7302c2a",
+    "programming-techniques": "944bd1d8fb1f73743ff42130edbba70ef8e685ea0df96bb8fafa501f30d1bb61",
+    "quantale": "ebe0fda65aa99eec844f6edd4d82ba4cc33c974dd03dd2c690c5437be29a0342",
+    "recorded-conflict": "4e045363fc8fe449852751ebb717a3431d6476e3ca74e3d140b211c011567f11",
+    "rina": "712467ae475e7d892bdd538c5f0713e147fa41a4c8ad1aabfedf073a14a270d0",
+    "risk": "23a32eb35b8bff77887c9c5a8f6f315b399751e6542159cea538e458a7f294a5",
     "running-examples": "eb636f21fd8437e2a109f0ca1613e9bd7cfa6e2f517c4da396b4dcd5e12456b3",
-    "sat-solving": "d03dee2d3e80214a48b7726fc72fdfd5abedef2d8eaf9ea3a95f7fa45b385664",
-    "scoped-close": "be28d02c96fb939fc2069c7efb8431393fa45f7cc83d9a6f6dc3798987f1b5b6",
-    "sel4": "7045f3865f155a769f1d803af4d174b43f4dcf604500b988a339f5dfa085ba7d",
-    "session": "4768f625e70c1e18553d9c3171002ae160a7d713aeb031d1f9eb69ab69a18139",
+    "sat-solving": "e605650f743bfe233ebb16558221146670ab8575f845bb839e51a2a335564f1b",
+    "scoped-close": "91a9ec36c61b4626a39dbf1618be69749a6f6e1fa56bbe31e39977f74499caed",
+    "sel4": "bf4b7c1a0b14978d066e7b95dd61c6c438a9b4801602d946bd1bd53d0b9c68fe",
+    "session": "00ecd8b907b4a6cfed5e7bc56787497764dabb6c267780db1bd2002341a19e2d",
     "socio-technical": "0e9b19d67ae31ae6c5cac349850e03be43935128c6564d0d6d6b2e88bd696322",
-    "space-time": "9adb45a502c99eec8f2edfbd2b130209109e4d77d724380d97734a6a1f727498",
+    "space-time": "9c89c89b23951a02a745d2bfce7e2f070be193e3f3b4677feff2b13b4c84ab32",
+    "spacetime-security": "a293ecae1df152cbc7164ea65368153360290d4280b64cb0afd9d5e89b9a6c98",
+    "spacetime-sync": "de3f0e9ef882748b4e947b2775941c5ce421acb6b6b60e3d90a4687136e2ef3f",
+    "trust-boundary-gateway": "26e11a88511eda806fee983e8a75c136e3cb828cee259d1039d9487826ca9522",
+    "trusted-hardware": "22099bbc23f9c040eedee47c978b81d9ebb983f0e92d15b45217884f180d4592",
     "uncertainty": "ffbf7caea9601d05f8736e6e04b5363085d38b6d17da87e58803c1e4a7afdee1",
-    "wendy-link": "60c551f939012665f45a0007cd292274d6b77e83f1d28375dd986e6cc6633ce7"
+    "wendy-link": "cb7cd3e693c752235161b860d3ff862b4d179b938c9ed078eda2c1fde85dba61"
   }
 }

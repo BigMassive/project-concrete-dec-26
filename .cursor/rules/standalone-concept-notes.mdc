@@ -1,0 +1,17 @@
+---
+description: ConceptNotes and drafts must stand alone, without citing source material
+alwaysApply: true
+---
+
+# Standalone ConceptNotes
+
+When drafting, adding, or revising a ConceptNote, or any related documentation in this corpus:
+
+- Write a standalone description of the concept.
+- Do not cite or re-reference source material in the note: no programme-site citations, no “the site says”, no briefing-slide or paper citations, no “September residue” labels, no “consulted papers” labels.
+- Keep September spellings and December authority/capability usage. Link other ConceptNotes where the concept depends on them.
+- Use sources while authoring. Label them in the chat coherence pass. Keep them out of the note itself.
+- If sources disagree, or leave a point open, say so in plain language in the note without naming the source.
+
+Example of what to avoid: “The programme site says Zeroise clears this box.”
+Example of what to write: “Zeroise clears this box. Whether that also kills the box, or only clears it so genesis can restart, still needs to be looked into. The chain copy of the circle remains.”

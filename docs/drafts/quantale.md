@@ -29,6 +29,6 @@ Helen’s **any** authority and Alice’s narrower grant must combine without de
 
 ## Tie-in to North Sea Drift
 
-This is a measurements illustration. Helen and Alice remain the running example. See [North Sea Drift](north-sea-drift.md) and [the scene background](NORTH_SEA_DRIFT.md).
+See [North Sea Drift](../concept-notes/north-sea-drift.md).
 
 Alpha, Beta, Gamma, and Delta must fuse incomplete radar, buoy, weather, and positioning records. Arrival order is not the combination rule. Agreeing tracks on the overlap can join. A discrepancy on one canister stays visible. Gamma may share a wider bound. The join still has to respect that bound, rather than treat the shared envelope as a sharp local fix.

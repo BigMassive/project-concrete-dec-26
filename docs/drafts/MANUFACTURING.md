@@ -1,37 +1,51 @@
-# Running example draft: manufacturing
+---
+id: manufacturing
+title: Manufacturing
+layer: scene
+prerequisites: [running-examples, circle-of-trust]
+conformance_tiers: [paper]
+lean4_modules: []
+example_scene: helen-alice
+stability: candidate
+---
 
-This is a draft background for a manufacturing running example. It is not yet a scene. Helen and Alice remain the scene every December ConceptNote must be able to explain. North Sea Drift remains the measurements illustration.
+# Manufacturing
 
-The charter says further running examples may be added when the corpus has a scene for them, and that the charter does not invent those scenes. The sources name manufacturing as a domain. They do not yet give a manufacturing beat with parties, a worked question, and an outcome.
+> **Concept Primer.** Manufacturing is a named running example (or set of examples). It primarily allows us to explore colloborative working practices in a CONCRETE context. 
 
-## What the sources already say
+Manufacturing examples (there can be sub-examples) allow us, primarily, to explore collaborative work that can span multiple different CONCRETE-based organisations (specifically manufacturing-related ones given the importance of this in society). Other use-cases include exploring concepts associated with timing and precision.
 
-**Programme site.** The basic-needs page says the MOD actors in the collaboration diagram could be replaced by NHS, industry, or school equivalents. The same page says the principle is to enable any future cooperation, including across those groups. The backstory says the needs are not unique to the MOD. Trusted hardware mentions a sovereign chip manufacturing facility as one supply-chain question, not as a factory scene. MICROCOSM is named as a gov-industry focal point. The MICROCOSM page itself is still a stub.
+## Example background
 
-**Briefing slides.** Circles of trust include Company A, Company B, and Defence-Industry working environments. A cross-government slide lists Manufacturing, Advanced manufacturing, and engineering / procurement as domains CONCRETE would have to speak to. MICROCOSM is tied to UK HVM Catapult and national advanced manufacturing development. One slide says MOD and industry are still document-centric: CAD may be used, but the common currency is still a document. None of these slides walks a factory through genesis, admission, a grant, or a refused mutate.
+Today's manufacturing processes are highly inefficient - they largely revolve around people sharing documents, not data. This family of examples explores enables us to explore and demonstrate how CONCRETE might support many people, representing different organisations, working collaboratively to develop and supply manufactured goods.  These can be products or other engineering projects such as civil engineering or building.  All require people to come together sharing thoughts, data, and information.  There may be concerns about security and intellectual property.  
 
-**September lab.** No manufacturing scene. “Factory” in the Godot notes means a factory-reset or empty OTP, not a manufacturing plant.
+CONCRETE also incorporates concepts that could be expected to substantially improve spacteime synchronisation and hence metrology (see concept).  Such advances often pay dividends in manufacturing capability.  These examples provide a means to exploring the art of the possible. 
 
-**December documentation.** No manufacturing running example. Helen and Alice is the lab beat. North Sea Drift is the measurements beat.
+### Original demonstration concepts
 
-**Consulted papers.** The clocks blueprint names advanced manufacturing as a cross-sector application. It describes today’s bottleneck as bolted pads, wired drag chains, multi-tonne assembly jigs, and multi-hour laser-tracker recalibration. It then sketches jigless cooperative assembly with a stated dynamic accuracy, parts that carry metrology tags, and overnight line reconfiguration. A defence section adds containerised factory-in-a-box cells and in-situ repair without jigs. Those paragraphs are hardware and PNT claims from the consulted papers. They are not a CONCRETE running example, and this draft does not import that roadmap as architecture.
+(This example can be used for many things, but here are some of the original uses)
 
-## What a running example would still need
+Exploring cross-organisational collaborative design concepts such as ontology-supported design rationale approaches. 
 
-A manufacturing scene would need the same kind of specification Helen and Alice already have:
+Experimenting with CONCRETE-based engineering where current stovepipes are broken, such as incorporating live manufacturing capabilities, backlogs, logistics, and stock into design and development workflows (where these concepts are currently stovepiped - see stovepiped concept)
 
-- named parties, and whether they are one Circle of Trust or several
-- a starting condition
-- a beat a newcomer can follow
-- a worked question, such as who may read a design, advance a record, or run a machine task
-- what the veneer may show, and what remains ground truth
+Exploring how first-class concepts such as ontology, version control, uncertainty and risk management might substantially improve the way that major projects are approached and delivered.
 
-The sources do not settle those points. This draft does not invent a plant, a product, a failure, or a cast of people.
+Developing digital versions of national standards.
 
-## What this example would be for
+#### Example workflow:
 
-If a scene is later accepted, a ConceptNote could use it when the question is about shared meaning of parts and processes, cooperation between a manufacturer and another circle, or work that today still lives in documents and private CAD files. Until that scene exists, a briefing should keep using Helen and Alice, and North Sea Drift where the question is about bounded measurements.
+Project Ventilator (re-running a real-world example first attempted during COVID 19).  A CONCRETE-based government agency needs ventilators fast.  There is a world-wide shortage.  There are various other CONCRETE-based organisations each having their own CONCRETE circle of trust. These companies represent design specialists, manufacturing industry and raw material suppliers. Geographically dispersed, CONCRETE-based tooling, and raw materials will be modelled along with a logistics network. Individuals from these organisations will work cooperatively to notionally develop, manufacture, and distribute ventilators as efficiently and effectively as possible.  This example will enable human users to cooperate - it won't be a scripted demonstration. 
 
-## Tie-in to Helen and Alice
+Agency - NHS.  Has hospital locations A, B, C, D.
+Manufacturers: G, H, I, J have tools with different capabilities and geographic locations.
+Logistics companies:  K, L, M, N have various vehicles with different capacities and capabilities.
+Raw material suppliers: P, Q, R, and S have various matierals stocks all with different geographic locations.
+There is a logistic model that links all the locations.
+Each company / organisation has extant CONCRETE laydowns (King characters downwards).  Users can choose to play the role of any of these characters.
 
-Helen founding a circle, Alice authoring an object, and a refused mutate remain the acceptance beats. A later manufacturing example would have to show those same kinds of facts in a factory setting, without replacing the lab scene this repository is testing.
+CONCRETE will develop the tools required by the users to complete this task.
+
+## Tie-in to running examples
+
+Manufacturing is itself a running example.  Other concepts notes can point to it to highlight an implementation opportunity and/or provide a user with a practical example and/or point the user to a (downstream) live example of that concept in a running system.

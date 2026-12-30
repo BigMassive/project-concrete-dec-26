@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Drafts · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<h1>Drafts</h1>
+<p>Working ConceptNotes. These pages reload when a draft Markdown file changes. They are not yet written to the corpus.</p>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="bridges.html"><span class="note-slip-title">Bridges</span><span class="note-slip-meta"><code>bridges</code> · programme</span></a></li>
+<li><a class="note-slip" href="stovepipes.html"><span class="note-slip-title">Stovepipes</span><span class="note-slip-meta"><code>stovepipes</code> · programme</span></a></li>
+</ul>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+
+<script>
+(function () {
+  let stamp = null;
+  async function tick() {
+    try {
+      const response = await fetch("/drafts/__stamp", { cache: "no-store" });
+      const next = await response.text();
+      if (stamp === null) stamp = next;
+      else if (next !== stamp) location.reload();
+    } catch (err) {}
+    setTimeout(tick, 700);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

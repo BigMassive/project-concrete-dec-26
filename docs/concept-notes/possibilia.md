@@ -18,6 +18,6 @@ Possibilia give that remainder a name. A party holds evidence. Some histories fi
 
 This is not vagueness of language. A ContentHead can be sharp and a discovery walk can still be incomplete. An authority check can fail closed while the operator still does not know which grant was missing.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 If Alice’s public key was stored and never linked from G, a restart may fail to load her. The live chain still holds facts. The node’s loaded set is a smaller remainder. Helen seeing Alice on D1 and the restarted node failing login are two readings of one circle until the walk is repaired. The documentation should keep both readings visible.

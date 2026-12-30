@@ -57,7 +57,7 @@ They do not settle the join between a SAT or SMT check, Quantale fusion, and cat
 
 Live [Scoped close](scoped-close.html) does not name a solver. The scoped-close draft says a solver may later check whether any remaining history still fits an overlap, and that the sources do not yet settle the solver. This note names the check. It does not change the live scoped-close note.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Alice’s denied W1 run is a fail-closed authority check. It is not yet a SAT problem. A later check could ask whether any covering authority still exists for that principal, that verb, and that resource. The current lab beat does not run that solver. If Godot showed a local success, the veneer would have skipped the check, whatever a solver might later say.
 

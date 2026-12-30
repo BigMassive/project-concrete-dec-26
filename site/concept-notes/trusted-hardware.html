@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Trusted hardware · Project CONCRETE (December 26 Prototype)</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="../styles.css?v=14"/>
+  <link rel="describedby" href="../llms.txt"/>
+  <script src="../theme.js?v=14"></script>
+</head>
+<body class="page-note">
+  <header class="masthead">
+    <p class="kicker"><img class="brand-mark" src="../icons/concrete-icon.png" alt="" width="20" height="20"/>CONCRETE documentation</p>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../concept-notes/index.html">ConceptNotes</a>
+      <a href="../overviews/programme.html">Overviews</a>
+      <a href="../concept-notes/documentation.html">How this works</a>
+      <a href="../local-ai.html">Ask</a>
+      <a href="https://discord.gg/EcwSFyThea">Discord</a>
+    </nav>
+  </header>
+  <main>
+<article class="note-card">
+<p class="meta-line"><strong>Id:</strong> <code>trusted-hardware</code> · <strong>Layer:</strong> node-track</p>
+<h1>Trusted hardware</h1>
+<blockquote>
+<p><strong>Concept Primer.</strong> Hardware can never be fully trusted. Trust is not a binary trusted or untrusted fact. It is a risk. A node needs a working account of whether the hardware is what it claims to be, whether it has been tampered with, and whether it does what is expected.</p>
+</blockquote>
+<p>The product isolation story for a node is <a href="cheri.html">CHERI</a>, <a href="sel4.html">seL4</a>, and a PQC TPM. This note is the wider hardware-risk account around that story. It covers chips, and also the other hardware a node depends on.</p>
+<h2>Questions a node has to keep asking</h2>
+<p>Is it what I think it is?</p>
+<p>Has it been tampered with?</p>
+<p>Even if it is what I think it is, does it do what I expect it does?</p>
+<p>Does the hardware work in a deterministic way, so that <a href="sel4.html">seL4</a> and the rest of the node can reason about it?</p>
+<p>Design and supply chain matter. A sovereign chip facility is not the whole answer. The properties and organisational principles of such facilities matter. Density and in-silica sophistication are not the same as trust. Some sophisticated techniques can work against determinism. Huge foundries are also attractive targets.</p>
+<p>There may be work that belongs in silica and is not there yet, including networking, resource management, and supervision. That remains open.</p>
+<h2>Tamper, monitoring, and later use</h2>
+<p>Chips can be designed with trust in mind: harder to de-cap without people noticing, and able to poll that something is still turned on. On-chip software can help monitor factors that change the perceived risk of a piece of hardware. CONCRETE nodes can help monitor other CONCRETE nodes, so that modification is harder to hide. Physical security sits with that monitoring.</p>
+<p>Hand-me-down hardware follows from risk management. If a processor’s provenance becomes too unknown for one use, it need not be scrapped. It may still be fit for another use.</p>
+<h2>What this note does not settle</h2>
+<p>The detailed FPGA story is still open. The exact TPM enrolment path, the supply-chain checks, and the hand-me-down thresholds are still open. This note does not invent them.</p>
+<p>September’s lab does not run CHERI, seL4, or a PQC TPM. The lab vault is a labelled stand-in.</p>
+<h2>Tie-in to examples</h2>
+<p><a href="helen-alice.html">Helen-Alice</a> shares one laptop in the current beat. That beat does not yet show a node judging whether its hardware is the hardware it thinks it is.</p>
+<p><a href="north-sea-drift.html">North Sea Drift</a> already depends on clocks and sensors with stated bounds. A fused track that treated unknown hardware as perfect would invent a sharpness the machines do not have.</p>
+</article>
+<section class="neighbourhood" aria-labelledby="neighbourhood-heading">
+<h2 id="neighbourhood-heading">Nearby ConceptNotes</h2>
+<p class="muted">One hop away: notes this ConceptNote depends on, and notes that use it.</p>
+<div class="neighbourhood-map">
+<div class="neighbourhood-col neighbourhood-in">
+<h3>Depends on</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/sel4.html"><span class="note-slip-title">seL4</span><span class="note-slip-meta"><code>sel4</code> · Node isolation, networking, and formal track</span></a></li>
+</ul>
+</div>
+<div class="neighbourhood-current">
+<p class="kicker">This note</p>
+<p class="neighbourhood-current-title">Trusted hardware</p>
+<p class="note-slip-meta"><code>trusted-hardware</code> · Node isolation, networking, and formal track</p>
+</div>
+<div class="neighbourhood-col neighbourhood-out">
+<h3>Used by</h3>
+<ul class="note-slip-list">
+<li><a class="note-slip" href="../concept-notes/hardware-identity.html"><span class="note-slip-title">Hardware identity</span><span class="note-slip-meta"><code>hardware-identity</code> · Node isolation, networking, and formal track</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <p>Grounded in the December concept graph. No accounts, no comments. Secret keys stay outside this repository. Discussion is on <a href="https://discord.gg/EcwSFyThea">Discord</a>.</p>
+  </footer>
+</body>
+</html>

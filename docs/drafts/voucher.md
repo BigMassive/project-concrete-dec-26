@@ -2,7 +2,7 @@
 id: voucher
 title: Voucher
 layer: authority
-prerequisites: [authority, king]
+prerequisites: [authority, financial-style-resource-management]
 conformance_tiers: [paper]
 lean4_modules: []
 example_scene: helen-alice
@@ -11,12 +11,16 @@ stability: candidate
 
 # Voucher
 
-> **Concept Primer.** A voucher is a time-limited financial grant. Many acts need both a covering authority and a voucher. The two gates stay distinct. Paying does not mint an authority. An authority does not by itself pay for the work.
+> **Concept Primer.** A voucher is a time-limited economic permission. Many acts need both a covering authority and a voucher. The two gates stay distinct. Paying does not mint an authority. An authority does not by itself pay for the work.
 
-September vocabulary: funding or voucher is time-limited economic authority, King-issued within a circle, required alongside the access grant for many mutations and maintenance. Briefing slides: processing, storage, and bandwidth must be paid for; financial tokens also limit blast radius. ADR 0005: the first slice does not require the dual gate.
+A voucher sits under [Financial-style models for resource management](financial-style-resource-management.html). That note is the principle. This note is one instrument. The pairing of a covering authority and a voucher is the [dual gate](dual-gate.html).
 
-December keeps authority for the boss-to-user grant and capability for the seL4 token. A voucher is a third thing: economic permission. The sources do not settle the market, the ledger encoding, or the fairness rules. Briefing slides say the tokens are the easy part; the market needs human-in-the-loop experiment.
+A voucher is time-limited economic permission, issued within a circle, required alongside the access grant for many mutations and maintenance. Processing, storage, and bandwidth have to be paid for. Financial tokens also limit how far a stolen grant can reach.
 
-## Tie-in to Helen and Alice
+**Authority** is the boss-to-user grant. **Capability** is the seL4 token. A voucher is a third thing: economic permission. The market, the ledger encoding, and the fairness rules are still open. The tokens are the easy part. The market needs human-in-the-loop experiment.
 
-Helen founding the circle and Alice authoring an object currently run without a voucher check. A later briefing must not treat that lab omission as the product rule. When vouchers arrive, Alice’s covering authority still has to stand on its own.
+King is the first issuer in a fresh circle. Later bosses may flow vouchers inside bounds that trace back to that start.
+
+## Tie-in to examples
+
+Helen founding the circle and Alice authoring an object in [Helen and Alice](helen-alice.html) currently run without a voucher check. That lab omission is not the product rule. When vouchers arrive, Alice’s covering authority still has to stand on its own.

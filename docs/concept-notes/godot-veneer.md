@@ -20,6 +20,6 @@ Outer lobby picks or loads a scenario world. Inner lobby is already in that worl
 
 December’s website is not the Godot veneer. It is a documentation reader. The veneer ConceptNote exists so a briefing does not confuse the briefing site with the room.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Helen uses the console for W0 and W1. Alice uses the same console after Exit session. The 3D tray is set dressing. Keying is genesis and import workspaces. If the console shows Alice as still holding Helen’s session, the veneer has lied about the node.

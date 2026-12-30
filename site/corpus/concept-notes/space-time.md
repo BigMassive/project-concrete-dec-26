@@ -18,6 +18,6 @@ A space-time piece is a named region together with a time interval. The region m
 
 The Lean starter holds `TimeInterval` and `SpaceTimePiece` as placeholders. Those type names are provisional, like the ConceptNote title.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Helen’s genesis is a piece: this node, this fresh instance, this founding interval. Alice’s login is another piece: this principal, this console session. Alice’s information object is about bytes under a DID; the authoring act still happened in a session interval. A restart that reloads G is asking what is true of the circle now, which is a different piece from “what Alice cited when she wrote the Wendy-link.”

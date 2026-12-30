@@ -20,6 +20,6 @@ Labels are not fields on the object. Each former label is a leaf Wendy-link whos
 
 The vertical slice is still the right test: create a named info object, check an authority, advance the commit, and let the UI reflect backend state only.
 
-## Tie-in to Helen and Alice
+## Tie-in to running examples
 
 Alice authors an information object after login. The object has a DID. Its first commit lands on IPFS. The ContentHead moves. If Alice later edits the bytes, the parent is the previous commit. Helen’s **any** authority still covers a read or a write. Alice needs a covering authority of her own for the same act.
